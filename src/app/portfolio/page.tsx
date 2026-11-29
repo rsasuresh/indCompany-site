@@ -16,7 +16,7 @@ export default function PortfolioPage() {
       <PageHeader title="Work we are proud to put our name on.">
         Web apps, mobile apps, AI projects and SaaS products. Filter by the kind of work you have in mind.
       </PageHeader>
-      <section className="pb-32 pt-8">
+      <section className="section-b pt-8">
         <Container>
           <PortfolioGrid />
         </Container>

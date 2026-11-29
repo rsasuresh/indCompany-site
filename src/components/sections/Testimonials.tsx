@@ -24,19 +24,19 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden py-28 sm:py-36"
+      className="relative overflow-hidden section-y"
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div aria-hidden="true" className="animate-drift absolute left-1/2 top-1/4 size-[55vw] -translate-x-1/2 rounded-full bg-violet/15 blur-[160px]" />
-      <span aria-hidden="true" className="display text-outline pointer-events-none absolute -top-10 right-[4vw] select-none text-[38vw] leading-none opacity-60">
+      <div aria-hidden="true" className="animate-drift absolute left-1/2 top-1/4 size-[55vw] -translate-x-1/2 rounded-full bg-violet/10 blur-[160px]" />
+      <span aria-hidden="true" className="display text-outline pointer-events-none absolute -top-10 right-[4vw] select-none text-[30.4vw] leading-none opacity-60">
         ”
       </span>
 
       <Container className="relative">
-        <RiseText text="What clients say" className="text-lg font-normal tracking-normal text-mist [font-family:var(--font-sans)]" />
+        <RiseText text="What clients say" className="text-lg font-normal tracking-normal text-muted [font-family:var(--font-sans)]" />
 
         <div className="mt-10 min-h-[22rem] sm:min-h-[26rem]" aria-live="polite">
           <AnimatePresence mode="wait">
@@ -47,14 +47,14 @@ export function Testimonials() {
               exit={{ opacity: 0, y: -30, filter: "blur(12px)" }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <blockquote className="display max-w-6xl text-[2.4rem] leading-[1.04] text-snow sm:text-6xl lg:text-7xl">“{t.quote}”</blockquote>
+              <blockquote className="display max-w-6xl text-[1.87rem] leading-[1.04] text-fg sm:text-5xl lg:text-6xl">“{t.quote}”</blockquote>
               <figcaption className="mt-10 flex items-center gap-4">
-                <span aria-hidden="true" className="display grid size-14 place-items-center rounded-full bg-linear-to-br from-electric to-violet text-2xl">
+                <span aria-hidden="true" className="display grid size-14 place-items-center rounded-full bg-linear-to-br from-electric to-violet text-2xl text-white">
                   {t.name.charAt(0)}
                 </span>
                 <span>
-                  <span className="block text-lg font-medium text-snow">{t.name}</span>
-                  <span className="block text-mist">{t.role}</span>
+                  <span className="block text-lg font-medium text-fg">{t.name}</span>
+                  <span className="block text-muted">{t.role}</span>
                 </span>
               </figcaption>
             </motion.figure>
@@ -69,9 +69,9 @@ export function Testimonials() {
                 aria-pressed={i === index}
                 aria-label={`Show quote from ${item.role}`}
                 onClick={() => setIndex(i)}
-                className={clsx("group w-full pt-5 text-left transition-colors", i === index ? "text-snow" : "text-mist hover:text-snow")}
+                className={clsx("group w-full pt-5 text-left transition-colors", i === index ? "text-fg" : "text-muted hover:text-fg")}
               >
-                <span className="relative mb-5 block h-px bg-white/15">
+                <span className="relative mb-5 block h-px bg-fg/15">
                   {i === index && (
                     <motion.span
                       key={`${index}-${paused}`}

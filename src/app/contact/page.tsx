@@ -31,7 +31,7 @@ export default function ContactPage() {
         whether we are the right team for it.
       </PageHeader>
 
-      <section className="pb-28 pt-8 sm:pb-36">
+      <section className="section-b pt-8">
         <Container className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
           <ContactForm />
 
@@ -43,8 +43,8 @@ export default function ContactPage() {
                     <d.icon size={20} strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <div>
-                    <dt className="text-sm text-mist">{d.label}</dt>
-                    <dd className="mt-0.5 text-lg text-snow">
+                    <dt className="text-sm text-muted">{d.label}</dt>
+                    <dd className="mt-0.5 text-lg text-fg">
                       {d.href ? (
                         <a href={d.href} className="transition-colors hover:text-electric">
                           {d.value}
@@ -59,7 +59,7 @@ export default function ContactPage() {
             </dl>
 
             <div className="mt-10 border-t border-line pt-8">
-              <h2 className="font-sans text-sm font-normal tracking-normal text-mist">Follow us</h2>
+              <h2 className="font-sans text-sm font-normal tracking-normal text-muted">Follow us</h2>
               <ul className="mt-4 flex gap-2">
                 {site.socials.map((s) => (
                   <li key={s.label}>
@@ -68,7 +68,7 @@ export default function ContactPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={s.label}
-                      className="glass grid size-11 place-items-center rounded-full text-mist transition hover:-translate-y-0.5 hover:text-snow"
+                      className="glass grid size-11 place-items-center rounded-full text-muted transition hover:-translate-y-0.5 hover:text-fg"
                     >
                       <SocialIcon name={s.icon} />
                     </a>
@@ -78,14 +78,14 @@ export default function ContactPage() {
             </div>
 
             {/* Map placeholder: replace with an embedded map of your office */}
-            <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-[1.5rem] border border-line bg-navy">
+            <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-[1.5rem] border border-line bg-surface">
               <div aria-hidden="true" className="grid-fade absolute inset-0 [background-size:32px_32px] [mask-image:none]" />
               <div className="absolute inset-0 grid place-items-center">
-                <span className="relative grid size-12 place-items-center rounded-full bg-linear-to-br from-electric to-violet shadow-[0_0_0_10px_rgb(68_112_255/0.18)]">
+                <span className="relative grid size-12 place-items-center rounded-full bg-linear-to-br from-electric to-violet text-white shadow-[0_0_0_10px_rgb(68_112_255/0.18)]">
                   <MapPin size={20} aria-hidden="true" />
                 </span>
               </div>
-              <p className="absolute inset-x-0 bottom-4 text-center text-sm text-mist">{site.address.line2}</p>
+              <p className="absolute inset-x-0 bottom-4 text-center text-sm text-muted">{site.address.line2}</p>
             </div>
           </aside>
         </Container>

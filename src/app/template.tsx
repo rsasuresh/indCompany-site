@@ -20,7 +20,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
         initial={{ scaleY: 1 }}
         animate={{ scaleY: 0 }}
         transition={{ duration: 0.9, delay: 0.08, ease }}
-        className="pointer-events-none fixed inset-0 z-[79] origin-top bg-navy"
+        className="pointer-events-none fixed inset-0 z-[79] origin-top bg-white"
       />
       {children}
     </>

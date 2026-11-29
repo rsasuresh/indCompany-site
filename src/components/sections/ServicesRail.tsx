@@ -42,10 +42,10 @@ export function ServicesRail() {
       className="relative"
       style={{ height: distance ? `calc(100svh + ${distance}px)` : undefined }}
     >
-      <div className="flex flex-col justify-center py-24 lg:sticky lg:top-0 lg:h-svh lg:overflow-hidden lg:py-0">
+      <div className="flex flex-col justify-center max-lg:section-y lg:sticky lg:top-0 lg:h-svh lg:overflow-hidden lg:py-0">
         <div className="flex items-end justify-between gap-8 px-5 sm:px-8 lg:px-12">
-          <RiseText text="Our services" className="display text-6xl text-snow sm:text-8xl lg:text-[8rem]" />
-          <p className="hidden max-w-xs pb-3 text-lg text-mist md:block">
+          <RiseText text="Our services" className="display text-5xl text-fg sm:text-7xl lg:text-[6.24rem]" />
+          <p className="hidden max-w-xs pb-3 text-lg text-muted md:block">
             One team for the whole job. Bring us in for a single piece or hand us the product end to end.
           </p>
         </div>
@@ -59,32 +59,32 @@ export function ServicesRail() {
             <li key={s.slug} className="w-[82vw] shrink-0 snap-center sm:w-[420px] lg:w-[440px]">
               <Link
                 href={`/services#${s.slug}`}
-                className="group relative flex h-[26rem] flex-col justify-between overflow-hidden rounded-[2.25rem] border border-line bg-navy p-9 transition-colors duration-500 hover:border-white/30 lg:h-[min(30rem,52svh)]"
+                className="group relative flex h-[26rem] flex-col justify-between overflow-hidden rounded-[2.25rem] card p-9 transition-colors duration-500 hover:border-electric/40 lg:h-[min(30rem,52svh)]"
               >
                 {/* glow that swells on hover */}
                 <span
                   aria-hidden="true"
-                  className="absolute -right-24 -top-24 size-72 rounded-full bg-linear-to-br from-electric to-violet opacity-25 blur-[70px] transition duration-700 ease-out-soft group-hover:scale-150 group-hover:opacity-60"
+                  className="absolute -right-24 -top-24 size-72 rounded-full bg-linear-to-br from-electric to-violet opacity-15 blur-[70px] transition duration-700 ease-out-soft group-hover:scale-150 group-hover:opacity-35"
                 />
                 {/* oversized ghost icon */}
                 <s.icon
                   aria-hidden="true"
                   strokeWidth={0.6}
-                  className="absolute -bottom-10 -right-10 size-64 text-white/[0.06] transition duration-700 ease-out-soft group-hover:-translate-x-3 group-hover:-translate-y-3 group-hover:text-white/15"
+                  className="absolute -bottom-10 -right-10 size-64 text-fg/[0.05] transition duration-700 ease-out-soft group-hover:-translate-x-3 group-hover:-translate-y-3 group-hover:text-electric/15"
                 />
 
                 <div className="relative flex items-start justify-between">
-                  <span className="grid size-16 place-items-center rounded-2xl bg-white/8 text-snow ring-1 ring-line transition duration-500 ease-out-soft group-hover:bg-linear-to-br group-hover:from-electric group-hover:to-violet group-hover:ring-0 group-hover:shadow-[0_14px_40px_-8px_rgb(68_112_255/0.9)]">
+                  <span className="grid size-16 place-items-center rounded-2xl bg-fg/8 text-fg ring-1 ring-line transition duration-500 ease-out-soft group-hover:bg-linear-to-br group-hover:from-electric group-hover:to-violet group-hover:text-white group-hover:ring-0 group-hover:shadow-[0_14px_40px_-8px_rgb(68_112_255/0.9)]">
                     <s.icon size={30} strokeWidth={1.4} aria-hidden="true" />
                   </span>
-                  <span className="grid size-12 place-items-center rounded-full border border-line text-mist transition duration-500 ease-out-soft group-hover:rotate-45 group-hover:border-white/40 group-hover:text-snow">
+                  <span className="grid size-12 place-items-center rounded-full border border-line text-muted transition duration-500 ease-out-soft group-hover:rotate-45 group-hover:border-fg/40 group-hover:text-fg">
                     <ArrowUpRight size={20} aria-hidden="true" />
                   </span>
                 </div>
 
                 <div className="relative">
-                  <h3 className="display text-[2.5rem] text-snow">{s.title}</h3>
-                  <p className="mt-4 text-lg leading-relaxed text-mist">{s.summary}</p>
+                  <h3 className="display text-[1.95rem] text-fg">{s.title}</h3>
+                  <p className="mt-4 text-lg leading-relaxed text-muted">{s.summary}</p>
                 </div>
               </Link>
             </li>
@@ -92,7 +92,7 @@ export function ServicesRail() {
         </motion.ul>
 
         {/* reel progress, large screens only */}
-        <div aria-hidden="true" className="mx-12 mt-12 hidden h-px bg-white/10 lg:block">
+        <div aria-hidden="true" className="mx-12 mt-12 hidden h-px bg-fg/10 lg:block">
           <motion.div style={{ scaleX: bar }} className="h-full origin-left bg-linear-to-r from-electric to-violet" />
         </div>
       </div>

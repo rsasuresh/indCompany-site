@@ -15,7 +15,7 @@ export function Logo({ className }: { className?: string }) {
         <rect width="30" height="30" rx="9" fill="url(#logo-g)" />
         <path d="M9 21V9l12 12V9" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="font-display text-xl font-semibold tracking-tight text-snow">{site.name}</span>
+      <span className="font-display text-xl font-semibold tracking-tight text-fg">{site.name}</span>
     </Link>
   );
 }

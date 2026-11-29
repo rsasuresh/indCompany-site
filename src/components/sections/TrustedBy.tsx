@@ -21,7 +21,7 @@ export function TrustedBy() {
   return (
     <section aria-label="Clients" className="relative z-10 py-20">
       <Container>
-        <p className="text-center text-mist">Trusted by teams at growing companies</p>
+        <p className="text-center text-muted">Trusted by teams at growing companies</p>
       </Container>
       <div className="relative mt-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
         <ul className="animate-marquee flex w-max items-center gap-20 pr-20 hover:[animation-play-state:paused]">
@@ -29,12 +29,12 @@ export function TrustedBy() {
             <li
               key={i}
               aria-hidden={i >= clients.length}
-              className="flex items-center gap-2.5 text-mist/60 transition-colors duration-500 hover:text-snow"
+              className="flex items-center gap-2.5 text-fg/35 transition-colors duration-500 hover:text-fg"
             >
               <svg width="30" height="30" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
                 {glyphs[i % glyphs.length]}
               </svg>
-              <span className="display text-4xl">{name}</span>
+              <span className="display text-3xl">{name}</span>
             </li>
           ))}
         </ul>

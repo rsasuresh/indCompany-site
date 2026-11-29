@@ -8,11 +8,11 @@ import { services } from "@/content/services";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-navy/50">
+    <footer className="relative overflow-hidden border-t border-line bg-surface">
       <Container className="grid gap-14 pb-10 pt-24 md:grid-cols-2 lg:grid-cols-[1.5fr_1.2fr_0.8fr_1.2fr]">
         <div>
           <Logo />
-          <p className="mt-6 max-w-xs leading-relaxed text-mist">{site.description}</p>
+          <p className="mt-6 max-w-xs leading-relaxed text-muted">{site.description}</p>
           <ul className="mt-7 flex gap-2">
             {site.socials.map((s) => (
               <li key={s.label}>
@@ -21,7 +21,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="glass grid size-11 place-items-center rounded-full text-mist transition duration-300 hover:-translate-y-1 hover:bg-white/10 hover:text-snow"
+                  className="grid size-11 border border-line bg-white place-items-center rounded-full text-muted transition duration-300 hover:-translate-y-1 hover:bg-fg/10 hover:text-fg"
                 >
                   <SocialIcon name={s.icon} />
                 </a>
@@ -31,11 +31,11 @@ export function Footer() {
         </div>
 
         <nav aria-label="Services">
-          <h2 className="font-sans text-sm font-semibold tracking-normal text-snow">Services</h2>
-          <ul className="mt-5 space-y-3 text-mist">
+          <h2 className="font-sans text-sm font-semibold tracking-normal text-fg">Services</h2>
+          <ul className="mt-5 space-y-3 text-muted">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services#${s.slug}`} className="transition-colors hover:text-snow">
+                <Link href={`/services#${s.slug}`} className="transition-colors hover:text-fg">
                   {s.title}
                 </Link>
               </li>
@@ -44,11 +44,11 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Quick links">
-          <h2 className="font-sans text-sm font-semibold tracking-normal text-snow">Quick links</h2>
-          <ul className="mt-5 space-y-3 text-mist">
+          <h2 className="font-sans text-sm font-semibold tracking-normal text-fg">Quick links</h2>
+          <ul className="mt-5 space-y-3 text-muted">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="group inline-flex items-center gap-1 transition-colors hover:text-snow">
+                <Link href={l.href} className="group inline-flex items-center gap-1 transition-colors hover:text-fg">
                   {l.label}
                   <ArrowUpRight size={14} aria-hidden="true" className="opacity-0 transition group-hover:opacity-100" />
                 </Link>
@@ -58,17 +58,17 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="font-sans text-sm font-semibold tracking-normal text-snow">Contact</h2>
-          <ul className="mt-5 space-y-4 text-mist">
+          <h2 className="font-sans text-sm font-semibold tracking-normal text-fg">Contact</h2>
+          <ul className="mt-5 space-y-4 text-muted">
             <li className="flex gap-3">
               <Mail size={18} className="mt-0.5 shrink-0 text-electric" aria-hidden="true" />
-              <a href={`mailto:${site.email}`} className="transition-colors hover:text-snow">
+              <a href={`mailto:${site.email}`} className="transition-colors hover:text-fg">
                 {site.email}
               </a>
             </li>
             <li className="flex gap-3">
               <Phone size={18} className="mt-0.5 shrink-0 text-electric" aria-hidden="true" />
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="transition-colors hover:text-snow">
+              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="transition-colors hover:text-fg">
                 {site.phone}
               </a>
             </li>
@@ -86,11 +86,11 @@ export function Footer() {
         </div>
       </Container>
 
-      <Container className="flex flex-col gap-2 border-t border-line py-6 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
+      <Container className="flex flex-col gap-2 border-t border-line py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {new Date().getFullYear()} {site.legalName} All rights reserved.
         </p>
-        <a href="#main" className="transition-colors hover:text-snow">
+        <a href="#main" className="transition-colors hover:text-fg">
           Back to top
         </a>
       </Container>
@@ -98,7 +98,7 @@ export function Footer() {
       {/* Oversized wordmark, cropped by the bottom of the page */}
       <p
         aria-hidden="true"
-        className="display text-gradient pointer-events-none -mb-[0.22em] select-none whitespace-nowrap text-center text-[23vw] leading-none opacity-25"
+        className="display text-gradient pointer-events-none -mb-[0.22em] select-none whitespace-nowrap text-center text-[18.4vw] leading-none opacity-20"
       >
         {site.name}
       </p>
