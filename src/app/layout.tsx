@@ -1,0 +1,60 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/bricolage-grotesque/wdth.css";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/jetbrains-mono";
+import "./globals.css";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { Providers } from "@/components/ui/Providers";
+import { site } from "@/config/site";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name} | Software Development Company`, template: `%s | ${site.name}` },
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: `${site.name} | Software Development Company`,
+    description: site.description,
+    url: site.url,
+  },
+  twitter: { card: "summary_large_image", title: site.name, description: site.description },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = { themeColor: "#04060d", colorScheme: "dark" };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  legalName: site.legalName,
+  url: site.url,
+  email: site.email,
+  telephone: site.phone,
+  description: site.description,
+  sameAs: site.socials.map((s) => s.href),
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body className="min-h-dvh overflow-x-clip">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-ink"
+        >
+          Skip to content
+        </a>
+        <Providers>
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+        </Providers>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      </body>
+    </html>
+  );
+}
