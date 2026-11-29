@@ -27,7 +27,7 @@ export function ProjectArt({ project }: { project: Project }) {
   return (
     <div
       aria-hidden="true"
-      className="relative aspect-[4/3] overflow-hidden text-[11px] leading-tight text-white/80"
+      className="mock relative aspect-[4/3] overflow-hidden leading-tight text-white/80"
       style={{ background: `radial-gradient(120% 90% at 80% 0%, hsl(${hue + 40} 85% 34%), hsl(${hue} 80% 14%) 55%, #060817)` }}
     >
       <div className="absolute -left-16 bottom-0 size-72 rounded-full opacity-50 blur-[80px]" style={{ background: accent }} />
@@ -36,10 +36,10 @@ export function ProjectArt({ project }: { project: Project }) {
         {art === "phone" ? (
           <div className="flex h-[92%] translate-y-[14%] items-start gap-6">
             <Phone tilt="-rotate-6">
-              <p className="text-[13px] font-semibold text-white">Good morning</p>
+              <p className="text-[1.2em] font-semibold text-white">Good morning</p>
               <div className="mt-2 rounded-2xl p-3 text-white" style={{ background: `linear-gradient(135deg, ${accent}, ${accent2})` }}>
                 <p className="opacity-80">Next appointment</p>
-                <p className="mt-1 text-[15px] font-semibold">10:30 today</p>
+                <p className="mt-1 text-[1.35em] font-semibold">10:30 today</p>
                 <p className="mt-3 w-fit rounded-full bg-white/25 px-2.5 py-1">Join call</p>
               </div>
               {["Dr. placeholder", "Lab results", "Prescriptions"].map((t) => (
@@ -51,7 +51,7 @@ export function ProjectArt({ project }: { project: Project }) {
               ))}
             </Phone>
             <Phone tilt="rotate-3 translate-y-10">
-              <p className="text-[13px] font-semibold text-white">This week</p>
+              <p className="text-[1.2em] font-semibold text-white">This week</p>
               <div className="mt-2 flex h-20 items-end gap-1.5 rounded-2xl bg-white/8 p-2.5">
                 {[40, 70, 55, 90, 62, 80, 48].map((h, i) => (
                   <span key={i} className="flex-1 rounded-sm" style={{ height: `${h}%`, background: i === 3 ? accent2 : "rgb(255 255 255 / .3)" }} />
@@ -60,11 +60,11 @@ export function ProjectArt({ project }: { project: Project }) {
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <div className="rounded-xl bg-white/8 p-2">
                   <p className="opacity-60">Orders</p>
-                  <p className="text-[15px] font-semibold text-white">128</p>
+                  <p className="text-[1.35em] font-semibold text-white">128</p>
                 </div>
                 <div className="rounded-xl bg-white/8 p-2">
                   <p className="opacity-60">Synced</p>
-                  <p className="text-[15px] font-semibold text-white">100%</p>
+                  <p className="text-[1.35em] font-semibold text-white">100%</p>
                 </div>
               </div>
               <p className="mt-2 rounded-full py-2 text-center font-medium text-white" style={{ background: accent }}>
@@ -73,13 +73,13 @@ export function ProjectArt({ project }: { project: Project }) {
             </Phone>
           </div>
         ) : (
-          <div className="glass w-[84%] -rotate-2 overflow-hidden rounded-xl shadow-[0_40px_80px_-20px_rgb(0_0_0/0.8)]">
+          <div className="glass-dark w-[84%] -rotate-2 overflow-hidden rounded-xl shadow-[0_40px_80px_-20px_rgb(0_0_0/0.8)]">
             {/* window bar */}
             <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
               <span className="size-2 rounded-full bg-white/30" />
               <span className="size-2 rounded-full bg-white/30" />
               <span className="size-2 rounded-full bg-white/30" />
-              <span className="ml-3 rounded-md bg-white/8 px-6 py-0.5 text-[10px] text-white/60">{title}</span>
+              <span className="ml-3 rounded-md bg-white/8 px-6 py-0.5 text-[0.9em] text-white/60">{title}</span>
             </div>
 
             {art === "dashboard" && (
@@ -96,7 +96,7 @@ export function ProjectArt({ project }: { project: Project }) {
                     {[["Revenue", "84.2k"], ["Outstanding", "12.6k"], ["Paid on time", "94%"]].map(([k, v]) => (
                       <div key={k} className="rounded-lg bg-white/8 p-2">
                         <p className="opacity-60">{k}</p>
-                        <p className="mt-0.5 text-[15px] font-semibold text-white">{v}</p>
+                        <p className="mt-0.5 text-[1.35em] font-semibold text-white">{v}</p>
                       </div>
                     ))}
                   </div>
@@ -136,7 +136,7 @@ export function ProjectArt({ project }: { project: Project }) {
             {art === "chart" && (
               <div className="p-3">
                 <div className="flex items-center justify-between">
-                  <p className="text-[13px] font-semibold text-white">Live overview</p>
+                  <p className="text-[1.2em] font-semibold text-white">Live overview</p>
                   <div className="flex gap-1.5">
                     {["Day", "Week", "Month"].map((t, i) => (
                       <span key={t} className="rounded-full px-2 py-1" style={i === 1 ? { background: accent, color: "white" } : { background: "rgb(255 255 255 / .08)" }}>
@@ -158,7 +158,7 @@ export function ProjectArt({ project }: { project: Project }) {
                   {[["In transit", "42"], ["Delivered", "318"], ["Forecast", "+12%"]].map(([k, v]) => (
                     <div key={k} className="rounded-lg bg-white/8 p-2">
                       <p className="opacity-60">{k}</p>
-                      <p className="text-[14px] font-semibold text-white">{v}</p>
+                      <p className="text-[1.3em] font-semibold text-white">{v}</p>
                     </div>
                   ))}
                 </div>
@@ -173,8 +173,8 @@ export function ProjectArt({ project }: { project: Project }) {
 
 function Phone({ children, tilt }: { children: React.ReactNode; tilt: string }) {
   return (
-    <div className={`glass aspect-[9/18.5] h-full rounded-[2rem] p-2 shadow-[0_40px_80px_-20px_rgb(0_0_0/0.8)] ${tilt}`}>
-      <div className="h-full overflow-hidden rounded-[1.5rem] bg-ink/70 p-3">
+    <div className={`glass-dark aspect-[9/18.5] h-full rounded-[2rem] p-2 shadow-[0_40px_80px_-20px_rgb(0_0_0/0.8)] ${tilt}`}>
+      <div className="h-full overflow-hidden rounded-[1.5rem] bg-[#03040a]/70 p-3">
         <span className="mx-auto mb-3 block h-1.5 w-12 rounded-full bg-white/25" />
         {children}
       </div>

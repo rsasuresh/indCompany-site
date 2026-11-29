@@ -6,7 +6,7 @@ export default function NotFound() {
     <section className="grid min-h-[80dvh] place-items-center pt-18">
       <Container className="text-center">
         <h1 className="display text-gradient text-7xl sm:text-9xl">Page not found</h1>
-        <p className="mx-auto mt-6 max-w-md text-lg text-mist">
+        <p className="mx-auto mt-6 max-w-md text-lg text-muted">
           This page has moved or never existed. The home page is a good place to start again.
         </p>
         <ButtonLink href="/" className="mt-10">

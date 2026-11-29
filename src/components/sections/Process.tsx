@@ -16,8 +16,8 @@ export function Process() {
   useMotionValueEvent(scrollYProgress, "change", (v) => setReached(Math.floor(v * processSteps.length - 0.02)));
 
   return (
-    <section id="process" className="relative overflow-hidden py-28 sm:py-36">
-      <div aria-hidden="true" className="absolute left-1/2 top-1/3 size-[60vw] -translate-x-1/2 rounded-full bg-electric/10 blur-[160px]" />
+    <section id="process" className="relative overflow-hidden section-y">
+      <div aria-hidden="true" className="absolute left-1/2 top-1/3 size-[60vw] -translate-x-1/2 rounded-full bg-electric/8 blur-[160px]" />
       <Container className="relative">
         <SectionHeading title="Our development process" align="center">
           Six steps, in this order, every time. You always know where your project is and what comes next.
@@ -25,7 +25,7 @@ export function Process() {
 
         <ol ref={ref} className="relative mx-auto mt-24 max-w-5xl">
           {/* track + fill */}
-          <span aria-hidden="true" className="absolute bottom-0 left-7 top-0 w-px bg-white/10 md:left-1/2" />
+          <span aria-hidden="true" className="absolute bottom-0 left-7 top-0 w-px bg-fg/10 md:left-1/2" />
           <motion.span
             aria-hidden="true"
             style={{ scaleY: line }}
@@ -42,7 +42,7 @@ export function Process() {
                     "display absolute left-0 top-0 z-10 grid size-14 place-items-center rounded-full border text-2xl transition-all duration-700 md:left-1/2 md:-ml-7",
                     active
                       ? "scale-110 border-transparent bg-linear-to-br from-electric to-violet text-white shadow-[0_0_40px_4px_rgb(110_110_255/0.7)]"
-                      : "border-line bg-navy text-mist",
+                      : "border-line bg-page text-muted",
                   )}
                 >
                   {i + 1}
@@ -54,8 +54,8 @@ export function Process() {
                     active ? "opacity-100" : "translate-y-4 opacity-35",
                   )}
                 >
-                  <h3 className="display text-4xl text-snow sm:text-5xl">{step.title}</h3>
-                  <p className={clsx("mt-4 max-w-sm text-lg leading-relaxed text-mist", !right && "md:ml-auto")}>{step.body}</p>
+                  <h3 className="display text-4xl text-fg sm:text-5xl">{step.title}</h3>
+                  <p className={clsx("mt-4 max-w-sm text-lg leading-relaxed text-muted", !right && "md:ml-auto")}>{step.body}</p>
                 </div>
               </li>
             );

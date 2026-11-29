@@ -43,7 +43,7 @@ export function Navbar() {
         transition={{ duration: 0.5, ease }}
         className="fixed inset-x-0 top-4 z-50 flex justify-center px-4"
       >
-        <div className="glass flex h-16 w-full max-w-6xl items-center justify-between rounded-full pl-5 pr-2.5 shadow-[0_20px_60px_-20px_rgb(0_0_0/0.8)]">
+        <div className="glass flex h-16 w-full max-w-6xl items-center justify-between rounded-full pl-5 pr-2.5 shadow-[0_20px_50px_-25px_rgb(10_16_36/0.35)]">
           <Logo />
 
           <nav aria-label="Main" className="hidden items-center lg:flex">
@@ -54,13 +54,13 @@ export function Navbar() {
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={clsx(
                   "relative rounded-full px-4 py-2 text-sm transition-colors",
-                  isActive(link.href) ? "text-snow" : "text-mist hover:text-snow",
+                  isActive(link.href) ? "text-fg" : "text-muted hover:text-fg",
                 )}
               >
                 {isActive(link.href) && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-white/10"
+                    className="absolute inset-0 rounded-full bg-fg/8"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -75,15 +75,15 @@ export function Navbar() {
             </ButtonLink>
             <button
               type="button"
-              className="grid size-11 place-items-center rounded-full bg-white/8 lg:hidden"
+              className="grid size-11 place-items-center rounded-full bg-fg/8 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((v) => !v)}
             >
               <span className="relative block h-3 w-5">
-                <span className={clsx("absolute left-0 h-0.5 w-5 rounded bg-snow transition-all duration-300", open ? "top-1.5 rotate-45" : "top-0")} />
-                <span className={clsx("absolute left-0 h-0.5 w-5 rounded bg-snow transition-all duration-300", open ? "top-1.5 -rotate-45" : "top-3")} />
+                <span className={clsx("absolute left-0 h-0.5 w-5 rounded bg-fg transition-all duration-300", open ? "top-1.5 rotate-45" : "top-0")} />
+                <span className={clsx("absolute left-0 h-0.5 w-5 rounded bg-fg transition-all duration-300", open ? "top-1.5 -rotate-45" : "top-3")} />
               </span>
             </button>
           </div>
@@ -99,9 +99,9 @@ export function Navbar() {
             animate={{ clipPath: "circle(150% at calc(100% - 3rem) 3rem)" }}
             exit={{ clipPath: "circle(0% at calc(100% - 3rem) 3rem)" }}
             transition={{ duration: 0.7, ease }}
-            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-navy px-6 pb-8 pt-28 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-surface px-6 pb-8 pt-28 lg:hidden"
           >
-            <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-1/3 size-96 rounded-full bg-violet/25 blur-[120px]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-1/3 size-96 rounded-full bg-violet/20 blur-[120px]" />
             <ul className="relative">
               {navLinks.map((link, i) => (
                 <li key={link.href} className="overflow-hidden">
@@ -113,7 +113,7 @@ export function Navbar() {
                     <Link
                       href={link.href}
                       aria-current={isActive(link.href) ? "page" : undefined}
-                      className={clsx("display block py-2.5 text-5xl", isActive(link.href) ? "text-gradient" : "text-snow")}
+                      className={clsx("display block py-2.5 text-5xl", isActive(link.href) ? "text-gradient" : "text-fg")}
                     >
                       {link.label}
                     </Link>
@@ -122,7 +122,7 @@ export function Navbar() {
               ))}
             </ul>
             <div className="relative mt-auto pt-10">
-              <a href={`mailto:${site.email}`} className="text-lg text-mist">
+              <a href={`mailto:${site.email}`} className="text-lg text-muted">
                 {site.email}
               </a>
               <ButtonLink href="/contact" className="mt-5 w-full">

@@ -81,14 +81,14 @@ export function HeroScene({ progress }: { progress: RefObject<number> }) {
         uM1: { value: 0 },
         uM2: { value: 0 },
         uIntro: { value: reduced ? 1 : 0 },
-        uSize: { value: (small ? 20 : 26) * dpr },
+        uSize: { value: (small ? 18 : 22) * dpr },
       };
 
       const material = new THREE.ShaderMaterial({
         uniforms,
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         vertexShader: /* glsl */ `
           uniform float uTime, uM1, uM2, uIntro, uSize;
           attribute vec3 aSphere, aStack;
@@ -112,7 +112,7 @@ export function HeroScene({ progress }: { progress: RefObject<number> }) {
             gl_Position = projectionMatrix * mv;
             gl_PointSize = uSize * (0.55 + aRand) / -mv.z;
             vRand = aRand;
-            vFade = uIntro * mix(0.6, 1.0, max(d1, d2));
+            vFade = uIntro * mix(0.5, 1.0, max(d1, d2));
           }
         `,
         fragmentShader: /* glsl */ `
@@ -121,8 +121,9 @@ export function HeroScene({ progress }: { progress: RefObject<number> }) {
           void main() {
             float d = length(gl_PointCoord - 0.5);
             float a = smoothstep(0.5, 0.08, d);
-            vec3 c = mix(vec3(0.27, 0.44, 1.0), vec3(0.6, 0.4, 1.0), vRand);
-            c = mix(c, vec3(1.0), step(0.9, vRand) * 0.7);
+            vec3 c = mix(vec3(0.18, 0.36, 1.0), vec3(0.49, 0.30, 1.0), vRand);
+            // a few near-navy particles give the shapes definition on white
+            c = mix(c, vec3(0.04, 0.06, 0.14), step(0.8, vRand) * 0.85);
             gl_FragColor = vec4(c, a * vFade);
           }
         `,

@@ -13,10 +13,10 @@ export function SectionHeading({
 }) {
   return (
     <div className={clsx("max-w-4xl", align === "center" && "mx-auto text-center")}>
-      <RiseText text={title} className="display text-5xl text-snow sm:text-7xl lg:text-[5.5rem]" />
+      <RiseText text={title} className="display text-5xl text-fg sm:text-7xl lg:text-[5.5rem]" />
       {children && (
         <Reveal delay={0.15}>
-          <p className={clsx("mt-7 max-w-xl text-lg leading-relaxed text-mist sm:text-xl", align === "center" && "mx-auto")}>
+          <p className={clsx("mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl", align === "center" && "mx-auto")}>
             {children}
           </p>
         </Reveal>

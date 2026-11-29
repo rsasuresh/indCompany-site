@@ -40,14 +40,14 @@ export function Hero() {
       <div className="sticky top-0 h-svh overflow-hidden">
         {/* Backdrop that shows through (and instead of) the WebGL canvas */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="animate-drift absolute -left-[10%] top-[-20%] size-[55vw] rounded-full bg-electric/20 blur-[150px]" />
-          <div className="animate-drift absolute -right-[12%] bottom-[-25%] size-[50vw] rounded-full bg-violet/20 blur-[150px] [animation-delay:-9s]" />
+          <div className="animate-drift absolute -left-[10%] top-[-20%] size-[55vw] rounded-full bg-electric/12 blur-[150px]" />
+          <div className="animate-drift absolute -right-[12%] bottom-[-25%] size-[50vw] rounded-full bg-violet/12 blur-[150px] [animation-delay:-9s]" />
         </div>
 
         <HeroScene progress={progress} />
 
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_48%,rgb(3_4_10/0.72),transparent_75%)]" style={{ opacity: 1 }} />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-linear-to-b from-transparent to-ink" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_48%,rgb(255_255_255/0.85),transparent_75%)]" style={{ opacity: 1 }} />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-linear-to-b from-transparent to-page" />
 
         {/* Opening frame */}
         <motion.div
@@ -65,7 +65,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.9, ease }}
-            className="mt-8 max-w-xl text-lg leading-relaxed text-snow/80 sm:text-xl"
+            className="mt-8 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
           >
             We design, build and run software for companies with something new to make: web and mobile apps, AI
             features and SaaS products.
@@ -93,19 +93,19 @@ export function Hero() {
         ))}
 
         {/* Progress through the story */}
-        <motion.div aria-hidden="true" style={{ opacity: barOpacity }} className="absolute bottom-10 left-1/2 h-px w-40 -translate-x-1/2 bg-white/15">
+        <motion.div aria-hidden="true" style={{ opacity: barOpacity }} className="absolute bottom-10 left-1/2 h-px w-40 -translate-x-1/2 bg-fg/15">
           <motion.div style={{ scaleX: barScale }} className="h-full origin-left bg-linear-to-r from-electric to-violet" />
         </motion.div>
 
         <motion.div
           aria-hidden="true"
           style={{ opacity: hintOpacity }}
-          className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-sm text-mist [@media(min-height:860px)]:flex"
+          className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-sm text-muted [@media(min-height:860px)]:flex"
         >
           Scroll to watch an idea take shape
-          <span className="relative h-8 w-px overflow-hidden bg-white/15">
+          <span className="relative h-8 w-px overflow-hidden bg-fg/15">
             <motion.span
-              className="absolute inset-x-0 top-0 h-4 bg-snow"
+              className="absolute inset-x-0 top-0 h-4 bg-fg"
               animate={{ y: [-16, 40] }}
               transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
             />
@@ -122,8 +122,8 @@ function Beat({ progress, range, title, body, hold }: { progress: MotionValue<nu
   const y = useTransform(progress, range, [50, 0, 0, hold ? 0 : -50]);
   return (
     <motion.div style={{ opacity, y }} className="pointer-events-none absolute inset-x-0 bottom-[11svh] z-10 px-6 text-center sm:bottom-[12svh]">
-      <p className="display mx-auto max-w-4xl text-4xl text-snow sm:text-6xl lg:text-7xl">{title}</p>
-      <p className="mx-auto mt-5 max-w-md text-lg text-mist">{body}</p>
+      <p className="display mx-auto max-w-4xl text-4xl text-fg sm:text-6xl lg:text-7xl">{title}</p>
+      <p className="mx-auto mt-5 max-w-md text-lg text-muted">{body}</p>
     </motion.div>
   );
 }

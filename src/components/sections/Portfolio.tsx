@@ -5,7 +5,7 @@ import { PortfolioGrid } from "./PortfolioGrid";
 
 export function Portfolio() {
   return (
-    <section id="projects" className="py-28 sm:py-36">
+    <section id="projects" className="section-y">
       <Container>
         <div className="mb-16 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading title="Our projects">

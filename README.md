@@ -39,6 +39,10 @@ Requires Node.js 20.9 or newer.
 | Page-change curtain | `src/app/template.tsx` |
 | Heading and word reveals, tilt, magnetic buttons, count-up | `src/components/ui/` |
 
+The site is white with dark navy text and blue/violet accents. Every section uses the same vertical spacing, set once as `--spacing-section` in `src/app/globals.css`.
+
+Current CSS features in use: `color-mix()` for derived tints, a registered `@property` for the animated gradient border, scroll-driven animation (`animation-timeline`) for the reading progress bar, container queries for the project mock-ups, `:has()` for form label highlighting, and native nesting. The progress bar simply does not appear in browsers that lack scroll-driven animation.
+
 All motion is switched off for visitors whose device is set to reduce motion. If WebGL is unavailable, the hero falls back to its gradient background.
 
 ## Before you launch

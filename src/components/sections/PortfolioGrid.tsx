@@ -23,13 +23,13 @@ export function PortfolioGrid({ limit }: { limit?: number }) {
             onClick={() => setActive(c)}
             className={clsx(
               "relative h-12 rounded-full px-6 transition-colors duration-300",
-              active === c ? "text-ink" : "glass text-mist hover:text-snow",
+              active === c ? "text-page" : "glass text-muted hover:text-fg",
             )}
           >
             {active === c && (
               <motion.span
                 layoutId="filter-pill"
-                className="absolute inset-0 rounded-full bg-white"
+                className="absolute inset-0 rounded-full bg-fg"
                 transition={{ type: "spring", stiffness: 400, damping: 34 }}
               />
             )}
@@ -57,17 +57,17 @@ export function PortfolioGrid({ limit }: { limit?: number }) {
             >
               <Tilt>
                 <article className="group">
-                  <div className="overflow-hidden rounded-[2.25rem] border border-line transition-colors duration-500 group-hover:border-white/30">
+                  <div className="overflow-hidden rounded-[2.25rem] shadow-[0_40px_80px_-40px_rgb(47_91_255/0.55)] transition-shadow duration-500 group-hover:shadow-[0_50px_90px_-35px_rgb(124_77_255/0.7)]">
                     <ProjectArt project={p} />
                   </div>
                   <div className="mt-7 flex items-start justify-between gap-6">
-                    <h3 className="display text-5xl text-snow">{p.title}</h3>
-                    <span className="mt-2 shrink-0 rounded-full border border-line px-4 py-1.5 text-sm text-mist">{p.category}</span>
+                    <h3 className="display text-5xl text-fg">{p.title}</h3>
+                    <span className="mt-2 shrink-0 rounded-full border border-line px-4 py-1.5 text-sm text-muted">{p.category}</span>
                   </div>
-                  <p className="mt-4 max-w-lg text-lg leading-relaxed text-mist">{p.description}</p>
+                  <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">{p.description}</p>
                   <ul aria-label="Technologies used" className="mt-5 flex flex-wrap gap-2">
                     {p.tech.map((t) => (
-                      <li key={t} className="rounded-full bg-white/6 px-3.5 py-1.5 text-sm text-snow/85">
+                      <li key={t} className="rounded-full bg-fg/5 px-3.5 py-1.5 text-sm text-fg/80">
                         {t}
                       </li>
                     ))}

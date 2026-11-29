@@ -1,36 +1,43 @@
 import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { Reveal, RiseText } from "@/components/ui/Reveal";
 
+/** Closing call to action: the one saturated panel on an otherwise white page. */
 export function CallToAction() {
   return (
-    <section className="relative isolate overflow-hidden px-5 py-40 text-center sm:py-56">
-      {/* aurora */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="animate-drift absolute bottom-[-45%] left-1/2 h-[90%] w-[120%] -translate-x-1/2 rounded-[100%] bg-linear-to-r from-electric via-[#6a5cff] to-violet opacity-70 blur-[110px]" />
-        <div className="animate-drift absolute bottom-[-30%] left-[10%] size-[40vw] rounded-full bg-sky-400/40 blur-[120px] [animation-delay:-6s]" />
-        <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <circle key={i} cx="600" cy="720" r={160 + i * 80} fill="none" stroke="white" strokeOpacity={0.4 - i * 0.04} />
-          ))}
-        </svg>
-        <div className="absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-ink to-transparent" />
-      </div>
+    <section className="section-y">
+      <Container>
+        <div className="spin-border isolate rounded-[3rem]">
+          <div className="relative overflow-hidden rounded-[3rem] bg-linear-to-br from-electric via-[#5a55ff] to-violet px-6 py-28 text-center sm:px-16 sm:py-40">
+            <div aria-hidden="true" className="absolute inset-0">
+              <div className="animate-drift absolute -left-[10%] -top-[30%] size-[45vw] rounded-full bg-white/25 blur-[110px]" />
+              <div className="animate-drift absolute -bottom-[40%] right-[-5%] size-[45vw] rounded-full bg-[#0a1024]/45 blur-[110px] [animation-delay:-8s]" />
+              <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice">
+                {Array.from({ length: 9 }).map((_, i) => (
+                  <circle key={i} cx="600" cy="720" r={160 + i * 80} fill="none" stroke="white" strokeOpacity={0.4 - i * 0.04} />
+                ))}
+              </svg>
+            </div>
 
-      <RiseText
-        text="Have an Idea? Let's Build Something Amazing."
-        className="display mx-auto max-w-[13ch] text-[14vw] text-white sm:text-8xl lg:text-[9.5rem]"
-      />
-      <Reveal delay={0.3}>
-        <p className="mx-auto mt-8 max-w-xl text-xl text-white/85">
-          Tell us what you have in mind. We reply within one working day with honest first thoughts and next steps.
-        </p>
-        <Magnetic strength={0.4} className="mt-12">
-          <ButtonLink href="/contact" variant="light" size="xl">
-            Start Your Project
-          </ButtonLink>
-        </Magnetic>
-      </Reveal>
+            <RiseText
+              text="Have an Idea? Let's Build Something Amazing."
+              className="display relative mx-auto max-w-[13ch] text-[13vw] text-white sm:text-8xl lg:text-[8.5rem]"
+            />
+            <Reveal delay={0.3} className="relative">
+              <p className="mx-auto mt-8 max-w-xl text-xl text-white/90">
+                Tell us what you have in mind. We reply within one working day with honest first thoughts and next
+                steps.
+              </p>
+              <Magnetic strength={0.4} className="mt-12">
+                <ButtonLink href="/contact" variant="light" size="xl">
+                  Start Your Project
+                </ButtonLink>
+              </Magnetic>
+            </Reveal>
+          </div>
+        </div>
+      </Container>
     </section>
   );
 }
