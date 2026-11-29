@@ -16,7 +16,7 @@ import {
 type Status = "idle" | "sending" | "sent" | "failed";
 
 const inputClass =
-  "w-full rounded-xl border bg-white/4 px-4 py-3 text-snow placeholder:text-mist/50 transition focus:bg-white/7 focus:outline-none focus:ring-2 focus:ring-electric/70";
+  "w-full rounded-2xl border bg-white/4 px-5 py-4 text-lg text-snow placeholder:text-mist/50 transition focus:bg-white/7 focus:outline-none focus:ring-2 focus:ring-electric/70";
 
 export function ContactForm() {
   const id = useId();
@@ -69,9 +69,9 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="glass flex min-h-96 flex-col items-start justify-center rounded-[1.75rem] p-8 sm:p-12">
+      <div role="status" className="glass flex min-h-96 flex-col items-start justify-center rounded-[2.5rem] p-8 sm:p-14">
         <CircleCheck size={40} strokeWidth={1.5} className="text-emerald-400" aria-hidden="true" />
-        <h2 className="mt-6 text-3xl font-semibold text-snow">Message sent</h2>
+        <h2 className="display mt-6 text-6xl text-snow">Message sent</h2>
         <p className="mt-3 max-w-md leading-relaxed text-mist">
           Thanks for telling us about your project. We will reply by email within one working day.
         </p>
@@ -108,8 +108,8 @@ export function ContactForm() {
     ) : null;
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="glass rounded-[1.75rem] p-6 sm:p-10">
-      <div className="grid gap-6 sm:grid-cols-2">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="glass rounded-[2.5rem] p-7 sm:p-12">
+      <div className="grid gap-8 sm:grid-cols-2">
         <div>
           <Label k="name">Name</Label>
           <input type="text" autoComplete="name" required {...field("name")} />

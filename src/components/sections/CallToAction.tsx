@@ -1,31 +1,36 @@
 import { ButtonLink } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
+import { Magnetic } from "@/components/ui/Magnetic";
+import { Reveal, RiseText } from "@/components/ui/Reveal";
 
 export function CallToAction() {
   return (
-    <section className="py-24 sm:py-32">
-      <Container>
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-linear-to-br from-electric via-[#5a5fff] to-violet px-6 py-20 text-center sm:px-16 sm:py-28">
-          <div aria-hidden="true" className="absolute inset-0">
-            <div className="absolute -left-24 -top-24 size-96 rounded-full bg-white/25 blur-[100px]" />
-            <div className="absolute -bottom-40 right-0 size-[30rem] rounded-full bg-ink/50 blur-[100px]" />
-            <svg className="absolute inset-0 h-full w-full opacity-30" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <circle key={i} cx="400" cy="460" r={120 + i * 60} fill="none" stroke="white" strokeOpacity={0.5 - i * 0.05} />
-              ))}
-            </svg>
-          </div>
-          <h2 className="relative mx-auto max-w-3xl text-4xl font-semibold leading-[1.02] text-white sm:text-6xl">
-            Have an Idea? Let&apos;s Build Something Amazing.
-          </h2>
-          <p className="relative mx-auto mt-6 max-w-xl text-lg text-white/85">
-            Tell us what you have in mind. We reply within one working day with honest first thoughts and next steps.
-          </p>
-          <ButtonLink href="/contact" variant="light" className="relative mt-10">
+    <section className="relative isolate overflow-hidden px-5 py-40 text-center sm:py-56">
+      {/* aurora */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <div className="animate-drift absolute bottom-[-45%] left-1/2 h-[90%] w-[120%] -translate-x-1/2 rounded-[100%] bg-linear-to-r from-electric via-[#6a5cff] to-violet opacity-70 blur-[110px]" />
+        <div className="animate-drift absolute bottom-[-30%] left-[10%] size-[40vw] rounded-full bg-sky-400/40 blur-[120px] [animation-delay:-6s]" />
+        <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice">
+          {Array.from({ length: 9 }).map((_, i) => (
+            <circle key={i} cx="600" cy="720" r={160 + i * 80} fill="none" stroke="white" strokeOpacity={0.4 - i * 0.04} />
+          ))}
+        </svg>
+        <div className="absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-ink to-transparent" />
+      </div>
+
+      <RiseText
+        text="Have an Idea? Let's Build Something Amazing."
+        className="display mx-auto max-w-[13ch] text-[14vw] text-white sm:text-8xl lg:text-[9.5rem]"
+      />
+      <Reveal delay={0.3}>
+        <p className="mx-auto mt-8 max-w-xl text-xl text-white/85">
+          Tell us what you have in mind. We reply within one working day with honest first thoughts and next steps.
+        </p>
+        <Magnetic strength={0.4} className="mt-12">
+          <ButtonLink href="/contact" variant="light" size="xl">
             Start Your Project
           </ButtonLink>
-        </div>
-      </Container>
+        </Magnetic>
+      </Reveal>
     </section>
   );
 }

@@ -1,6 +1,6 @@
 # Northlane: software agency website
 
-Next.js (App Router) + React + Tailwind CSS v4 + Lucide icons + Motion.
+Next.js (App Router) + React + Tailwind CSS v4 + Lucide icons + Motion, with a three.js particle scene in the hero and Lenis smooth scrolling.
 
 ## Run it
 
@@ -25,6 +25,22 @@ Requires Node.js 20.9 or newer.
 | Colors and fonts | `src/app/globals.css` (`@theme` block) |
 | Logo | `src/components/ui/Logo.tsx` and `src/app/icon.svg` |
 
+## How the animated parts work
+
+| Effect | File |
+| --- | --- |
+| 3D particle scene (cloud → sphere → layers) | `src/components/sections/HeroScene.tsx` |
+| Pinned hero, captions tied to scroll | `src/components/sections/Hero.tsx` (edit `beats` for the caption text) |
+| Sideways-scrolling services reel | `src/components/sections/ServicesRail.tsx` |
+| Stacking service cards (Services page) | `src/components/sections/ServiceStack.tsx` |
+| Bento grid with animated tiles | `src/components/sections/WhyBento.tsx` |
+| Process line that draws on scroll | `src/components/sections/Process.tsx` |
+| Smooth scrolling | `src/components/ui/Providers.tsx` |
+| Page-change curtain | `src/app/template.tsx` |
+| Heading and word reveals, tilt, magnetic buttons, count-up | `src/components/ui/` |
+
+All motion is switched off for visitors whose device is set to reduce motion. If WebGL is unavailable, the hero falls back to its gradient background.
+
 ## Before you launch
 
 Everything below is placeholder content and must be replaced:
@@ -33,7 +49,8 @@ Everything below is placeholder content and must be replaced:
 - **Client names** in the "Trusted by" strip. Drop real logo SVGs into `public/clients/` and render them in `src/components/sections/TrustedBy.tsx`.
 - **Testimonials, stats and projects.** These are invented examples. Use only real, approved quotes and figures.
 - **Project screenshots.** Cards draw an illustration by default. Add `image: "/projects/name.jpg"` to a project to show a real screenshot (served through `next/image`).
-- **About image.** `AboutVisual.tsx` is an abstract panel. A comment in the file shows how to swap in a photo.
+- **About image.** `OrbitVisual.tsx` is an animated emblem. A comment in the file shows how to swap in a photo.
+- **Tool names and the "+8" team chip** in `WhyBento.tsx` are examples; list the tools you really use.
 - **Contact form delivery.** The form validates and posts to `src/app/api/contact/route.ts`, which currently only logs the enquiry. Connect your email provider or CRM at the `TODO` in that file.
 - **Map.** The contact page shows a map placeholder. Replace it with an embed of your office location.
 

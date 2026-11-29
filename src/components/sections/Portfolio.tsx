@@ -5,13 +5,13 @@ import { PortfolioGrid } from "./PortfolioGrid";
 
 export function Portfolio() {
   return (
-    <section id="projects" className="py-24 sm:py-32">
+    <section id="projects" className="py-28 sm:py-36">
       <Container>
-        <div className="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-16 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading title="Our projects">
             A sample of what we have shipped, from first-version startups to systems teams rely on every day.
           </SectionHeading>
-          <ButtonLink href="/portfolio" variant="secondary" size="md" className="self-start lg:self-auto">
+          <ButtonLink href="/portfolio" variant="secondary" className="self-start lg:self-auto">
             View all projects
           </ButtonLink>
         </div>

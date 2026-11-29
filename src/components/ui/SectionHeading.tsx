@@ -1,33 +1,25 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
+import { Reveal, RiseText } from "./Reveal";
 
 export function SectionHeading({
   title,
   children,
   align = "left",
-  tone = "dark",
-  as: Tag = "h2",
 }: {
   title: string;
   children?: ReactNode;
   align?: "left" | "center";
-  tone?: "dark" | "light";
-  as?: "h1" | "h2";
 }) {
   return (
-    <div className={clsx("max-w-2xl", align === "center" && "mx-auto text-center")}>
-      <Tag
-        className={clsx(
-          "text-4xl font-semibold leading-[1.05] sm:text-5xl",
-          tone === "dark" ? "text-snow" : "text-ink",
-        )}
-      >
-        {title}
-      </Tag>
+    <div className={clsx("max-w-4xl", align === "center" && "mx-auto text-center")}>
+      <RiseText text={title} className="display text-5xl text-snow sm:text-7xl lg:text-[5.5rem]" />
       {children && (
-        <p className={clsx("mt-5 text-lg leading-relaxed", tone === "dark" ? "text-mist" : "text-slate-600")}>
-          {children}
-        </p>
+        <Reveal delay={0.15}>
+          <p className={clsx("mt-7 max-w-xl text-lg leading-relaxed text-mist sm:text-xl", align === "center" && "mx-auto")}>
+            {children}
+          </p>
+        </Reveal>
       )}
     </div>
   );

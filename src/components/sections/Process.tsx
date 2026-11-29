@@ -1,44 +1,65 @@
+"use client";
+
+import clsx from "clsx";
+import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
+import { useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { processSteps } from "@/content/home";
 
-export function Process({ tone = "light" }: { tone?: "light" | "dark" }) {
-  const light = tone === "light";
+/** Six steps on a line that draws itself as the reader scrolls. */
+export function Process() {
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.6", "end 0.6"] });
+  const line = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+  const [reached, setReached] = useState(-1);
+  useMotionValueEvent(scrollYProgress, "change", (v) => setReached(Math.floor(v * processSteps.length - 0.02)));
+
   return (
-    <section id="process" className={`pb-24 sm:pb-32 ${light ? "text-ink" : "pt-24 sm:pt-32"}`}>
-      <Container>
-        <SectionHeading title="Our development process" tone={tone}>
+    <section id="process" className="relative overflow-hidden py-28 sm:py-36">
+      <div aria-hidden="true" className="absolute left-1/2 top-1/3 size-[60vw] -translate-x-1/2 rounded-full bg-electric/10 blur-[160px]" />
+      <Container className="relative">
+        <SectionHeading title="Our development process" align="center">
           Six steps, in this order, every time. You always know where your project is and what comes next.
         </SectionHeading>
-        <ol className="mt-14 grid gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
-          {processSteps.map((step, i) => (
-            <li key={step.title} className="relative pl-14 pr-6 lg:pl-0">
-              {/* connector line */}
-              <span
-                aria-hidden="true"
-                className={`absolute left-5 top-10 h-[calc(100%+2.5rem)] w-px lg:left-10 lg:top-5 lg:h-px lg:w-full ${
-                  light ? "bg-ink/15" : "bg-line"
-                } ${i === processSteps.length - 1 ? "hidden" : ""}`}
-              />
-              <span
-                className={`absolute left-0 top-0 grid size-10 place-items-center rounded-full font-display text-base font-semibold lg:relative ${
-                  i === processSteps.length - 1
-                    ? "bg-linear-to-br from-electric to-violet text-white"
-                    : light
-                      ? "bg-ink text-white"
-                      : "bg-white text-ink"
-                }`}
-              >
-                {i + 1}
-              </span>
-              <h3 className={`text-lg font-semibold leading-snug lg:mt-6 ${light ? "text-ink" : "text-snow"}`}>
-                {step.title}
-              </h3>
-              <p className={`mt-2 text-[15px] leading-relaxed ${light ? "text-slate-600" : "text-mist"}`}>
-                {step.body}
-              </p>
-            </li>
-          ))}
+
+        <ol ref={ref} className="relative mx-auto mt-24 max-w-5xl">
+          {/* track + fill */}
+          <span aria-hidden="true" className="absolute bottom-0 left-7 top-0 w-px bg-white/10 md:left-1/2" />
+          <motion.span
+            aria-hidden="true"
+            style={{ scaleY: line }}
+            className="absolute bottom-0 left-7 top-0 w-px origin-top bg-linear-to-b from-electric via-violet to-violet shadow-[0_0_18px_2px_rgb(120_110_255/0.8)] md:left-1/2"
+          />
+
+          {processSteps.map((step, i) => {
+            const active = i <= reached;
+            const right = i % 2 === 1;
+            return (
+              <li key={step.title} className="relative grid pb-20 last:pb-0 md:grid-cols-2 md:pb-28">
+                <span
+                  className={clsx(
+                    "display absolute left-0 top-0 z-10 grid size-14 place-items-center rounded-full border text-2xl transition-all duration-700 md:left-1/2 md:-ml-7",
+                    active
+                      ? "scale-110 border-transparent bg-linear-to-br from-electric to-violet text-white shadow-[0_0_40px_4px_rgb(110_110_255/0.7)]"
+                      : "border-line bg-navy text-mist",
+                  )}
+                >
+                  {i + 1}
+                </span>
+                <div
+                  className={clsx(
+                    "pl-24 transition-all duration-700 md:pl-0",
+                    right ? "md:col-start-2 md:pl-20" : "md:pr-20 md:text-right",
+                    active ? "opacity-100" : "translate-y-4 opacity-35",
+                  )}
+                >
+                  <h3 className="display text-4xl text-snow sm:text-5xl">{step.title}</h3>
+                  <p className={clsx("mt-4 max-w-sm text-lg leading-relaxed text-mist", !right && "md:ml-auto")}>{step.body}</p>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </Container>
     </section>

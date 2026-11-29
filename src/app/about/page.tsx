@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { AboutVisual } from "@/components/sections/AboutVisual";
 import { CallToAction } from "@/components/sections/CallToAction";
-import { LightBand } from "@/components/sections/LightBand";
+import { Stats } from "@/components/sections/Manifesto";
+import { OrbitVisual } from "@/components/sections/OrbitVisual";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
+import { WhyBento } from "@/components/sections/WhyBento";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { ScrollWords } from "@/components/ui/ScrollWords";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/config/site";
 import { values } from "@/content/careers";
@@ -24,68 +25,86 @@ export default function AboutPage() {
         established teams to design, build and run digital products.
       </PageHeader>
 
-      <section className="pb-24 sm:pb-32">
-        <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <Reveal>
-            <AboutVisual />
-          </Reveal>
-          <div className="space-y-6 text-lg leading-relaxed text-mist">
-            <h2 className="text-4xl font-semibold leading-[1.05] text-snow sm:text-5xl">Our story</h2>
-            <p>
-              We started {site.name} after years of building products inside other companies and seeing the same
-              pattern: good ideas slowed down by unclear plans, handovers and software nobody wanted to maintain.
-            </p>
-            <p>
-              So we set up a studio that works differently. Small senior teams. Designers and engineers in the same
-              conversation from day one. Working software every week, and code that your own team can pick up at any
-              time.
-            </p>
-            <p>
-              Today we work with startups shipping their first version and with established businesses replacing the
-              systems they have outgrown.
-            </p>
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-y border-line bg-navy/50 py-24 sm:py-28">
-        <Container className="grid gap-6 md:grid-cols-2">
-          <div className="glass rounded-[1.75rem] p-8 sm:p-10">
-            <h2 className="text-3xl font-semibold text-snow">Our mission</h2>
-            <p className="mt-4 text-lg leading-relaxed text-mist">
-              Turn good ideas into dependable digital products that people enjoy using, and do it in a way that
-              leaves our clients more capable than we found them.
-            </p>
-          </div>
-          <div className="glass rounded-[1.75rem] p-8 sm:p-10">
-            <h2 className="text-3xl font-semibold text-snow">Our vision</h2>
-            <p className="mt-4 text-lg leading-relaxed text-mist">
-              To be the technology partner ambitious companies call first, known in every market we serve for
-              quality, honesty and software that lasts.
-            </p>
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-24 sm:py-32">
+      <section className="py-28 sm:py-36">
         <Container>
-          <SectionHeading title="What we value">
-            Three habits shape how we work with clients and with each other.
-          </SectionHeading>
-          <ul className="mt-14 grid gap-10 md:grid-cols-3">
-            {values.map((v) => (
-              <li key={v.title} className="border-t border-line pt-7">
-                <h3 className="text-2xl font-semibold text-snow">{v.title}</h3>
-                <p className="mt-3 leading-relaxed text-mist">{v.body}</p>
+          <ScrollWords
+            className="display max-w-6xl text-[2.4rem] leading-[1.04] text-snow sm:text-6xl lg:text-7xl"
+            text="We started after years of building products inside other companies and seeing the same pattern: good ideas slowed down by unclear plans, handovers and software nobody wanted to maintain. So we set up a studio that works differently."
+          />
+
+          <div className="mt-28 grid items-center gap-20 lg:mt-40 lg:grid-cols-2">
+            <Reveal>
+              <OrbitVisual />
+            </Reveal>
+            <div className="space-y-7 text-xl leading-relaxed text-mist">
+              <Reveal>
+                <h2 className="display text-5xl text-snow sm:text-7xl">Our story</h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p>
+                  Small senior teams. Designers and engineers in the same conversation from day one. Working software
+                  every week, and code that your own team can pick up at any time.
+                </p>
+              </Reveal>
+              <Reveal delay={0.2}>
+                <p>
+                  Today we work with startups shipping their first version and with established businesses replacing
+                  the systems they have outgrown.
+                </p>
+              </Reveal>
+            </div>
+          </div>
+
+          <Stats className="mt-28 lg:mt-40" />
+        </Container>
+      </section>
+
+      <section className="pb-28 sm:pb-36">
+        <Container className="grid gap-5 md:grid-cols-2">
+          {[
+            {
+              title: "Our mission",
+              body: "Turn good ideas into dependable digital products that people enjoy using, and do it in a way that leaves our clients more capable than we found them.",
+              glow: "bg-electric/35",
+            },
+            {
+              title: "Our vision",
+              body: "To be the technology partner ambitious companies call first, known in every market we serve for quality, honesty and software that lasts.",
+              glow: "bg-violet/35",
+            },
+          ].map((card, i) => (
+            <Reveal key={card.title} delay={i * 0.12}>
+              <article className="relative min-h-[26rem] overflow-hidden rounded-[2.5rem] border border-line bg-navy p-10 sm:p-14">
+                <span aria-hidden="true" className={`absolute -bottom-32 -right-24 size-96 rounded-full blur-[100px] ${card.glow}`} />
+                <h2 className="display relative text-6xl text-snow sm:text-7xl">{card.title}</h2>
+                <p className="relative mt-8 max-w-md text-xl leading-relaxed text-mist">{card.body}</p>
+              </article>
+            </Reveal>
+          ))}
+        </Container>
+      </section>
+
+      <section className="pb-16">
+        <Container>
+          <SectionHeading title="What we value">Three habits shape how we work with clients and with each other.</SectionHeading>
+          <ul className="mt-20">
+            {values.map((v, i) => (
+              <li key={v.title}>
+                <Reveal delay={i * 0.05}>
+                  <div className="group grid gap-4 border-t border-line py-12 transition-colors duration-500 hover:border-white/40 md:grid-cols-2 md:gap-16">
+                    <h3 className="display text-5xl text-snow transition-transform duration-700 ease-out-soft group-hover:translate-x-4 sm:text-7xl">
+                      {v.title}
+                    </h3>
+                    <p className="max-w-md self-end text-xl leading-relaxed text-mist">{v.body}</p>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ul>
         </Container>
       </section>
 
-      <LightBand>
-        <WhyChooseUs />
-      </LightBand>
+      <WhyBento />
       <CallToAction />
     </>
   );
