@@ -1,18 +1,34 @@
+"use client";
+
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
+import { RiseText } from "@/components/ui/Reveal";
 
-/** Shared top-of-page header for inner pages. */
+/** Shared full-height opening for inner pages. */
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="relative overflow-hidden pt-18">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="grid-fade absolute inset-0" />
-        <div className="absolute -top-48 left-1/4 size-[520px] rounded-full bg-electric/20 blur-[130px]" />
-        <div className="absolute -top-40 right-0 size-[420px] rounded-full bg-violet/20 blur-[130px]" />
+    <section className="relative isolate flex min-h-[82svh] items-end overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="animate-drift absolute -top-[30%] left-[5%] size-[55vw] rounded-full bg-electric/25 blur-[150px]" />
+        <div className="animate-drift absolute -top-[20%] right-[-10%] size-[45vw] rounded-full bg-violet/25 blur-[150px] [animation-delay:-9s]" />
+        <svg className="absolute inset-0 h-full w-full opacity-30" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <circle key={i} cx="950" cy="-60" r={140 + i * 95} fill="none" stroke="white" strokeOpacity={0.3 - i * 0.03} />
+          ))}
+        </svg>
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-b from-transparent to-ink" />
       </div>
-      <Container className="relative pb-16 pt-20 sm:pb-20 sm:pt-28">
-        <h1 className="text-gradient max-w-4xl pb-2 text-5xl font-semibold leading-none sm:text-7xl">{title}</h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist sm:text-xl">{children}</p>
+      <Container className="pb-20 pt-44 sm:pb-28">
+        <RiseText as="h1" immediate delay={0.25} text={title} className="display text-gradient max-w-6xl text-[13vw] sm:text-8xl lg:text-[9rem]" />
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 max-w-2xl text-xl leading-relaxed text-mist sm:text-2xl"
+        >
+          {children}
+        </motion.p>
       </Container>
     </section>
   );

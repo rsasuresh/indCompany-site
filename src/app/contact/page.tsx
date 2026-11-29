@@ -31,8 +31,8 @@ export default function ContactPage() {
         whether we are the right team for it.
       </PageHeader>
 
-      <section className="pb-24 sm:pb-32">
-        <Container className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
+      <section className="pb-28 pt-8 sm:pb-36">
+        <Container className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
           <ContactForm />
 
           <aside aria-label="Contact details" className="lg:pt-4">

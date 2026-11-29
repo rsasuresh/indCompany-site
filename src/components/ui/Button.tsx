@@ -14,7 +14,7 @@ const variants: Record<Variant, string> = {
   light: "bg-white text-ink hover:bg-snow hover:-translate-y-0.5 shadow-[0_10px_40px_-10px_rgb(255_255_255/0.5)]",
 };
 
-const sizes = { md: "h-11 px-5 text-sm", lg: "h-13 px-7 text-base" };
+const sizes = { md: "h-11 px-5 text-sm", lg: "h-14 px-8 text-base", xl: "h-18 px-11 text-lg" };
 
 type Props = {
   children: ReactNode;

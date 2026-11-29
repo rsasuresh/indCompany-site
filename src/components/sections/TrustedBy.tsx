@@ -19,22 +19,22 @@ const glyphs = [
 export function TrustedBy() {
   const row = [...clients, ...clients];
   return (
-    <section aria-label="Clients" className="border-y border-line bg-navy/40 py-10">
+    <section aria-label="Clients" className="relative z-10 py-20">
       <Container>
-        <p className="text-center text-sm text-mist">Trusted by teams at growing companies</p>
+        <p className="text-center text-mist">Trusted by teams at growing companies</p>
       </Container>
-      <div className="relative mt-7 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
-        <ul className="animate-marquee flex w-max items-center gap-14 pr-14 hover:[animation-play-state:paused]">
+      <div className="relative mt-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
+        <ul className="animate-marquee flex w-max items-center gap-20 pr-20 hover:[animation-play-state:paused]">
           {row.map((name, i) => (
             <li
               key={i}
               aria-hidden={i >= clients.length}
-              className="flex items-center gap-2.5 text-mist/80 transition-colors hover:text-snow"
+              className="flex items-center gap-2.5 text-mist/60 transition-colors duration-500 hover:text-snow"
             >
-              <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
                 {glyphs[i % glyphs.length]}
               </svg>
-              <span className="font-display text-xl font-semibold tracking-tight">{name}</span>
+              <span className="display text-4xl">{name}</span>
             </li>
           ))}
         </ul>
