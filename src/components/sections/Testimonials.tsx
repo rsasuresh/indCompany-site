@@ -42,10 +42,10 @@ export function Testimonials() {
           <AnimatePresence mode="wait">
             <motion.figure
               key={index}
-              initial={{ opacity: 0, y: 40, filter: "blur(12px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -30, filter: "blur(12px)" }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
               <blockquote className="display max-w-6xl text-[1.87rem] leading-[1.04] text-fg sm:text-5xl lg:text-6xl">“{t.quote}”</blockquote>
               <figcaption className="mt-10 flex items-center gap-4">

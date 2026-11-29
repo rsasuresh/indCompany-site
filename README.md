@@ -1,6 +1,6 @@
 # Northlane: software agency website
 
-Next.js (App Router) + React + Tailwind CSS v4 + Lucide icons + Motion, with a three.js particle scene in the hero and Lenis smooth scrolling.
+Next.js (App Router) + React + Tailwind CSS v4 + Lucide icons + Motion, with Lenis smooth scrolling.
 
 ## Run it
 
@@ -29,21 +29,22 @@ Requires Node.js 20.9 or newer.
 
 | Effect | File |
 | --- | --- |
-| 3D particle scene (cloud → sphere → layers) | `src/components/sections/HeroScene.tsx` |
-| Pinned hero, captions tied to scroll | `src/components/sections/Hero.tsx` (edit `beats` for the caption text) |
+| Hero product window that settles flat on scroll | `src/components/sections/Hero.tsx`, `HeroPanel.tsx` |
 | Sideways-scrolling services reel | `src/components/sections/ServicesRail.tsx` |
 | Stacking service cards (Services page) | `src/components/sections/ServiceStack.tsx` |
 | Bento grid with animated tiles | `src/components/sections/WhyBento.tsx` |
 | Process line that draws on scroll | `src/components/sections/Process.tsx` |
 | Smooth scrolling | `src/components/ui/Providers.tsx` |
-| Page-change curtain | `src/app/template.tsx` |
-| Heading and word reveals, tilt, magnetic buttons, count-up | `src/components/ui/` |
+| Page-change fade | `src/app/template.tsx` |
+| Heading fades, word reveals, count-up | `src/components/ui/` |
+
+All entrances share one easing curve and tempo, defined as `ease` in `src/components/ui/Reveal.tsx` and `--ease-out-soft` in `globals.css`.
 
 The site is white with dark navy text and blue/violet accents. Every section uses the same vertical spacing, set once as `--spacing-section` in `src/app/globals.css`.
 
 Current CSS features in use: `color-mix()` for derived tints, a registered `@property` for the animated gradient border, scroll-driven animation (`animation-timeline`) for the reading progress bar, container queries for the project mock-ups, `:has()` for form label highlighting, and native nesting. The progress bar simply does not appear in browsers that lack scroll-driven animation.
 
-All motion is switched off for visitors whose device is set to reduce motion. If WebGL is unavailable, the hero falls back to its gradient background.
+All motion is switched off for visitors whose device is set to reduce motion.
 
 ## Before you launch
 

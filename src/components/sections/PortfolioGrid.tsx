@@ -3,7 +3,6 @@
 import clsx from "clsx";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { Tilt } from "@/components/ui/Tilt";
 import { projectCategories, projects } from "@/content/projects";
 import { ProjectArt } from "./ProjectArt";
 
@@ -30,7 +29,7 @@ export function PortfolioGrid({ limit }: { limit?: number }) {
               <motion.span
                 layoutId="filter-pill"
                 className="absolute inset-0 rounded-full bg-fg"
-                transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               />
             )}
             <span className="relative font-medium">{c}</span>
@@ -49,13 +48,12 @@ export function PortfolioGrid({ limit }: { limit?: number }) {
             <motion.li
               key={p.slug}
               layout
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className={clsx(i % 2 === 1 && "md:translate-y-28")}
             >
-              <Tilt>
                 <article className="group">
                   <div className="overflow-hidden rounded-[2.25rem] shadow-[0_40px_80px_-40px_rgb(47_91_255/0.55)] transition-shadow duration-500 group-hover:shadow-[0_50px_90px_-35px_rgb(124_77_255/0.7)]">
                     <ProjectArt project={p} />
@@ -73,7 +71,6 @@ export function PortfolioGrid({ limit }: { limit?: number }) {
                     ))}
                   </ul>
                 </article>
-              </Tilt>
             </motion.li>
           ))}
         </AnimatePresence>

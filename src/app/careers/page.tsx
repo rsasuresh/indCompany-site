@@ -31,7 +31,7 @@ export default function CareersPage() {
                   <article className="group relative min-h-72 overflow-hidden rounded-[2.25rem] card p-9 transition-colors duration-500 hover:border-electric/40">
                     <span
                       aria-hidden="true"
-                      className="absolute -bottom-20 -right-20 size-56 rounded-full bg-linear-to-br from-electric to-violet opacity-15 blur-[60px] transition duration-700 group-hover:scale-150 group-hover:opacity-30"
+                      className="absolute -bottom-20 -right-20 size-56 rounded-full bg-linear-to-br from-electric to-violet opacity-15 blur-[60px] transition duration-700 group-hover:opacity-30"
                     />
                     <h2 className="display relative text-3xl text-fg">{p.title}</h2>
                     <p className="relative mt-4 text-lg leading-relaxed text-muted">{p.body}</p>
@@ -57,16 +57,16 @@ export default function CareersPage() {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 origin-bottom scale-y-0 bg-linear-to-r from-electric/10 to-violet/10 transition-transform duration-700 ease-out-soft group-hover:scale-y-100"
+                    className="absolute inset-0 bg-linear-to-r from-electric/8 to-violet/8 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   />
-                  <div className="relative transition-transform duration-700 ease-out-soft group-hover:translate-x-5">
+                  <div className="relative">
                     <h3 className="display text-3xl text-fg sm:text-5xl">{job.title}</h3>
                     <p className="mt-3 text-muted">
                       {job.team}, {job.type}, {job.location}
                     </p>
                   </div>
                   <p className="relative text-lg leading-relaxed text-muted">{job.summary}</p>
-                  <span className="relative inline-flex items-center gap-2 font-medium text-fg transition-transform duration-700 ease-out-soft group-hover:-translate-x-5">
+                  <span className="relative inline-flex items-center gap-2 font-medium text-fg">
                     Apply for this role
                     <ArrowUpRight
                       size={18}
