@@ -34,7 +34,7 @@ export function TrustedBy() {
               <svg width="30" height="30" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
                 {glyphs[i % glyphs.length]}
               </svg>
-              <span className="display text-4xl">{name}</span>
+              <span className="display text-3xl">{name}</span>
             </li>
           ))}
         </ul>

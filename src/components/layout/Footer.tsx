@@ -98,7 +98,7 @@ export function Footer() {
       {/* Oversized wordmark, cropped by the bottom of the page */}
       <p
         aria-hidden="true"
-        className="display text-gradient pointer-events-none -mb-[0.22em] select-none whitespace-nowrap text-center text-[23vw] leading-none opacity-20"
+        className="display text-gradient pointer-events-none -mb-[0.22em] select-none whitespace-nowrap text-center text-[18.4vw] leading-none opacity-20"
       >
         {site.name}
       </p>

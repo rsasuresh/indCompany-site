@@ -61,7 +61,7 @@ export function PortfolioGrid({ limit }: { limit?: number }) {
                     <ProjectArt project={p} />
                   </div>
                   <div className="mt-7 flex items-start justify-between gap-6">
-                    <h3 className="display text-5xl text-fg">{p.title}</h3>
+                    <h3 className="display text-4xl text-fg">{p.title}</h3>
                     <span className="mt-2 shrink-0 rounded-full border border-line px-4 py-1.5 text-sm text-muted">{p.category}</span>
                   </div>
                   <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">{p.description}</p>

@@ -54,7 +54,7 @@ export function Process() {
                     active ? "opacity-100" : "translate-y-4 opacity-35",
                   )}
                 >
-                  <h3 className="display text-4xl text-fg sm:text-5xl">{step.title}</h3>
+                  <h3 className="display text-3xl text-fg sm:text-4xl">{step.title}</h3>
                   <p className={clsx("mt-4 max-w-sm text-lg leading-relaxed text-muted", !right && "md:ml-auto")}>{step.body}</p>
                 </div>
               </li>

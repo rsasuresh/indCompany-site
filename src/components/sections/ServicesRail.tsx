@@ -44,7 +44,7 @@ export function ServicesRail() {
     >
       <div className="flex flex-col justify-center max-lg:section-y lg:sticky lg:top-0 lg:h-svh lg:overflow-hidden lg:py-0">
         <div className="flex items-end justify-between gap-8 px-5 sm:px-8 lg:px-12">
-          <RiseText text="Our services" className="display text-6xl text-fg sm:text-8xl lg:text-[8rem]" />
+          <RiseText text="Our services" className="display text-5xl text-fg sm:text-7xl lg:text-[6.24rem]" />
           <p className="hidden max-w-xs pb-3 text-lg text-muted md:block">
             One team for the whole job. Bring us in for a single piece or hand us the product end to end.
           </p>
@@ -83,7 +83,7 @@ export function ServicesRail() {
                 </div>
 
                 <div className="relative">
-                  <h3 className="display text-[2.5rem] text-fg">{s.title}</h3>
+                  <h3 className="display text-[1.95rem] text-fg">{s.title}</h3>
                   <p className="mt-4 text-lg leading-relaxed text-muted">{s.summary}</p>
                 </div>
               </Link>

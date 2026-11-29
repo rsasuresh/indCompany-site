@@ -71,7 +71,7 @@ export function ContactForm() {
     return (
       <div role="status" className="card flex min-h-96 flex-col items-start justify-center rounded-[2.5rem] p-8 sm:p-14">
         <CircleCheck size={40} strokeWidth={1.5} className="text-emerald-600" aria-hidden="true" />
-        <h2 className="display mt-6 text-6xl text-fg">Message sent</h2>
+        <h2 className="display mt-6 text-5xl text-fg">Message sent</h2>
         <p className="mt-3 max-w-md leading-relaxed text-muted">
           Thanks for telling us about your project. We will reply by email within one working day.
         </p>

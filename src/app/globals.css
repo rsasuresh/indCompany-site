@@ -14,9 +14,9 @@
   --color-violet: #7c4dff;
   --color-line: color-mix(in oklab, var(--color-fg) 11%, transparent);
 
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -99,8 +99,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 84;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
   p {
@@ -125,13 +124,12 @@
   padding-bottom: var(--spacing-section);
 }
 
-/* Oversized, condensed headline setting used for page and section titles */
+/* Large headline setting used for page and section titles */
 @utility display {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 76;
-  font-weight: 650;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
 }
 
 /* Frosted white surface */

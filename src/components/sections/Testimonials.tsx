@@ -31,7 +31,7 @@ export function Testimonials() {
       onBlur={() => setPaused(false)}
     >
       <div aria-hidden="true" className="animate-drift absolute left-1/2 top-1/4 size-[55vw] -translate-x-1/2 rounded-full bg-violet/10 blur-[160px]" />
-      <span aria-hidden="true" className="display text-outline pointer-events-none absolute -top-10 right-[4vw] select-none text-[38vw] leading-none opacity-60">
+      <span aria-hidden="true" className="display text-outline pointer-events-none absolute -top-10 right-[4vw] select-none text-[30.4vw] leading-none opacity-60">
         ”
       </span>
 
@@ -47,7 +47,7 @@ export function Testimonials() {
               exit={{ opacity: 0, y: -30, filter: "blur(12px)" }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <blockquote className="display max-w-6xl text-[2.4rem] leading-[1.04] text-fg sm:text-6xl lg:text-7xl">“{t.quote}”</blockquote>
+              <blockquote className="display max-w-6xl text-[1.87rem] leading-[1.04] text-fg sm:text-5xl lg:text-6xl">“{t.quote}”</blockquote>
               <figcaption className="mt-10 flex items-center gap-4">
                 <span aria-hidden="true" className="display grid size-14 place-items-center rounded-full bg-linear-to-br from-electric to-violet text-2xl text-white">
                   {t.name.charAt(0)}

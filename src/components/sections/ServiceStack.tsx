@@ -31,7 +31,7 @@ export function ServiceStack() {
                   <span className="grid size-16 place-items-center rounded-2xl bg-linear-to-br from-electric to-violet text-white shadow-[0_14px_40px_-8px_rgb(68_112_255/0.9)]">
                     <s.icon size={30} strokeWidth={1.4} aria-hidden="true" />
                   </span>
-                  <h2 className="display mt-10 max-w-xl text-5xl text-fg sm:text-7xl">{s.title}</h2>
+                  <h2 className="display mt-10 max-w-xl text-4xl text-fg sm:text-6xl">{s.title}</h2>
                   <p className="mt-6 max-w-xl text-xl leading-relaxed text-fg/90">{s.summary}</p>
                   <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{s.detail}</p>
                 </div>

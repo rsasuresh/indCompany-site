@@ -113,7 +113,7 @@ export function Navbar() {
                     <Link
                       href={link.href}
                       aria-current={isActive(link.href) ? "page" : undefined}
-                      className={clsx("display block py-2.5 text-5xl", isActive(link.href) ? "text-gradient" : "text-fg")}
+                      className={clsx("display block py-2.5 text-4xl", isActive(link.href) ? "text-gradient" : "text-fg")}
                     >
                       {link.label}
                     </Link>

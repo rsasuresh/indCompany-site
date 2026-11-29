@@ -20,7 +20,7 @@ export function PageHeader({ title, children }: { title: string; children: React
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-b from-transparent to-page" />
       </div>
       <Container className="pb-20 pt-44 sm:pb-28">
-        <RiseText as="h1" immediate delay={0.25} text={title} className="display text-gradient max-w-6xl text-[13vw] sm:text-8xl lg:text-[9rem]" />
+        <RiseText as="h1" immediate delay={0.25} text={title} className="display text-gradient max-w-6xl text-[10.4vw] sm:text-7xl lg:text-[7.02rem]" />
         <motion.p
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}

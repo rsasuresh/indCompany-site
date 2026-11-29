@@ -22,7 +22,7 @@ export function CallToAction() {
 
             <RiseText
               text="Have an Idea? Let's Build Something Amazing."
-              className="display relative mx-auto max-w-[13ch] text-[13vw] text-white sm:text-8xl lg:text-[8.5rem]"
+              className="display relative mx-auto max-w-[15ch] text-[10.4vw] text-white sm:text-7xl lg:text-[6.63rem]"
             />
             <Reveal delay={0.3} className="relative">
               <p className="mx-auto mt-8 max-w-xl text-xl text-white/90">

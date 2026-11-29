@@ -89,7 +89,7 @@ export function WhyBento() {
                     className="absolute -left-20 -top-20 size-60 rounded-full bg-electric/12 blur-[70px] transition duration-700 group-hover:bg-violet/25"
                   />
                   <r.icon size={30} strokeWidth={1.4} className="relative text-fg" aria-hidden="true" />
-                  <h3 className="display relative mt-6 text-4xl text-fg">{r.title}</h3>
+                  <h3 className="display relative mt-6 text-3xl text-fg">{r.title}</h3>
                   <p className={`relative mt-3 leading-relaxed text-muted ${i === 0 || i === 5 ? "max-w-md" : "max-w-xs"}`}>{r.body}</p>
                   <div aria-hidden="true">{visuals[i]}</div>
                 </article>

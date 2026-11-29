@@ -59,7 +59,7 @@ export function Hero() {
             immediate
             delay={0.2}
             text={site.tagline}
-            className="display text-gradient max-w-[14ch] text-[15vw] sm:text-[6rem] lg:text-[7.5rem] 2xl:text-[9rem]"
+            className="display text-gradient max-w-[15.5ch] text-[12vw] sm:text-[4.68rem] lg:text-[5.85rem] 2xl:text-[7.02rem]"
           />
           <motion.p
             initial={{ opacity: 0, y: 24 }}
@@ -122,7 +122,7 @@ function Beat({ progress, range, title, body, hold }: { progress: MotionValue<nu
   const y = useTransform(progress, range, [50, 0, 0, hold ? 0 : -50]);
   return (
     <motion.div style={{ opacity, y }} className="pointer-events-none absolute inset-x-0 bottom-[11svh] z-10 px-6 text-center sm:bottom-[12svh]">
-      <p className="display mx-auto max-w-4xl text-4xl text-fg sm:text-6xl lg:text-7xl">{title}</p>
+      <p className="display mx-auto max-w-4xl text-3xl text-fg sm:text-5xl lg:text-6xl">{title}</p>
       <p className="mx-auto mt-5 max-w-md text-lg text-muted">{body}</p>
     </motion.div>
   );
