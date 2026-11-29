@@ -26,13 +26,13 @@ const visuals = [
     ))}
     <span className="-ml-3 grid size-14 place-items-center rounded-full bg-fg/10 text-sm text-fg ring-4 ring-surface backdrop-blur">+8</span>
   </div>,
-  // Scalable Solutions: bars that keep growing
+  // Scalable Solutions: rising bars
   <div key="scale" className="absolute inset-x-9 bottom-9 flex h-24 items-end gap-2">
     {[30, 42, 38, 55, 64, 60, 78, 100].map((h, i) => (
       <span
         key={i}
-        className="animate-grow flex-1 origin-bottom rounded-t-md bg-linear-to-t from-electric/25 to-violet"
-        style={{ height: `${h}%`, animationDelay: `${i * 0.18}s` }}
+        className="flex-1 rounded-t-md bg-linear-to-t from-electric/25 to-violet"
+        style={{ height: `${h}%` }}
       />
     ))}
   </div>,
@@ -55,7 +55,7 @@ const visuals = [
     </svg>
     <span className="display absolute inset-0 grid place-items-center text-2xl text-fg">On time</span>
   </div>,
-  // Reliable Support: a heartbeat that never stops
+  // Reliable Support: a steady heartbeat line
   <svg key="support" viewBox="0 0 1200 120" preserveAspectRatio="none" className="absolute inset-x-0 bottom-6 h-24 w-full">
     <path
       d="M0 60h180l20-34 24 70 22-92 22 80 16-24h170l20-34 24 70 22-92 22 80 16-24h170l20-34 24 70 22-92 22 80 16-24h190l20-34 24 70 22-92 22 80 16-24h80"
@@ -63,8 +63,6 @@ const visuals = [
       stroke="url(#ring-g)"
       strokeWidth="2.5"
       strokeLinejoin="round"
-      strokeDasharray="760 240"
-      className="animate-pulse-line"
     />
   </svg>,
 ];
@@ -82,7 +80,7 @@ export function WhyBento() {
         <ul className="mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {reasons.map((r, i) => (
             <li key={r.title} className={spans[i]}>
-              <Reveal delay={(i % 3) * 0.08} className="h-full">
+              <Reveal delay={(i % 3) * 0.06} className="h-full">
                 <article className="group relative h-full min-h-[27rem] overflow-hidden rounded-[2.25rem] card p-9 transition-colors duration-500 hover:border-electric/40">
                   <span
                     aria-hidden="true"

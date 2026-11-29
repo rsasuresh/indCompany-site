@@ -92,7 +92,7 @@ export default function AboutPage() {
               <li key={v.title}>
                 <Reveal delay={i * 0.05}>
                   <div className="group grid gap-4 border-t border-line py-12 transition-colors duration-500 hover:border-fg/40 md:grid-cols-2 md:gap-16">
-                    <h3 className="display text-4xl text-fg transition-transform duration-700 ease-out-soft group-hover:translate-x-4 sm:text-6xl">
+                    <h3 className="display text-4xl text-fg sm:text-6xl">
                       {v.title}
                     </h3>
                     <p className="max-w-md self-end text-xl leading-relaxed text-muted">{v.body}</p>

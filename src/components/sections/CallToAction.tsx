@@ -1,6 +1,5 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Magnetic } from "@/components/ui/Magnetic";
 import { Reveal, RiseText } from "@/components/ui/Reveal";
 
 /** Closing call to action: the one saturated panel on an otherwise white page. */
@@ -8,7 +7,7 @@ export function CallToAction() {
   return (
     <section className="section-y">
       <Container>
-        <div className="spin-border isolate rounded-[3rem]">
+        <div className="rounded-[3rem]">
           <div className="relative overflow-hidden rounded-[3rem] bg-linear-to-br from-electric via-[#5a55ff] to-violet px-6 py-28 text-center sm:px-16 sm:py-40">
             <div aria-hidden="true" className="absolute inset-0">
               <div className="animate-drift absolute -left-[10%] -top-[30%] size-[45vw] rounded-full bg-white/25 blur-[110px]" />
@@ -29,11 +28,9 @@ export function CallToAction() {
                 Tell us what you have in mind. We reply within one working day with honest first thoughts and next
                 steps.
               </p>
-              <Magnetic strength={0.4} className="mt-12">
-                <ButtonLink href="/contact" variant="light" size="xl">
-                  Start Your Project
-                </ButtonLink>
-              </Magnetic>
+              <ButtonLink href="/contact" variant="light" size="xl" className="mt-12">
+                Start Your Project
+              </ButtonLink>
             </Reveal>
           </div>
         </div>

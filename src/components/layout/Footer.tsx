@@ -21,7 +21,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="grid size-11 border border-line bg-white place-items-center rounded-full text-muted transition duration-300 hover:-translate-y-1 hover:bg-fg/10 hover:text-fg"
+                  className="grid size-11 border border-line bg-white place-items-center rounded-full text-muted transition duration-300 hover:border-fg/30 hover:text-fg"
                 >
                   <SocialIcon name={s.icon} />
                 </a>

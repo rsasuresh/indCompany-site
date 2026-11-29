@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { navLinks, site } from "@/config/site";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease = [0.16, 1, 0.3, 1] as const;
 
 /** Floating capsule navigation. Slides away on scroll down, returns on scroll up. */
 export function Navbar() {
@@ -40,7 +40,7 @@ export function Navbar() {
     <>
       <motion.header
         animate={{ y: hidden && !open ? "-160%" : 0 }}
-        transition={{ duration: 0.5, ease }}
+        transition={{ duration: 0.6, ease }}
         className="fixed inset-x-0 top-4 z-50 flex justify-center px-4"
       >
         <div className="glass flex h-16 w-full max-w-6xl items-center justify-between rounded-full pl-5 pr-2.5 shadow-[0_20px_50px_-25px_rgb(10_16_36/0.35)]">
@@ -61,7 +61,7 @@ export function Navbar() {
                   <motion.span
                     layoutId="nav-pill"
                     className="absolute inset-0 rounded-full bg-fg/8"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    transition={{ duration: 0.45, ease }}
                   />
                 )}
                 <span className="relative">{link.label}</span>
@@ -95,20 +95,20 @@ export function Navbar() {
           <motion.nav
             id="mobile-menu"
             aria-label="Mobile"
-            initial={{ clipPath: "circle(0% at calc(100% - 3rem) 3rem)" }}
-            animate={{ clipPath: "circle(150% at calc(100% - 3rem) 3rem)" }}
-            exit={{ clipPath: "circle(0% at calc(100% - 3rem) 3rem)" }}
-            transition={{ duration: 0.7, ease }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
             className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-surface px-6 pb-8 pt-28 lg:hidden"
           >
             <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-1/3 size-96 rounded-full bg-violet/20 blur-[120px]" />
             <ul className="relative">
               {navLinks.map((link, i) => (
-                <li key={link.href} className="overflow-hidden">
+                <li key={link.href}>
                   <motion.div
-                    initial={{ y: "110%" }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.15 + i * 0.06, ease }}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.08 + i * 0.04, ease }}
                   >
                     <Link
                       href={link.href}

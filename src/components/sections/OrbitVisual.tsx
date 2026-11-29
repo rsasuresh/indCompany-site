@@ -21,7 +21,7 @@ export function OrbitVisual() {
       </div>
 
       {/* Core */}
-      <div className="animate-float absolute left-1/2 top-1/2 -ml-14 -mt-14 grid size-28 place-items-center rounded-[2rem] bg-linear-to-br from-electric to-violet shadow-[0_30px_80px_-10px_rgb(80_90_255/0.6),inset_0_1px_0_rgb(255_255_255/0.4)]">
+      <div className="absolute left-1/2 top-1/2 -ml-14 -mt-14 grid size-28 place-items-center rounded-[2rem] bg-linear-to-br from-electric to-violet shadow-[0_30px_80px_-10px_rgb(80_90_255/0.6),inset_0_1px_0_rgb(255_255_255/0.4)]">
         <svg width="54" height="54" viewBox="0 0 30 30" fill="none">
           <path d="M9 21V9l12 12V9" stroke="white" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>

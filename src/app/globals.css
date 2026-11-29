@@ -18,16 +18,16 @@
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* One spacing rhythm for every section */
   --spacing-section: clamp(6rem, 12vw, 11rem);
 
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-marquee-reverse: marquee 48s linear infinite reverse;
-  --animate-drift: drift 18s ease-in-out infinite alternate;
-  --animate-spin-slow: spin 28s linear infinite;
-  --animate-spin-slower: spin 44s linear infinite reverse;
+  --animate-marquee: marquee 70s linear infinite;
+  --animate-marquee-reverse: marquee 85s linear infinite reverse;
+  --animate-drift: drift 30s ease-in-out infinite alternate;
+  --animate-spin-slow: spin 70s linear infinite;
+  --animate-spin-slower: spin 110s linear infinite reverse;
   --animate-pulse-line: pulse-line 3.2s linear infinite;
   --animate-grow: grow 3.6s var(--ease-out-soft) infinite alternate;
   --animate-float: float 7s ease-in-out infinite alternate;

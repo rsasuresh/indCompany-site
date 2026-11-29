@@ -3,16 +3,17 @@
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+/** One easing curve and one tempo for the whole site keeps the motion calm and consistent. */
+export const ease = [0.16, 1, 0.3, 1] as const;
 
-/** Fades and lifts content in once, when it scrolls into view. */
+/** Content fades in and settles upward by a few pixels, once, as it enters the viewport. */
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10% 0px" }}
+      viewport={{ once: true, margin: "-8% 0px" }}
       transition={{ duration: 0.9, delay, ease }}
     >
       {children}
@@ -20,7 +21,7 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   );
 }
 
-/** A heading whose lines rise from behind a mask as it scrolls into view. */
+/** A heading that eases into focus: a soft fade with a slight blur clearing. */
 export function RiseText({
   text,
   as: Tag = "h2",
@@ -35,29 +36,16 @@ export function RiseText({
   /** Animate on mount instead of on scroll (for content at the top of a page). */
   immediate?: boolean;
 }) {
-  const words = text.split(" ");
   const MotionTag = motion[Tag];
-  // The trigger sits on the heading itself: the words start outside their masks,
-  // so they could never report themselves as "in view".
+  const shown = { opacity: 1, y: 0, filter: "blur(0px)" };
   return (
     <MotionTag
       className={className}
-      aria-label={text}
-      initial="hidden"
-      {...(immediate ? { animate: "show" } : { whileInView: "show", viewport: { once: true, margin: "-8% 0px" } })}
-      transition={{ staggerChildren: 0.045, delayChildren: delay }}
+      initial={{ opacity: 0, y: 14, filter: "blur(10px)" }}
+      {...(immediate ? { animate: shown } : { whileInView: shown, viewport: { once: true, margin: "-8% 0px" } })}
+      transition={{ duration: 1.1, delay, ease }}
     >
-      {words.map((word, i) => (
-        <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.12em] align-bottom">
-          <motion.span
-            className="inline-block"
-            variants={{ hidden: { y: "115%" }, show: { y: 0, transition: { duration: 0.95, ease } } }}
-          >
-            {word}
-            {i < words.length - 1 ? "\u00A0" : ""}
-          </motion.span>
-        </span>
-      ))}
+      {text}
     </MotionTag>
   );
 }

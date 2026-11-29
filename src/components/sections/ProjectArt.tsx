@@ -32,7 +32,7 @@ export function ProjectArt({ project }: { project: Project }) {
     >
       <div className="absolute -left-16 bottom-0 size-72 rounded-full opacity-50 blur-[80px]" style={{ background: accent }} />
 
-      <div className="absolute inset-0 grid place-items-center transition duration-1000 ease-out-soft group-hover:scale-[1.05]">
+      <div className="absolute inset-0 grid place-items-center transition duration-1000 ease-out-soft group-hover:scale-[1.025]">
         {art === "phone" ? (
           <div className="flex h-[92%] translate-y-[14%] items-start gap-6">
             <Phone tilt="-rotate-6">

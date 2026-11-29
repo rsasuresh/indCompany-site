@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { RiseText } from "@/components/ui/Reveal";
@@ -32,7 +32,7 @@ export function ServicesRail() {
   }, []);
 
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
-  const x = useSpring(useTransform(scrollYProgress, [0, 1], [0, -distance]), { stiffness: 120, damping: 26, mass: 0.4 });
+  const x = useTransform(scrollYProgress, [0, 1], [0, -distance]);
   const bar = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
 
   return (
@@ -64,20 +64,20 @@ export function ServicesRail() {
                 {/* glow that swells on hover */}
                 <span
                   aria-hidden="true"
-                  className="absolute -right-24 -top-24 size-72 rounded-full bg-linear-to-br from-electric to-violet opacity-15 blur-[70px] transition duration-700 ease-out-soft group-hover:scale-150 group-hover:opacity-35"
+                  className="absolute -right-24 -top-24 size-72 rounded-full bg-linear-to-br from-electric to-violet opacity-15 blur-[70px] transition duration-700 ease-out-soft group-hover:opacity-30"
                 />
                 {/* oversized ghost icon */}
                 <s.icon
                   aria-hidden="true"
                   strokeWidth={0.6}
-                  className="absolute -bottom-10 -right-10 size-64 text-fg/[0.05] transition duration-700 ease-out-soft group-hover:-translate-x-3 group-hover:-translate-y-3 group-hover:text-electric/15"
+                  className="absolute -bottom-10 -right-10 size-64 text-fg/[0.05] transition duration-700 ease-out-soft group-hover:text-electric/12"
                 />
 
                 <div className="relative flex items-start justify-between">
                   <span className="grid size-16 place-items-center rounded-2xl bg-fg/8 text-fg ring-1 ring-line transition duration-500 ease-out-soft group-hover:bg-linear-to-br group-hover:from-electric group-hover:to-violet group-hover:text-white group-hover:ring-0 group-hover:shadow-[0_14px_40px_-8px_rgb(68_112_255/0.9)]">
                     <s.icon size={30} strokeWidth={1.4} aria-hidden="true" />
                   </span>
-                  <span className="grid size-12 place-items-center rounded-full border border-line text-muted transition duration-500 ease-out-soft group-hover:rotate-45 group-hover:border-fg/40 group-hover:text-fg">
+                  <span className="grid size-12 place-items-center rounded-full border border-line text-muted transition duration-500 ease-out-soft group-hover:border-fg/40 group-hover:text-fg">
                     <ArrowUpRight size={20} aria-hidden="true" />
                   </span>
                 </div>
