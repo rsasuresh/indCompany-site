@@ -1,28 +1,44 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import { motion, useTransform, type MotionValue } from "motion/react";
 
 /**
- * Hero artwork: a bright gradient canvas with a clean app window and four
- * floating cards that tell the story from idea to shipped product
- * (on phones only the app window is shown).
+ * Hero artwork: what the company does, in one picture. A code-and-preview
+ * window sits in the middle; four floating cards around it stand for design,
+ * AI, cloud delivery and mobile apps. Nothing here depicts a specific client.
  * Each card drifts a little as the page scrolls. Everything is HTML and CSS,
  * so it stays sharp at any size; all text scales with the canvas width.
- *
- * To use a real product screenshot instead, replace the app window's contents
- * with <Image src="/hero.png" alt="..." fill className="object-cover object-top" />.
+ * On phones only the central window is shown.
  */
 export function HeroVisual({ progress }: { progress: MotionValue<number> }) {
   const drift = (from: number, to: number) => useTransform(progress, [0, 1], [from, to]);
   const yWindow = drift(24, 0);
-  const yIdea = drift(40, -12);
-  const yShipped = drift(64, -20);
-  const yStats = drift(20, -28);
-  const yDesign = drift(52, -4);
+  const yDesign = drift(40, -12);
+  const yCloud = drift(64, -20);
+  const yMobile = drift(20, -28);
+  const yAi = drift(52, -4);
 
   const card =
-    "absolute rounded-[1.4em] border border-white/70 bg-white/80 p-[1.3em] text-left shadow-[0_2.2em_4em_-1.6em_rgb(20_30_90/0.45)] backdrop-blur-xl";
+    "absolute rounded-[1.4em] border border-white/70 bg-white/85 p-[1.3em] shadow-[0_2.2em_4em_-1.6em_rgb(20_30_90/0.45)] backdrop-blur-xl max-sm:hidden";
+  const label = "text-[0.92em] font-medium text-muted";
+
+  const code: [string, string][] = [
+    ["text-violet", "export default function"],
+    ["text-fg", " Product() {"],
+    ["text-violet", "  return"],
+    ["text-fg", " ("],
+    ["text-electric", "    <Layout>"],
+    ["text-electric", "      <Header />"],
+    ["text-electric", "      <Dashboard"],
+    ["text-emerald-600", "        fast secure"],
+    ["text-electric", "      />"],
+    ["text-electric", "    </Layout>"],
+    ["text-fg", "  );"],
+    ["text-fg", "}"],
+  ];
+  // Group the tokens above into lines of code.
+  const lines = [[0, 1], [2, 3], [4], [5], [6], [7], [8], [9], [10], [11]];
 
   return (
     <div
@@ -34,100 +50,136 @@ export function HeroVisual({ progress }: { progress: MotionValue<number> }) {
       }}
     >
       <div className="absolute inset-0 text-left text-fg" style={{ fontSize: "clamp(7px, 1.32cqw, 16px)" }}>
-        {/* App window */}
+        {/* Code on the left, the running product on the right */}
         <motion.div
           style={{ y: yWindow }}
-          className="absolute left-1/2 top-[13%] w-[84%] -translate-x-1/2 overflow-hidden rounded-[1.6em] border border-white/80 bg-white shadow-[0_3em_6em_-2em_rgb(20_30_90/0.5)] sm:w-[54%]"
+          className="absolute left-1/2 top-[13%] w-[88%] -translate-x-1/2 overflow-hidden rounded-[1.6em] border border-white/80 bg-white shadow-[0_3em_6em_-2em_rgb(20_30_90/0.5)] sm:w-[56%]"
         >
-          <div className="flex items-center gap-[0.9em] border-b border-line px-[1.4em] py-[1em]">
-            <span className="grid size-[2em] place-items-center rounded-[0.6em] bg-linear-to-br from-electric to-violet text-[0.9em] font-semibold text-white">
-              C
+          <div className="flex items-center gap-[0.6em] border-b border-line px-[1.3em] py-[0.9em]">
+            <span className="size-[0.8em] rounded-full bg-fg/15" />
+            <span className="size-[0.8em] rounded-full bg-fg/15" />
+            <span className="size-[0.8em] rounded-full bg-fg/15" />
+            <span className="ml-[1em] rounded-t-[0.5em] border-b-2 border-electric px-[0.9em] py-[0.2em] font-medium">product.tsx</span>
+            <span className="px-[0.9em] text-muted">api.ts</span>
+            <span className="ml-auto flex items-center gap-[0.5em] rounded-full bg-emerald-100 px-[0.9em] py-[0.3em] font-medium text-emerald-700">
+              <span className="size-[0.6em] rounded-full bg-emerald-500" />
+              Live preview
             </span>
-            <span className="font-semibold">Clinic</span>
-            <span className="ml-auto rounded-full bg-surface px-[1em] py-[0.4em] text-muted">Today</span>
-            <span className="rounded-full bg-fg px-[1em] py-[0.4em] font-medium text-white">New booking</span>
           </div>
-          <div className="p-[1.5em]">
-            <p className="text-[1.7em] font-semibold tracking-tight">Appointments</p>
-            <p className="mt-[0.2em] text-muted">8 visits booked for today</p>
-            <ul className="mt-[1.2em] space-y-[0.7em]">
-              {[
-                ["09:30", "General check-up", "Confirmed", "bg-emerald-100 text-emerald-700", "from-sky-300 to-electric"],
-                ["11:00", "Video consultation", "In 20 min", "bg-electric/10 text-electric", "from-violet to-fuchsia-400"],
-                ["14:15", "Follow-up visit", "Confirmed", "bg-emerald-100 text-emerald-700", "from-amber-300 to-rose-400"],
-                ["16:40", "Lab results review", "Waiting", "bg-surface text-muted", "from-teal-300 to-sky-500"],
-              ].map(([time, title, status, pill, avatar]) => (
-                <li key={time} className="flex items-center gap-[1em] rounded-[1em] border border-line px-[1em] py-[0.8em]">
-                  <span className={`size-[2.4em] shrink-0 rounded-full bg-linear-to-br ${avatar}`} />
-                  <span className="flex-1">
-                    <span className="block font-medium">{title}</span>
-                    <span className="block text-muted">{time}</span>
-                  </span>
-                  <span className={`rounded-full px-[0.9em] py-[0.35em] font-medium ${pill}`}>{status}</span>
-                </li>
+
+          <div className="grid grid-cols-[1fr_1.05fr]">
+            <pre className="border-r border-line bg-surface/70 p-[1.4em] font-mono text-[0.95em] leading-[1.75]">
+              {lines.map((tokens, i) => (
+                <span key={i} className="block">
+                  <span className="mr-[1.2em] inline-block w-[1.2em] text-right text-fg/25">{i + 1}</span>
+                  {tokens.map((t) => (
+                    <span key={t} className={code[t][0]}>
+                      {code[t][1]}
+                    </span>
+                  ))}
+                </span>
               ))}
-            </ul>
+            </pre>
+
+            {/* Abstract preview of the page that code produces */}
+            <div className="space-y-[0.9em] p-[1.4em]">
+              <div className="flex items-center gap-[0.7em]">
+                <span className="size-[1.8em] rounded-[0.5em] bg-linear-to-br from-electric to-violet" />
+                <span className="h-[0.7em] w-[28%] rounded-full bg-fg/80" />
+                <span className="ml-auto h-[1.8em] w-[22%] rounded-full bg-fg" />
+              </div>
+              <div className="grid grid-cols-3 gap-[0.7em]">
+                {["from-electric/15 to-electric/5", "from-violet/15 to-violet/5", "from-sky-300/30 to-sky-300/10"].map((g) => (
+                  <div key={g} className={`rounded-[0.9em] bg-linear-to-br p-[0.9em] ${g}`}>
+                    <span className="block h-[0.5em] w-[60%] rounded-full bg-fg/25" />
+                    <span className="mt-[0.7em] block h-[1.1em] w-[45%] rounded-full bg-fg/75" />
+                  </div>
+                ))}
+              </div>
+              <div className="rounded-[0.9em] border border-line p-[0.9em]">
+                <svg viewBox="0 0 300 90" className="w-full" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="hv-area" x1="0" y1="0" x2="0" y2="1">
+                      <stop stopColor="#2f5bff" stopOpacity="0.25" />
+                      <stop offset="1" stopColor="#2f5bff" stopOpacity="0" />
+                    </linearGradient>
+                    <linearGradient id="hv-line" x1="0" y1="0" x2="1" y2="0">
+                      <stop stopColor="#2f5bff" />
+                      <stop offset="1" stopColor="#7c4dff" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 74 C40 68 55 46 95 50 S150 72 190 36 S255 22 300 8 V90 H0Z" fill="url(#hv-area)" />
+                  <path d="M0 74 C40 68 55 46 95 50 S150 72 190 36 S255 22 300 8" fill="none" stroke="url(#hv-line)" strokeWidth="3" strokeLinecap="round" />
+                </svg>
+              </div>
+              {[70, 52].map((w) => (
+                <div key={w} className="flex items-center gap-[0.8em]">
+                  <span className="size-[1.6em] shrink-0 rounded-full bg-fg/10" />
+                  <span className="h-[0.6em] rounded-full bg-fg/15" style={{ width: `${w}%` }} />
+                </div>
+              ))}
+            </div>
           </div>
         </motion.div>
 
-        {/* The idea */}
-        <motion.div style={{ y: yIdea }} className={`${card} left-[3.5%] top-[20%] w-[21%] max-sm:hidden`}>
-          <p className="text-muted">The idea</p>
-          <p className="mt-[0.5em] text-[1.25em] font-medium leading-snug tracking-tight">
-            “Patients should book a visit in under a minute.”
-          </p>
-          <p className="mt-[0.9em] flex items-center gap-[0.6em] text-muted">
-            <span className="size-[1.7em] rounded-full bg-linear-to-br from-amber-300 to-rose-400" />
-            Founder, day one
-          </p>
-        </motion.div>
-
-        {/* The design system */}
-        <motion.div style={{ y: yDesign }} className={`${card} bottom-[9%] left-[6%] w-[18%] max-sm:hidden`}>
-          <p className="text-muted">Design system</p>
-          <p className="mt-[0.3em] text-[2.6em] font-semibold leading-none tracking-tighter">Aa</p>
+        {/* UI/UX design */}
+        <motion.div style={{ y: yDesign }} className={`${card} left-[3.5%] top-[19%] w-[19%]`}>
+          <p className={label}>UI/UX Design</p>
+          <p className="mt-[0.25em] text-[2.8em] font-semibold leading-none tracking-tighter">Aa</p>
           <p className="mt-[0.9em] flex gap-[0.5em]">
             {["bg-fg", "bg-electric", "bg-violet", "bg-sky-300", "bg-surface border border-line"].map((c) => (
               <span key={c} className={`size-[1.7em] rounded-full ${c}`} />
             ))}
           </p>
+          <p className="mt-[0.9em] flex gap-[0.5em]">
+            <span className="h-[2em] flex-1 rounded-full bg-fg" />
+            <span className="h-[2em] flex-1 rounded-full border border-line bg-white" />
+          </p>
         </motion.div>
 
-        {/* Shipped */}
-        <motion.div style={{ y: yShipped }} className={`${card} right-[3.5%] top-[11%] w-[21%] max-sm:hidden`}>
-          <p className="flex items-center gap-[0.7em] font-medium">
-            <span className="grid size-[1.8em] place-items-center rounded-full bg-emerald-500 text-white">
+        {/* AI */}
+        <motion.div style={{ y: yAi }} className={`${card} bottom-[9%] left-[5.5%] w-[21%]`}>
+          <p className={label}>AI &amp; Machine Learning</p>
+          <p className="mt-[0.8em] flex items-center gap-[0.6em] rounded-[0.9em] bg-surface px-[0.9em] py-[0.7em]">
+            <Sparkles className="size-[1.2em] shrink-0 text-violet" />
+            Summarise this week
+          </p>
+          <div className="mt-[0.8em] space-y-[0.5em]">
+            <span className="block h-[0.55em] w-full rounded-full bg-linear-to-r from-electric/50 to-violet/50" />
+            <span className="block h-[0.55em] w-[86%] rounded-full bg-fg/12" />
+            <span className="block h-[0.55em] w-[60%] rounded-full bg-fg/12" />
+          </div>
+        </motion.div>
+
+        {/* Cloud delivery */}
+        <motion.div style={{ y: yCloud }} className={`${card} right-[3.5%] top-[11%] w-[20%]`}>
+          <p className={label}>Cloud &amp; Delivery</p>
+          <p className="mt-[0.7em] flex items-center gap-[0.7em] font-medium">
+            <span className="grid size-[1.8em] shrink-0 place-items-center rounded-full bg-emerald-500 text-white">
               <Check className="size-[1.1em]" strokeWidth={3} />
             </span>
-            Shipped to production
+            Deployed
           </p>
-          <p className="mt-[0.6em] text-muted">Version 2.4, all checks passed</p>
-          <span className="mt-[0.9em] block h-[0.45em] overflow-hidden rounded-full bg-surface">
-            <span className="block h-full w-full rounded-full bg-linear-to-r from-electric to-violet" />
-          </span>
+          <ul className="mt-[0.8em] space-y-[0.45em] text-muted">
+            {["Tests passed", "Security checked", "Live worldwide"].map((step) => (
+              <li key={step} className="flex items-center gap-[0.6em]">
+                <span className="size-[0.55em] rounded-full bg-emerald-500" />
+                {step}
+              </li>
+            ))}
+          </ul>
         </motion.div>
 
-        {/* The result */}
-        <motion.div style={{ y: yStats }} className={`${card} bottom-[8%] right-[5%] w-[22%] max-sm:hidden`}>
-          <p className="text-muted">Bookings this week</p>
-          <p className="mt-[0.2em] flex items-end gap-[0.6em]">
-            <span className="text-[2.4em] font-semibold leading-none tracking-tighter">1,284</span>
-            <span className="rounded-full bg-emerald-100 px-[0.7em] py-[0.25em] font-medium text-emerald-700">+38%</span>
-          </p>
-          <svg viewBox="0 0 200 54" className="mt-[0.9em] w-full" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="hv-area" x1="0" y1="0" x2="0" y2="1">
-                <stop stopColor="#2f5bff" stopOpacity="0.28" />
-                <stop offset="1" stopColor="#2f5bff" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="hv-line" x1="0" y1="0" x2="1" y2="0">
-                <stop stopColor="#2f5bff" />
-                <stop offset="1" stopColor="#7c4dff" />
-              </linearGradient>
-            </defs>
-            <path d="M0 44 C25 40 35 28 60 30 S95 42 120 22 S165 14 200 4 V54 H0Z" fill="url(#hv-area)" />
-            <path d="M0 44 C25 40 35 28 60 30 S95 42 120 22 S165 14 200 4" fill="none" stroke="url(#hv-line)" strokeWidth="3" strokeLinecap="round" />
-          </svg>
+        {/* Mobile */}
+        <motion.div style={{ y: yMobile }} className={`${card} bottom-[7%] right-[5%] w-[17%]`}>
+          <p className={label}>Mobile Apps</p>
+          <div className="mx-auto mt-[0.8em] w-[72%] rounded-[1.5em] border-[0.25em] border-fg bg-white p-[0.6em]">
+            <span className="mx-auto block h-[0.4em] w-[35%] rounded-full bg-fg/80" />
+            <span className="mt-[0.7em] block h-[3.6em] rounded-[0.8em] bg-linear-to-br from-electric to-violet" />
+            <span className="mt-[0.6em] block h-[0.5em] w-[80%] rounded-full bg-fg/20" />
+            <span className="mt-[0.4em] block h-[0.5em] w-[55%] rounded-full bg-fg/20" />
+            <span className="mt-[0.7em] block h-[1.6em] rounded-full bg-fg" />
+          </div>
         </motion.div>
       </div>
     </div>
