@@ -75,6 +75,7 @@ export function Footer() {
             <li className="flex gap-3">
               <MapPin size={18} className="mt-0.5 shrink-0 text-electric" aria-hidden="true" />
               <address className="not-italic">
+                <span className="block font-medium text-fg">{site.address.label}</span>
                 {site.address.line1}
                 <br />
                 {site.address.line2}

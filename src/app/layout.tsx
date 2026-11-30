@@ -34,6 +34,14 @@ const jsonLd = {
   email: site.email,
   telephone: site.phone,
   description: site.description,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.line1,
+    addressLocality: site.address.locality,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.countryCode,
+  },
   sameAs: site.socials.map((s) => s.href),
 };
 

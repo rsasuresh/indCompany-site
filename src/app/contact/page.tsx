@@ -18,7 +18,7 @@ export default function ContactPage() {
     { icon: Phone, label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
     {
       icon: MapPin,
-      label: "Office",
+      label: site.address.label,
       value: `${site.address.line1}, ${site.address.line2}, ${site.address.country}`,
     },
     { icon: Clock, label: "Hours", value: site.hours },
