@@ -12,9 +12,15 @@ export const site = {
   email: "hello@example.com",
   phone: "+00 000 000 0000",
   address: {
-    line1: "Your office address, Floor 0",
-    line2: "City, State 000000",
-    country: "Country",
+    label: "Registered office",
+    line1: "LGF-23, Sahara Complex, Mansoorabad, LB Nagar",
+    line2: "Hyderabad, Telangana 500068",
+    country: "India",
+    // Used for search engines (structured data)
+    locality: "Hyderabad",
+    region: "Telangana",
+    postalCode: "500068",
+    countryCode: "IN",
   },
   hours: "Monday to Friday, 9:30 am to 6:30 pm",
   founded: 2024,
