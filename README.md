@@ -31,6 +31,7 @@ Requires Node.js 20.9 or newer.
 | --- | --- |
 | Hero artwork with cards that drift on scroll | `src/components/sections/Hero.tsx`, `HeroVisual.tsx` |
 | Sideways-scrolling services reel | `src/components/sections/ServicesRail.tsx` |
+| Service pop-up window | `src/components/ui/Modal.tsx` (text comes from `src/content/services.ts`) |
 | Stacking service cards (Services page) | `src/components/sections/ServiceStack.tsx` |
 | Bento grid with animated tiles | `src/components/sections/WhyBento.tsx` |
 | Process line that draws on scroll | `src/components/sections/Process.tsx` |

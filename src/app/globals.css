@@ -215,6 +215,46 @@
     }
   }
 
+  /*
+   * Pop-up window built on the native <dialog> element.
+   * @starting-style and allow-discrete let it fade in and out with CSS alone.
+   */
+  dialog.modal {
+    margin: auto;
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    transition:
+      opacity 0.45s var(--ease-out-soft),
+      transform 0.45s var(--ease-out-soft),
+      overlay 0.45s allow-discrete,
+      display 0.45s allow-discrete;
+  }
+  dialog.modal[open] {
+    opacity: 1;
+    transform: none;
+    @starting-style {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+  }
+  dialog.modal::backdrop {
+    background: rgb(10 16 36 / 0);
+    backdrop-filter: blur(0);
+    transition:
+      background 0.45s ease-out,
+      backdrop-filter 0.45s ease-out,
+      overlay 0.45s allow-discrete,
+      display 0.45s allow-discrete;
+  }
+  dialog.modal[open]::backdrop {
+    background: rgb(10 16 36 / 0.45);
+    backdrop-filter: blur(8px);
+    @starting-style {
+      background: rgb(10 16 36 / 0);
+      backdrop-filter: blur(0);
+    }
+  }
+
   /* Highlight the label of whichever field is being filled in */
   .contact-form div:has(:is(input, select, textarea):focus-visible) > label {
     color: var(--color-electric);
