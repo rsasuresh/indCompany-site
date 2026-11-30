@@ -43,7 +43,7 @@ All entrances share one easing curve and tempo, defined as `ease` in `src/compon
 
 The site is white with dark navy text and blue/violet accents. Every section uses the same vertical spacing, set once as `--spacing-section` in `src/app/globals.css`.
 
-Current CSS features in use: `color-mix()` for derived tints, a registered `@property` for the animated gradient border, scroll-driven animation (`animation-timeline`) for the reading progress bar, container queries for the project mock-ups, `:has()` for form label highlighting, and native nesting. The progress bar simply does not appear in browsers that lack scroll-driven animation.
+Current CSS features in use: `color-mix()` for derived tints, a registered `@property` for the animated gradient border, scroll-driven animation (`animation-timeline`) for the reading progress bar, container query units for the hero and project artwork, `:has()` for form label highlighting, and native nesting. The progress bar simply does not appear in browsers that lack scroll-driven animation.
 
 All motion is switched off for visitors whose device is set to reduce motion.
 
@@ -54,7 +54,7 @@ Everything below is placeholder content and must be replaced:
 - **Brand and contact details** in `src/config/site.ts`, including `url` (used for SEO, sitemap and social previews).
 - **Client names** in the "Trusted by" strip. Drop real logo SVGs into `public/clients/` and render them in `src/components/sections/TrustedBy.tsx`.
 - **Testimonials, stats and projects.** These are invented examples. Use only real, approved quotes and figures.
-- **Project screenshots.** Cards draw an illustration by default. Add `image: "/projects/name.jpg"` to a project to show a real screenshot (served through `next/image`).
+- **Project screenshots.** Cards draw an abstract cover by default. Add `image: "/projects/name.jpg"` to a project to show a real screenshot (served through `next/image`).
 - **About image.** `OrbitVisual.tsx` is an animated emblem. A comment in the file shows how to swap in a photo.
 - **Tool names and the "+8" team chip** in `WhyBento.tsx` are examples; list the tools you really use.
 - **Contact form email.** Add your mail settings as described under "Contact form" below. Until you do, the live site shows visitors an error rather than pretending to send.

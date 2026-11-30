@@ -3,180 +3,157 @@ import type { Project } from "@/content/projects";
 
 /**
  * Cover for a project card. Uses the project's screenshot when `image` is set;
- * otherwise renders a detailed interface mock-up tinted with the project's hue.
+ * otherwise draws a bright gradient canvas, tinted with the project's hue, holding
+ * an abstract white interface (no real data, so nothing needs fact-checking).
  */
-export function ProjectArt({ project }: { project: Project }) {
+export function ProjectArt({ project, className }: { project: Project; className?: string }) {
   const { hue, art, title } = project;
-  const accent = `hsl(${hue} 95% 66%)`;
-  const accent2 = `hsl(${hue + 50} 90% 70%)`;
+  const accent = `hsl(${hue} 90% 58%)`;
+  const accent2 = `hsl(${hue + 45} 90% 64%)`;
+  const soft = `hsl(${hue} 90% 58% / 0.14)`;
 
   if (project.image) {
     return (
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className={`relative overflow-hidden ${className ?? ""}`}>
         <Image
           src={project.image}
           alt={`${title} screenshot`}
           fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover transition duration-1000 ease-out-soft group-hover:scale-105"
+          sizes="(min-width: 1024px) 60vw, 100vw"
+          className="object-cover transition duration-1000 ease-out-soft group-hover:scale-[1.03]"
         />
       </div>
     );
   }
 
+  const windowBar = (
+    <div className="flex items-center gap-[0.5em] border-b border-line px-[1.2em] py-[0.9em]">
+      <span className="size-[0.75em] rounded-full bg-fg/15" />
+      <span className="size-[0.75em] rounded-full bg-fg/15" />
+      <span className="size-[0.75em] rounded-full bg-fg/15" />
+      <span className="ml-[1em] h-[0.7em] w-[22%] rounded-full bg-fg/10" />
+    </div>
+  );
+  const windowClass =
+    "w-[80%] overflow-hidden rounded-[1.4em] border border-white/80 bg-white shadow-[0_3em_5em_-2em_rgb(20_30_90/0.45)]";
+
   return (
     <div
       aria-hidden="true"
-      className="mock relative aspect-[4/3] overflow-hidden leading-tight text-white/80"
-      style={{ background: `radial-gradient(120% 90% at 80% 0%, hsl(${hue + 40} 85% 34%), hsl(${hue} 80% 14%) 55%, #060817)` }}
+      className={`relative overflow-hidden [container-type:inline-size] ${className ?? ""}`}
+      style={{
+        background: `radial-gradient(60% 80% at 12% 12%, hsl(${hue} 95% 70%) 0%, transparent 62%), radial-gradient(60% 80% at 92% 18%, hsl(${hue + 45} 95% 72%) 0%, transparent 62%), radial-gradient(70% 70% at 60% 112%, hsl(${hue - 40} 90% 76%) 0%, transparent 60%), hsl(${hue} 80% 93%)`,
+      }}
     >
-      <div className="absolute -left-16 bottom-0 size-72 rounded-full opacity-50 blur-[80px]" style={{ background: accent }} />
-
-      <div className="absolute inset-0 grid place-items-center transition duration-1000 ease-out-soft group-hover:scale-[1.025]">
-        {art === "phone" ? (
-          <div className="flex h-[92%] translate-y-[14%] items-start gap-6">
-            <Phone tilt="-rotate-6">
-              <p className="text-[1.2em] font-semibold text-white">Good morning</p>
-              <div className="mt-2 rounded-2xl p-3 text-white" style={{ background: `linear-gradient(135deg, ${accent}, ${accent2})` }}>
-                <p className="opacity-80">Next appointment</p>
-                <p className="mt-1 text-[1.35em] font-semibold">10:30 today</p>
-                <p className="mt-3 w-fit rounded-full bg-white/25 px-2.5 py-1">Join call</p>
-              </div>
-              {["Dr. placeholder", "Lab results", "Prescriptions"].map((t) => (
-                <div key={t} className="mt-2 flex items-center gap-2 rounded-xl bg-white/8 p-2">
-                  <span className="size-6 rounded-full" style={{ background: accent, opacity: 0.7 }} />
-                  <span className="flex-1">{t}</span>
-                  <span className="opacity-50">›</span>
-                </div>
-              ))}
-            </Phone>
-            <Phone tilt="rotate-3 translate-y-10">
-              <p className="text-[1.2em] font-semibold text-white">This week</p>
-              <div className="mt-2 flex h-20 items-end gap-1.5 rounded-2xl bg-white/8 p-2.5">
-                {[40, 70, 55, 90, 62, 80, 48].map((h, i) => (
-                  <span key={i} className="flex-1 rounded-sm" style={{ height: `${h}%`, background: i === 3 ? accent2 : "rgb(255 255 255 / .3)" }} />
+      <div
+        className="absolute inset-0 grid place-items-center transition duration-1000 ease-out-soft group-hover:scale-[1.03]"
+        style={{ fontSize: "clamp(6px, 2cqw, 15px)" }}
+      >
+        {art === "dashboard" && (
+          <div className={windowClass}>
+            {windowBar}
+            <div className="grid grid-cols-[22%_1fr] gap-[1.2em] p-[1.2em]">
+              <div className="space-y-[0.7em]">
+                <span className="block h-[1.8em] rounded-[0.6em]" style={{ background: accent }} />
+                {[80, 65, 72, 50].map((w) => (
+                  <span key={w} className="block h-[0.65em] rounded-full bg-fg/12" style={{ width: `${w}%` }} />
                 ))}
               </div>
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <div className="rounded-xl bg-white/8 p-2">
-                  <p className="opacity-60">Orders</p>
-                  <p className="text-[1.35em] font-semibold text-white">128</p>
-                </div>
-                <div className="rounded-xl bg-white/8 p-2">
-                  <p className="opacity-60">Synced</p>
-                  <p className="text-[1.35em] font-semibold text-white">100%</p>
-                </div>
-              </div>
-              <p className="mt-2 rounded-full py-2 text-center font-medium text-white" style={{ background: accent }}>
-                New order
-              </p>
-            </Phone>
-          </div>
-        ) : (
-          <div className="glass-dark w-[84%] -rotate-2 overflow-hidden rounded-xl shadow-[0_40px_80px_-20px_rgb(0_0_0/0.8)]">
-            {/* window bar */}
-            <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
-              <span className="size-2 rounded-full bg-white/30" />
-              <span className="size-2 rounded-full bg-white/30" />
-              <span className="size-2 rounded-full bg-white/30" />
-              <span className="ml-3 rounded-md bg-white/8 px-6 py-0.5 text-[0.9em] text-white/60">{title}</span>
-            </div>
-
-            {art === "dashboard" && (
-              <div className="flex gap-3 p-3">
-                <ul className="w-[22%] space-y-1.5">
-                  {["Overview", "Invoices", "Clients", "Reports", "Settings"].map((t, i) => (
-                    <li key={t} className={`rounded-md px-2 py-1.5 ${i === 0 ? "text-white" : "opacity-60"}`} style={i === 0 ? { background: accent } : undefined}>
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex-1 space-y-2.5">
-                  <div className="grid grid-cols-3 gap-2">
-                    {[["Revenue", "84.2k"], ["Outstanding", "12.6k"], ["Paid on time", "94%"]].map(([k, v]) => (
-                      <div key={k} className="rounded-lg bg-white/8 p-2">
-                        <p className="opacity-60">{k}</p>
-                        <p className="mt-0.5 text-[1.35em] font-semibold text-white">{v}</p>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="flex h-24 items-end gap-1.5 rounded-lg bg-white/8 p-2.5">
-                    {[35, 52, 44, 68, 58, 74, 66, 88, 80, 96].map((h, i) => (
-                      <span key={i} className="flex-1 rounded-sm" style={{ height: `${h}%`, background: i > 6 ? accent2 : "rgb(255 255 255 / .3)" }} />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {art === "chat" && (
-              <div className="grid grid-cols-[1fr_1.1fr] gap-3 p-3">
-                <div className="space-y-1.5 rounded-lg bg-white/90 p-3 text-slate-400">
-                  <p className="font-semibold text-slate-700">Agreement.pdf</p>
-                  {[90, 100, 70, 95, 60, 100, 85, 40].map((w, i) => (
-                    <span key={i} className="block h-1.5 rounded-full" style={{ width: `${w}%`, background: i === 2 || i === 5 ? accent : "#cbd5e1" }} />
-                  ))}
-                </div>
-                <div className="space-y-2">
-                  <p className="w-fit rounded-xl rounded-bl-sm bg-white/12 px-3 py-2">What is the notice period?</p>
-                  <p className="rounded-xl rounded-br-sm px-3 py-2 text-white" style={{ background: accent }}>
-                    60 days, clause 9.2. Flagged: longer than your standard 30.
-                  </p>
-                  <div className="flex gap-1.5">
-                    {["Key terms", "Risks", "Dates"].map((t) => (
-                      <span key={t} className="rounded-full border border-white/20 px-2 py-1">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {art === "chart" && (
-              <div className="p-3">
-                <div className="flex items-center justify-between">
-                  <p className="text-[1.2em] font-semibold text-white">Live overview</p>
-                  <div className="flex gap-1.5">
-                    {["Day", "Week", "Month"].map((t, i) => (
-                      <span key={t} className="rounded-full px-2 py-1" style={i === 1 ? { background: accent, color: "white" } : { background: "rgb(255 255 255 / .08)" }}>
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <svg viewBox="0 0 300 110" className="mt-2 h-28 w-full" preserveAspectRatio="none">
-                  {[25, 55, 85].map((y) => (
-                    <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="white" strokeOpacity=".1" />
-                  ))}
-                  <path d="M0 92 C40 84 60 52 100 58 S160 88 200 40 S260 22 300 8 V110 H0Z" fill={accent} fillOpacity=".18" />
-                  <path d="M0 92 C40 84 60 52 100 58 S160 88 200 40 S260 22 300 8" fill="none" stroke={accent} strokeWidth="2.5" />
-                  <path d="M0 100 C50 96 70 78 110 80 S180 96 220 70 S270 58 300 50" fill="none" stroke={accent2} strokeWidth="2.5" strokeDasharray="2 7" strokeLinecap="round" />
-                  <circle cx="200" cy="40" r="4.5" fill="white" />
-                </svg>
-                <div className="mt-1 grid grid-cols-3 gap-2">
-                  {[["In transit", "42"], ["Delivered", "318"], ["Forecast", "+12%"]].map(([k, v]) => (
-                    <div key={k} className="rounded-lg bg-white/8 p-2">
-                      <p className="opacity-60">{k}</p>
-                      <p className="text-[1.3em] font-semibold text-white">{v}</p>
+              <div className="space-y-[1em]">
+                <div className="grid grid-cols-3 gap-[0.8em]">
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="rounded-[0.8em] p-[0.9em]" style={{ background: soft }}>
+                      <span className="block h-[0.5em] w-[55%] rounded-full bg-fg/25" />
+                      <span className="mt-[0.7em] block h-[1.1em] w-[40%] rounded-full bg-fg/75" />
                     </div>
                   ))}
                 </div>
+                <div className="flex h-[9em] items-end gap-[0.6em] rounded-[0.8em] border border-line p-[0.9em]">
+                  {[35, 52, 44, 68, 58, 74, 66, 88, 80, 96].map((h, i) => (
+                    <span key={i} className="flex-1 rounded-t-[0.3em]" style={{ height: `${h}%`, background: i > 6 ? accent : soft }} />
+                  ))}
+                </div>
               </div>
-            )}
+            </div>
           </div>
         )}
-      </div>
-    </div>
-  );
-}
 
-function Phone({ children, tilt }: { children: React.ReactNode; tilt: string }) {
-  return (
-    <div className={`glass-dark aspect-[9/18.5] h-full rounded-[2rem] p-2 shadow-[0_40px_80px_-20px_rgb(0_0_0/0.8)] ${tilt}`}>
-      <div className="h-full overflow-hidden rounded-[1.5rem] bg-[#03040a]/70 p-3">
-        <span className="mx-auto mb-3 block h-1.5 w-12 rounded-full bg-white/25" />
-        {children}
+        {art === "phone" && (
+          <div className="flex h-[88%] translate-y-[12%] items-start gap-[2.2em]">
+            {[accent, accent2].map((color, n) => (
+              <div
+                key={n}
+                className={`aspect-[9/18.5] h-full rounded-[2.4em] border-[0.35em] border-fg bg-white p-[0.9em] shadow-[0_3em_5em_-2em_rgb(20_30_90/0.5)] ${n ? "translate-y-[3em]" : ""}`}
+              >
+                <span className="mx-auto block h-[0.5em] w-[32%] rounded-full bg-fg/80" />
+                <span className="mt-[1em] block h-[30%] rounded-[1.1em]" style={{ background: `linear-gradient(135deg, ${color}, ${n ? accent : accent2})` }} />
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className="mt-[0.8em] flex items-center gap-[0.7em] rounded-[0.9em] border border-line p-[0.7em]">
+                    <span className="size-[1.6em] shrink-0 rounded-full" style={{ background: soft }} />
+                    <span className="h-[0.55em] flex-1 rounded-full bg-fg/15" />
+                  </span>
+                ))}
+                <span className="mt-[0.9em] block h-[2em] rounded-full bg-fg" />
+              </div>
+            ))}
+          </div>
+        )}
+
+        {art === "chat" && (
+          <div className={windowClass}>
+            {windowBar}
+            <div className="grid grid-cols-[1fr_1.15fr] gap-[1.2em] p-[1.2em]">
+              <div className="space-y-[0.6em] rounded-[0.9em] border border-line p-[1em]">
+                {[90, 100, 70, 95, 60, 100, 85, 45].map((w, i) => (
+                  <span
+                    key={i}
+                    className="block h-[0.6em] rounded-full"
+                    style={{ width: `${w}%`, background: i === 2 || i === 5 ? accent : "rgb(10 16 36 / 0.12)" }}
+                  />
+                ))}
+              </div>
+              <div className="flex flex-col gap-[0.8em]">
+                <span className="h-[2.6em] w-[72%] rounded-[1.1em] rounded-bl-[0.3em] bg-fg/8" />
+                <span className="h-[4.2em] w-[82%] self-end rounded-[1.1em] rounded-br-[0.3em]" style={{ background: `linear-gradient(135deg, ${accent}, ${accent2})` }} />
+                <span className="h-[2.6em] w-[58%] rounded-[1.1em] rounded-bl-[0.3em] bg-fg/8" />
+                <span className="mt-auto flex h-[2.6em] items-center gap-[0.7em] rounded-full border border-line px-[1em]">
+                  <span className="h-[0.55em] flex-1 rounded-full bg-fg/12" />
+                  <span className="size-[1.4em] rounded-full" style={{ background: accent }} />
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {art === "chart" && (
+          <div className={windowClass}>
+            {windowBar}
+            <div className="p-[1.2em]">
+              <div className="flex items-center gap-[0.6em]">
+                <span className="h-[0.9em] w-[26%] rounded-full bg-fg/75" />
+                <span className="ml-auto h-[1.7em] w-[12%] rounded-full bg-fg/8" />
+                <span className="h-[1.7em] w-[12%] rounded-full" style={{ background: accent }} />
+              </div>
+              <svg viewBox="0 0 300 110" className="mt-[1em] w-full" preserveAspectRatio="none">
+                {[25, 55, 85].map((y) => (
+                  <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="#0a1024" strokeOpacity=".07" />
+                ))}
+                <path d="M0 92 C40 84 60 52 100 58 S160 88 200 40 S260 22 300 8 V110 H0Z" fill={accent} fillOpacity=".14" />
+                <path d="M0 92 C40 84 60 52 100 58 S160 88 200 40 S260 22 300 8" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" />
+                <path d="M0 100 C50 96 70 78 110 80 S180 96 220 70 S270 58 300 50" fill="none" stroke={accent2} strokeWidth="3" strokeDasharray="1 8" strokeLinecap="round" />
+                <circle cx="200" cy="40" r="5" fill="white" stroke={accent} strokeWidth="3" />
+              </svg>
+              <div className="mt-[0.8em] grid grid-cols-3 gap-[0.8em]">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="rounded-[0.8em] p-[0.9em]" style={{ background: soft }}>
+                    <span className="block h-[0.5em] w-[55%] rounded-full bg-fg/25" />
+                    <span className="mt-[0.7em] block h-[1.1em] w-[40%] rounded-full bg-fg/75" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
