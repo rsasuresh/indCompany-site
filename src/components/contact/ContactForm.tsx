@@ -25,6 +25,7 @@ export function ContactForm() {
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [honeypot, setHoneypot] = useState("");
+  const [failure, setFailure] = useState("");
 
   const set = (key: keyof ContactValues) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const next = { ...values, [key]: e.target.value };
@@ -49,6 +50,7 @@ export function ContactForm() {
     }
 
     setStatus("sending");
+    setFailure("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -57,7 +59,13 @@ export function ContactForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        if (data.errors) setErrors(data.errors);
+        if (data.errors) {
+          // The server found a problem with a field: show it there and let the person fix it.
+          setErrors(data.errors);
+          setStatus("idle");
+          return;
+        }
+        if (typeof data.message === "string") setFailure(data.message);
         throw new Error("Request failed");
       }
       setStatus("sent");
@@ -180,7 +188,7 @@ export function ContactForm() {
         <p role="alert" className="mt-6 flex items-start gap-2.5 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-700">
           <CircleAlert size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
           <span>
-            Your message was not sent. Check your connection and try again, or email us at{" "}
+            {failure || "Your message was not sent. Check your connection and try again."} You can also email us at{" "}
             <a href={`mailto:${site.email}`} className="underline">
               {site.email}
             </a>

@@ -56,8 +56,30 @@ Everything below is placeholder content and must be replaced:
 - **Project screenshots.** Cards draw an illustration by default. Add `image: "/projects/name.jpg"` to a project to show a real screenshot (served through `next/image`).
 - **About image.** `OrbitVisual.tsx` is an animated emblem. A comment in the file shows how to swap in a photo.
 - **Tool names and the "+8" team chip** in `WhyBento.tsx` are examples; list the tools you really use.
-- **Contact form delivery.** The form validates and posts to `src/app/api/contact/route.ts`, which currently only logs the enquiry. Connect your email provider or CRM at the `TODO` in that file.
+- **Contact form email.** Add your mail settings as described under "Contact form" below. Until you do, the live site shows visitors an error rather than pretending to send.
 - **Map.** The contact page shows a map placeholder. Replace it with an embed of your office location.
+
+## Contact form
+
+The form emails each enquiry to your inbox over SMTP, so it works with Gmail / Google Workspace, Zoho, Microsoft 365 or any mailbox your host provides.
+
+**Set-up**
+
+1. Copy `.env.example` to `.env.local`.
+2. Fill in `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `CONTACT_TO`. For Gmail, create an App password (Google Account → Security → 2-Step Verification → App passwords) and use that as `SMTP_PASS`.
+3. Restart `npm run dev` and send a test message.
+4. When you deploy, add the same variables in your host's environment settings. `.env.local` is never committed.
+
+**What happens when someone presses "Send message"**
+
+1. The browser checks every field (`src/lib/contact.ts`) and shows any problems next to the field.
+2. It posts the data to `/api/contact` (`src/app/api/contact/route.ts`).
+3. The server discards bot submissions (a hidden field only bots fill in), allows at most 5 messages per 10 minutes from one address, and re-checks every field.
+4. It emails the enquiry to `CONTACT_TO` (`src/lib/mailer.ts`). The email's reply-to is the visitor, so pressing Reply answers them.
+5. It emails the visitor a short confirmation (turn off with `CONTACT_AUTOREPLY=false`).
+6. The page shows "Message sent", or a clear error if sending failed.
+
+Without mail settings: in development the enquiry is printed in the terminal and the form shows success, so you can try the form; on a live site the form shows an error.
 
 ## Structure
 
@@ -72,6 +94,8 @@ src/
   config/site.ts        brand and contact settings
   content/              all editable copy and data
   lib/contact.ts        form validation shared by browser and server
+  lib/mailer.ts         sends enquiry and confirmation emails
+  lib/rate-limit.ts     limits repeated submissions
 ```
 
 To add a page, create `src/app/<name>/page.tsx`, use `PageHeader` for the top, and add it to `navLinks`.
