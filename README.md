@@ -21,7 +21,7 @@ Requires Node.js 20.9 or newer.
 | Services (titles, descriptions, icons) | `src/content/services.ts` |
 | Client names, "Why choose us", process steps, testimonials, stats | `src/content/home.ts` |
 | Portfolio projects and categories | `src/content/projects.ts` |
-| Job openings, perks, company values | `src/content/careers.ts` |
+| Job openings (each gets its own page and application form), perks, company values | `src/content/careers.ts` |
 | Colors and fonts | `src/app/globals.css` (`@theme` block) |
 | Logo | `src/components/ui/Logo.tsx` and `src/app/icon.svg` |
 
@@ -53,6 +53,7 @@ Everything below is placeholder content and must be replaced:
 
 - **Brand and contact details** in `src/config/site.ts`, including `url` (used for SEO, sitemap and social previews).
 - **Client names** in the "Trusted by" strip. Drop real logo SVGs into `public/clients/` and render them in `src/components/sections/TrustedBy.tsx`.
+- **Job openings and the hiring steps** on the Careers page are examples. Edit them to match your real roles and process (including the "paid task" step).
 - **Testimonials, stats and projects.** These are invented examples. Use only real, approved quotes and figures.
 - **Project screenshots.** Cards draw an abstract cover by default. Add `image: "/projects/name.jpg"` to a project to show a real screenshot (served through `next/image`).
 - **About image.** `OrbitVisual.tsx` is an animated emblem. A comment in the file shows how to swap in a photo.
@@ -82,6 +83,20 @@ The form emails each enquiry to your inbox over SMTP, so it works with Gmail / G
 
 Without mail settings: in development the enquiry is printed in the terminal and the form shows success, so you can try the form; on a live site the form shows an error.
 
+## Job applications
+
+Each role in `src/content/careers.ts` gets its own page at `/careers/<slug>` with the role details and an application form. There is also an open "General application" page. To add a role, add an entry to `openings` with a unique `slug`; to close one, delete its entry.
+
+Applications use the same email settings as the contact form. When someone applies:
+
+1. The browser checks the fields and the CV (PDF or Word, up to 4 MB) using `src/lib/application.ts`.
+2. The form and file are posted to `/api/careers` (`src/app/api/careers/route.ts`).
+3. The server drops bot submissions, limits repeats (5 per 10 minutes per address) and re-checks everything, including the file.
+4. It emails the application to `CAREERS_TO` (or `CONTACT_TO` if that is not set) with the CV attached and the applicant as reply-to.
+5. It emails the applicant a confirmation, then the page shows "Application sent".
+
+Applications and CVs are not stored on the server; they exist only in your inbox. The 4 MB limit keeps uploads within the request limits of common hosts such as Vercel.
+
 ## Structure
 
 ```
@@ -95,7 +110,8 @@ src/
   config/site.ts        brand and contact settings
   content/              all editable copy and data
   lib/contact.ts        form validation shared by browser and server
-  lib/mailer.ts         sends enquiry and confirmation emails
+  lib/application.ts    job application rules shared by browser and server
+  lib/mailer.ts         sends enquiry, application and confirmation emails
   lib/rate-limit.ts     limits repeated submissions
 ```
 

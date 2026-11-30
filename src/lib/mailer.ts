@@ -1,5 +1,7 @@
 import nodemailer from "nodemailer";
 import { site } from "@/config/site";
+import { allRoles } from "@/content/careers";
+import type { ApplicationValues } from "@/lib/application";
 import type { ContactValues } from "@/lib/contact";
 
 /**
@@ -68,6 +70,52 @@ export async function sendEnquiry(v: ContactValues) {
       });
     } catch (error) {
       console.error("[contact] confirmation email failed", error);
+    }
+  }
+}
+
+/** Sends a job application, with the CV attached, to the hiring inbox, then a confirmation to the applicant. */
+export async function sendApplication(v: ApplicationValues, cv: { filename: string; content: Buffer }) {
+  const mail = transport();
+  const from = env.CONTACT_FROM || env.SMTP_USER!;
+  const to = env.CAREERS_TO || env.CONTACT_TO || env.SMTP_USER!;
+  const name = oneLine(v.name);
+  const role = allRoles.find((r) => r.slug === v.role)?.title ?? v.role;
+  // Keep only safe characters in the attachment name.
+  const filename = cv.filename.replace(/[^\w.\- ]+/g, "_").slice(-80);
+
+  const rows: [string, string][] = [
+    ["Role", role],
+    ["Name", name],
+    ["Email", v.email.trim()],
+    ["Phone", v.phone.trim()],
+    ["Portfolio / LinkedIn", v.link.trim() || "Not given"],
+  ];
+  const note = v.message.trim() || "No note added.";
+
+  await mail.sendMail({
+    from: `"${site.name} careers" <${from}>`,
+    to,
+    replyTo: `"${name.replace(/"/g, "")}" <${v.email.trim()}>`,
+    subject: `Application: ${role} (${name})`,
+    text: `${rows.map(([k, val]) => `${k}: ${val}`).join("\n")}\n\nNote from the applicant:\n${note}\n\nCV attached: ${filename}\n`,
+    html: `<table cellpadding="6" style="font-family:system-ui,sans-serif;font-size:15px;border-collapse:collapse">${rows
+      .map(([k, val]) => `<tr><td style="color:#566080">${k}</td><td><strong>${escapeHtml(val)}</strong></td></tr>`)
+      .join("")}</table><p style="font-family:system-ui,sans-serif;font-size:15px;color:#566080;margin:18px 0 6px">Note from the applicant</p><p style="font-family:system-ui,sans-serif;font-size:15px;white-space:pre-wrap;margin:0">${escapeHtml(note)}</p>`,
+    attachments: [{ filename, content: cv.content }],
+  });
+
+  if (env.CONTACT_AUTOREPLY !== "false") {
+    try {
+      await mail.sendMail({
+        from: `"${site.name}" <${from}>`,
+        to: v.email.trim(),
+        replyTo: to,
+        subject: `We received your application, ${name.split(" ")[0]}`,
+        text: `Hi ${name.split(" ")[0]},\n\nThank you for applying to ${site.name} (${role}). We have your application and CV, and we read every one. If your experience matches what we need, we will be in touch about next steps.\n\n${site.name}\n${site.email}\n`,
+      });
+    } catch (error) {
+      console.error("[careers] confirmation email failed", error);
     }
   }
 }
