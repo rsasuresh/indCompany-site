@@ -6,17 +6,16 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ease, RiseText } from "@/components/ui/Reveal";
 import { site } from "@/config/site";
-import { HeroPanel } from "./HeroPanel";
+import { HeroVisual } from "./HeroVisual";
 
 /**
- * Hero: headline, supporting text, two actions, and a product window that
- * starts tipped back in 3D and settles flat as the visitor scrolls.
+ * Hero: headline, supporting text, two actions, and an artwork panel that
+ * eases up to full size while its cards drift gently with the scroll.
  */
 export function Hero() {
   const panel = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: panel, offset: ["start end", "center center"] });
-  const rotateX = useTransform(scrollYProgress, [0, 1], [22, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
 
   const enter = (delay: number) => ({
     initial: { opacity: 0, y: 16 },
@@ -51,9 +50,9 @@ export function Hero() {
           </ButtonLink>
         </motion.div>
 
-        <motion.div {...enter(0.6)} ref={panel} className="mx-auto mt-20 max-w-6xl sm:mt-28" style={{ perspective: 1800 }}>
-          <motion.div style={{ rotateX, scale, transformOrigin: "50% 0%" }}>
-            <HeroPanel />
+        <motion.div {...enter(0.6)} ref={panel} className="mx-auto mt-20 max-w-6xl sm:mt-28">
+          <motion.div style={{ scale, transformOrigin: "50% 0%" }}>
+            <HeroVisual progress={scrollYProgress} />
           </motion.div>
         </motion.div>
       </Container>
