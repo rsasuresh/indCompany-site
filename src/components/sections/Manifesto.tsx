@@ -26,7 +26,7 @@ export function Manifesto() {
             <Reveal>
               <p className="display text-[1.85rem] leading-[1.18] text-fg sm:text-4xl sm:leading-[1.15] lg:text-[2.6rem]">
                 {site.name} is a young software studio with one simple promise:{" "}
-                <span className="serif">we build it properly.</span>{" "}
+                <span className="accent-word">we build it properly.</span>{" "}
                 <span className="text-muted">
                   Small on purpose, so the people who plan your product are the people who build it.
                 </span>
@@ -60,9 +60,9 @@ export function Stats({ className }: { className?: string }) {
   return (
     <dl className={`grid gap-4 sm:grid-cols-3 ${className ?? ""}`}>
       {stats.map((s) => (
-        <div key={s.label} className="flex flex-col-reverse rounded-3xl bg-surface p-8">
+        <div key={s.label} className="card flex flex-col-reverse rounded-2xl border-t-4 border-t-electric p-8">
           <dt className="mt-2 text-muted">{s.label}</dt>
-          <dd className="display text-6xl text-fg lg:text-7xl">
+          <dd className="display text-5xl text-electric lg:text-6xl">
             <CountUp value={s.value} />
           </dd>
         </div>

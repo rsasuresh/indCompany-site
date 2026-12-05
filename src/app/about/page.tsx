@@ -37,7 +37,7 @@ export default function AboutPage() {
                   <span className="text-muted">
                     good ideas slowed down by unclear plans, handovers and software nobody wanted to maintain.
                   </span>{" "}
-                  So we set up a studio that <span className="serif">works differently.</span>
+                  So we set up a studio that <span className="accent-word">works differently.</span>
                 </p>
               </Reveal>
               <div className="mt-12 grid gap-8 text-lg leading-relaxed text-muted sm:grid-cols-2">

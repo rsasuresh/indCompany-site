@@ -11,7 +11,7 @@ import { navLinks, site } from "@/config/site";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/** Floating capsule navigation. Slides away on scroll down, returns on scroll up. */
+/** Full-width white navigation bar. Slides away on scroll down, returns on scroll up. */
 export function Navbar() {
   const pathname = usePathname();
   const { scrollY } = useScroll();
@@ -39,11 +39,11 @@ export function Navbar() {
   return (
     <>
       <motion.header
-        animate={{ y: hidden && !open ? "-160%" : 0 }}
+        animate={{ y: hidden && !open ? "-110%" : 0 }}
         transition={{ duration: 0.6, ease }}
-        className="fixed inset-x-0 top-4 z-50 flex justify-center px-4"
+        className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white/95 backdrop-blur-md"
       >
-        <div className="glass flex h-14 w-full max-w-6xl items-center justify-between rounded-full pl-5 pr-2 shadow-[0_10px_30px_-18px_rgb(16_18_30/0.25)]">
+        <div className="mx-auto flex h-[4.5rem] w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
           <Logo />
 
           <nav aria-label="Main" className="hidden items-center lg:flex">
@@ -53,14 +53,14 @@ export function Navbar() {
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={clsx(
-                  "relative rounded-full px-3.5 py-1.5 text-sm transition-colors",
-                  isActive(link.href) ? "text-fg" : "text-muted hover:text-fg",
+                  "relative rounded-md px-3.5 py-2 text-[0.95rem] font-medium transition-colors",
+                  isActive(link.href) ? "text-electric" : "text-fg/75 hover:text-electric",
                 )}
               >
                 {isActive(link.href) && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-fg/6"
+                    className="absolute inset-x-3.5 -bottom-[1.05rem] h-0.5 rounded-full bg-electric"
                     transition={{ duration: 0.45, ease }}
                   />
                 )}
@@ -75,7 +75,7 @@ export function Navbar() {
             </ButtonLink>
             <button
               type="button"
-              className="grid size-10 place-items-center rounded-full bg-fg/6 lg:hidden"
+              className="grid size-10 place-items-center rounded-lg border border-line lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -99,7 +99,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-page px-6 pb-8 pt-28 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-page px-6 pb-8 pt-24 lg:hidden"
           >
             <ul className="relative">
               {navLinks.map((link, i) => (

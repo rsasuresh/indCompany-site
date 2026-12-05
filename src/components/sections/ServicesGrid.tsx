@@ -26,7 +26,7 @@ export function ServicesGrid() {
             eyebrow="Services"
             title={
               <>
-                Everything you need to <span className="serif">ship</span> a product
+                Everything you need to <span className="accent-word">ship</span> a product
               </>
             }
           >
@@ -51,19 +51,19 @@ export function ServicesGrid() {
                     setSelected(s);
                     setOpen(true);
                   }}
-                  className="card group flex h-full w-full cursor-pointer flex-col rounded-3xl p-7 text-left transition duration-500 ease-out-soft hover:-translate-y-1 hover:border-fg/15 hover:shadow-[0_24px_50px_-30px_rgb(16_18_30/0.3)]"
+                  className="card group flex h-full w-full cursor-pointer flex-col rounded-2xl p-7 text-left transition duration-300 ease-out-soft hover:-translate-y-1 hover:border-electric/40 hover:shadow-[0_24px_50px_-28px_rgb(37_99_235/0.35)]"
                 >
                   <span className="flex items-start justify-between">
-                    <span className="grid size-11 place-items-center rounded-xl bg-surface text-fg ring-1 ring-line transition-colors duration-500 group-hover:bg-fg group-hover:text-white group-hover:ring-fg">
+                    <span className="grid size-12 place-items-center rounded-xl bg-electric/[0.08] text-electric transition-colors duration-300 group-hover:bg-electric group-hover:text-white">
                       <s.icon size={20} strokeWidth={1.6} aria-hidden="true" />
                     </span>
                     <ArrowUpRight
                       size={18}
                       aria-hidden="true"
-                      className="text-muted/60 transition duration-500 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
+                      className="text-muted/60 transition duration-500 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-electric"
                     />
                   </span>
-                  <span className="mt-8 block text-lg sm:mt-12 font-medium leading-snug tracking-tight text-fg">{s.title}</span>
+                  <span className="mt-8 block text-lg sm:mt-12 font-semibold leading-snug tracking-tight text-fg">{s.title}</span>
                   <span className="mt-2.5 block text-[0.95rem] leading-relaxed text-muted">{s.summary}</span>
                 </button>
               </Reveal>
@@ -73,7 +73,7 @@ export function ServicesGrid() {
       </Container>
 
       <Modal open={open} onClose={() => setOpen(false)} labelledBy="service-modal-title">
-        <span className="grid size-12 place-items-center rounded-xl bg-fg text-white">
+        <span className="grid size-12 place-items-center rounded-xl bg-electric text-white">
           <selected.icon size={22} strokeWidth={1.6} aria-hidden="true" />
         </span>
         <h2 id="service-modal-title" className="display mt-7 pr-10 text-3xl text-fg sm:text-4xl">

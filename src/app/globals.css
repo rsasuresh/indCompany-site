@@ -5,19 +5,18 @@
  * Derived tints use color-mix(), so they track the base colors automatically.
  */
 @theme {
-  /* Warm, quiet neutrals with a single accent. */
-  --color-page: oklch(0.988 0.003 95);
-  --color-surface: oklch(0.966 0.004 95);
-  --color-raised: oklch(0.935 0.005 95);
-  --color-fg: oklch(0.2 0.012 270);
-  --color-muted: oklch(0.5 0.015 270);
-  --color-electric: oklch(0.55 0.2 266);
-  --color-violet: oklch(0.58 0.19 290);
-  --color-line: color-mix(in oklab, var(--color-fg) 10%, transparent);
+  /* Clean and professional: white page, cool slate greys, navy ink and one blue accent. */
+  --color-page: oklch(1 0 0);
+  --color-surface: oklch(0.982 0.004 250);
+  --color-raised: oklch(0.955 0.008 250);
+  --color-fg: oklch(0.24 0.045 262);
+  --color-muted: oklch(0.5 0.03 258);
+  --color-electric: oklch(0.53 0.2 262);
+  --color-violet: oklch(0.6 0.14 230);
+  --color-line: color-mix(in oklab, var(--color-fg) 11%, transparent);
 
   --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
@@ -130,17 +129,14 @@
 /* Large headline setting used for page and section titles */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
 }
 
-/* Serif italic accent for a word or two inside a headline */
-@utility serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+/* Accent for a word or two inside a headline: same typeface, in the brand blue */
+@utility accent-word {
+  color: var(--accent-word, var(--color-electric));
 }
 
 /* Frosted surface */
@@ -151,11 +147,11 @@
   -webkit-backdrop-filter: blur(18px) saturate(150%);
 }
 
-/* Quiet card: white, hairline edge, barely-there shadow */
+/* Crisp card: white, slate edge, soft lift */
 @utility card {
   background: white;
   border: 1px solid var(--color-line);
-  box-shadow: 0 1px 2px rgb(16 18 30 / 0.04);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -16px rgb(15 23 42 / 0.12);
 }
 
 /* Ink with a faint shift toward the accent at the end */

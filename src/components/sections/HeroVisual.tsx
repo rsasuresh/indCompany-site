@@ -9,9 +9,10 @@ import { motion, useTransform, type MotionValue } from "motion/react";
  * AI, cloud delivery and mobile apps. Nothing here depicts a specific client.
  * Each card drifts a little as the page scrolls. Everything is HTML and CSS,
  * so it stays sharp at any size; all text scales with the canvas width.
- * On phones only the central window is shown.
+ * On phones only the central window is shown. `compact` shows only that window,
+ * larger, for use in a narrow column beside the hero text.
  */
-export function HeroVisual({ progress }: { progress: MotionValue<number> }) {
+export function HeroVisual({ progress, compact = false }: { progress: MotionValue<number>; compact?: boolean }) {
   const drift = (from: number, to: number) => useTransform(progress, [0, 1], [from, to]);
   const yWindow = drift(24, 0);
   const yDesign = drift(40, -12);
@@ -19,8 +20,9 @@ export function HeroVisual({ progress }: { progress: MotionValue<number> }) {
   const yMobile = drift(20, -28);
   const yAi = drift(52, -4);
 
-  const card =
-    "absolute rounded-[1.4em] border border-white/80 bg-white/90 p-[1.3em] shadow-[0_1.6em_3.5em_-1.8em_rgb(16_18_30/0.28)] backdrop-blur-xl max-sm:hidden";
+  const card = compact
+    ? "hidden"
+    : "absolute rounded-[1.4em] border border-white/80 bg-white/90 p-[1.3em] shadow-[0_1.6em_3.5em_-1.8em_rgb(16_18_30/0.28)] backdrop-blur-xl max-sm:hidden";
   const label = "text-[0.92em] font-medium text-muted";
 
   const code: [string, string][] = [
@@ -43,17 +45,17 @@ export function HeroVisual({ progress }: { progress: MotionValue<number> }) {
   return (
     <div
       aria-hidden="true"
-      className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] border border-line [container-type:inline-size] sm:aspect-[16/9] sm:rounded-[2rem]"
+      className={`relative aspect-[4/3] overflow-hidden rounded-[1.5rem] border border-line shadow-[0_30px_80px_-40px_rgb(15_23_42/0.35)] [container-type:inline-size] sm:rounded-[2rem] ${compact ? "" : "sm:aspect-[16/9]"}`}
       style={{
         background:
-          "radial-gradient(55% 75% at 10% 15%, #d9dcff 0%, transparent 60%), radial-gradient(55% 80% at 90% 5%, #e7defc 0%, transparent 60%), radial-gradient(65% 70% at 75% 110%, #d6f0f7 0%, transparent 60%), radial-gradient(50% 60% at 12% 110%, #f6e3ee 0%, transparent 60%), #eef0f6",
+          "radial-gradient(55% 75% at 10% 15%, #d6e4ff 0%, transparent 60%), radial-gradient(55% 80% at 90% 5%, #dbeafe 0%, transparent 60%), radial-gradient(65% 70% at 75% 110%, #d5f0fb 0%, transparent 60%), radial-gradient(50% 60% at 12% 110%, #e6ecfb 0%, transparent 60%), #f1f5fb",
       }}
     >
-      <div className="absolute inset-0 text-left text-fg" style={{ fontSize: "clamp(7px, 1.32cqw, 16px)" }}>
+      <div className="absolute inset-0 text-left text-fg" style={{ fontSize: compact ? "clamp(7px, 2.05cqw, 15px)" : "clamp(7px, 1.32cqw, 16px)" }}>
         {/* Code on the left, the running product on the right */}
         <motion.div
           style={{ y: yWindow }}
-          className="absolute left-1/2 top-[13%] w-[88%] -translate-x-1/2 overflow-hidden rounded-[1.6em] border border-white/80 bg-white shadow-[0_2.4em_5em_-2em_rgb(16_18_30/0.3)] sm:w-[56%]"
+          className={`absolute left-1/2 w-[88%] -translate-x-1/2 overflow-hidden rounded-[1.6em] border border-white/80 bg-white shadow-[0_2.4em_5em_-2em_rgb(16_18_30/0.3)] ${compact ? "top-[9%] sm:w-[90%]" : "top-[13%] sm:w-[56%]"}`}
         >
           <div className="flex items-center gap-[0.6em] border-b border-line px-[1.3em] py-[0.9em]">
             <span className="size-[0.8em] rounded-full bg-fg/15" />

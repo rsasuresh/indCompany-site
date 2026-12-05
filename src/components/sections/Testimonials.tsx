@@ -44,7 +44,7 @@ export function Testimonials() {
             >
               <blockquote className="display max-w-4xl text-[1.7rem] leading-[1.22] text-fg sm:text-4xl sm:leading-[1.2] lg:text-[2.6rem]">“{t.quote}”</blockquote>
               <figcaption className="mt-8 flex items-center gap-4">
-                <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-fg text-lg font-medium text-white">
+                <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-electric text-lg font-semibold text-white">
                   {t.name.charAt(0)}
                 </span>
                 <span>
@@ -66,11 +66,11 @@ export function Testimonials() {
                 onClick={() => setIndex(i)}
                 className={clsx("group w-full pt-5 text-left transition-colors", i === index ? "text-fg" : "text-muted hover:text-fg")}
               >
-                <span className="relative mb-5 block h-px bg-fg/15">
+                <span className="relative mb-5 block h-1 overflow-hidden rounded-full bg-fg/10">
                   {i === index && (
                     <motion.span
                       key={`${index}-${paused}`}
-                      className="absolute inset-0 origin-left bg-fg"
+                      className="absolute inset-0 origin-left bg-electric"
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: paused ? 0.02 : 1 }}
                       transition={{ duration: paused ? 0.3 : DURATION / 1000, ease: "linear" }}

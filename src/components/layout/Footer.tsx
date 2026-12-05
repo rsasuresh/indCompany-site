@@ -8,11 +8,11 @@ import { services } from "@/content/services";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-surface">
+    <footer className="relative overflow-hidden bg-fg text-white/70">
       <Container className="grid gap-14 pb-14 pt-20 md:grid-cols-2 lg:grid-cols-[1.5fr_1.2fr_0.8fr_1.2fr]">
         <div>
-          <Logo />
-          <p className="mt-6 max-w-xs text-[0.95rem] leading-relaxed text-muted">{site.description}</p>
+          <Logo onDark />
+          <p className="mt-6 max-w-xs text-[0.95rem] leading-relaxed text-white/70">{site.description}</p>
           <ul className="mt-7 flex gap-2">
             {site.socials.map((s) => (
               <li key={s.label}>
@@ -21,7 +21,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="grid size-10 place-items-center rounded-full border border-line bg-white text-muted transition duration-300 hover:border-fg/25 hover:text-fg"
+                  className="grid size-10 place-items-center rounded-lg border border-white/15 text-white/75 transition duration-300 hover:border-electric hover:bg-electric hover:text-white"
                 >
                   <SocialIcon name={s.icon} />
                 </a>
@@ -31,11 +31,11 @@ export function Footer() {
         </div>
 
         <nav aria-label="Services">
-          <h2 className="font-sans text-sm font-medium tracking-normal text-fg">Services</h2>
-          <ul className="mt-5 space-y-3 text-[0.95rem] text-muted">
+          <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-white">Services</h2>
+          <ul className="mt-5 space-y-3 text-[0.95rem] text-white/70">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services#${s.slug}`} className="transition-colors hover:text-fg">
+                <Link href={`/services#${s.slug}`} className="transition-colors hover:text-white">
                   {s.title}
                 </Link>
               </li>
@@ -44,11 +44,11 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Quick links">
-          <h2 className="font-sans text-sm font-medium tracking-normal text-fg">Quick links</h2>
-          <ul className="mt-5 space-y-3 text-[0.95rem] text-muted">
+          <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-white">Quick links</h2>
+          <ul className="mt-5 space-y-3 text-[0.95rem] text-white/70">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="group inline-flex items-center gap-1 transition-colors hover:text-fg">
+                <Link href={l.href} className="group inline-flex items-center gap-1 transition-colors hover:text-white">
                   {l.label}
                   <ArrowUpRight size={14} aria-hidden="true" className="opacity-0 transition group-hover:opacity-100" />
                 </Link>
@@ -58,24 +58,24 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="font-sans text-sm font-medium tracking-normal text-fg">Contact</h2>
-          <ul className="mt-5 space-y-4 text-[0.95rem] text-muted">
+          <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-white">Contact</h2>
+          <ul className="mt-5 space-y-4 text-[0.95rem] text-white/70">
             <li className="flex gap-3">
-              <Mail size={18} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
-              <a href={`mailto:${site.email}`} className="transition-colors hover:text-fg">
+              <Mail size={18} className="mt-0.5 shrink-0 text-white/50" aria-hidden="true" />
+              <a href={`mailto:${site.email}`} className="transition-colors hover:text-white">
                 {site.email}
               </a>
             </li>
             <li className="flex gap-3">
-              <Phone size={18} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="transition-colors hover:text-fg">
+              <Phone size={18} className="mt-0.5 shrink-0 text-white/50" aria-hidden="true" />
+              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="transition-colors hover:text-white">
                 {site.phone}
               </a>
             </li>
             <li className="flex gap-3">
-              <MapPin size={18} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
+              <MapPin size={18} className="mt-0.5 shrink-0 text-white/50" aria-hidden="true" />
               <address className="not-italic">
-                <span className="block font-medium text-fg">{site.address.label}</span>
+                <span className="block font-medium text-white">{site.address.label}</span>
                 {site.address.line1}
                 <br />
                 {site.address.line2}
@@ -87,11 +87,11 @@ export function Footer() {
         </div>
       </Container>
 
-      <Container className="flex flex-col gap-2 border-t border-line py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+      <Container className="flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {new Date().getFullYear()} {site.legalName} All rights reserved.
         </p>
-        <a href="#main" className="transition-colors hover:text-fg">
+        <a href="#main" className="transition-colors hover:text-white">
           Back to top
         </a>
       </Container>
@@ -99,7 +99,7 @@ export function Footer() {
       {/* Oversized wordmark, cropped by the bottom of the page */}
       <p
         aria-hidden="true"
-        className="display pointer-events-none -mb-[0.22em] select-none whitespace-nowrap text-center text-[18.4vw] leading-none text-fg/[0.05]"
+        className="display pointer-events-none -mb-[0.22em] select-none whitespace-nowrap text-center text-[18.4vw] leading-none text-white/[0.04]"
       >
         {site.name}
       </p>

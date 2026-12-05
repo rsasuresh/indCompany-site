@@ -23,7 +23,7 @@ export function ServiceStack() {
                 />
 
                 <div className="relative flex flex-col">
-                  <span className="grid size-12 place-items-center rounded-xl bg-fg text-white">
+                  <span className="grid size-12 place-items-center rounded-xl bg-electric text-white">
                     <s.icon size={22} strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <h2 className="display mt-10 max-w-xl text-3xl text-fg sm:text-5xl">{s.title}</h2>
