@@ -15,33 +15,26 @@ export function ServiceStack() {
               className="mb-8 scroll-mt-28 lg:sticky"
               style={{ top: `calc(6.5rem + ${i * 0.6}rem)` }}
             >
-              <article className="group relative grid min-h-[30rem] gap-10 overflow-hidden rounded-[2.5rem] border border-line bg-surface p-8 shadow-[0_-30px_70px_-40px_rgb(10_16_36/0.35)] sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:p-16">
-                <span
-                  aria-hidden="true"
-                  className="absolute -right-32 -top-32 size-[28rem] rounded-full blur-[110px]"
-                  style={{ background: `hsl(${225 + i * 8} 90% 65% / 0.28)` }}
-                />
+              <article className="group relative grid min-h-[28rem] gap-10 overflow-hidden rounded-[2rem] border border-line bg-white p-8 shadow-[0_-24px_60px_-40px_rgb(16_18_30/0.25)] sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:p-14">
                 <s.icon
                   aria-hidden="true"
                   strokeWidth={0.5}
-                  className="absolute -bottom-16 -right-12 size-[22rem] text-fg/[0.045]"
+                  className="absolute -bottom-16 -right-12 size-[22rem] text-fg/[0.035]"
                 />
 
                 <div className="relative flex flex-col">
-                  <span className="grid size-16 place-items-center rounded-2xl bg-linear-to-br from-electric to-violet text-white shadow-[0_14px_40px_-8px_rgb(68_112_255/0.9)]">
-                    <s.icon size={30} strokeWidth={1.4} aria-hidden="true" />
+                  <span className="grid size-12 place-items-center rounded-xl bg-fg text-white">
+                    <s.icon size={22} strokeWidth={1.6} aria-hidden="true" />
                   </span>
-                  <h2 className="display mt-10 max-w-xl text-4xl text-fg sm:text-6xl">{s.title}</h2>
-                  <p className="mt-6 max-w-xl text-xl leading-relaxed text-fg/90">{s.summary}</p>
-                  <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{s.detail}</p>
+                  <h2 className="display mt-10 max-w-xl text-3xl text-fg sm:text-5xl">{s.title}</h2>
+                  <p className="mt-5 max-w-xl text-lg leading-relaxed text-fg/85">{s.summary}</p>
+                  <p className="mt-3 max-w-xl leading-relaxed text-muted">{s.detail}</p>
                 </div>
 
-                <ul className="relative self-end space-y-4 lg:pb-2">
+                <ul className="relative self-end space-y-2.5 lg:pb-2">
                   {s.deliverables.map((d) => (
-                    <li key={d} className="glass flex items-center gap-4 rounded-2xl px-5 py-4 text-lg text-fg">
-                      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-electric/12 text-electric">
-                        <Check size={16} aria-hidden="true" />
-                      </span>
+                    <li key={d} className="flex items-center gap-3 rounded-xl bg-surface px-4 py-3.5 text-fg">
+                      <Check size={16} className="shrink-0 text-electric" aria-hidden="true" />
                       {d}
                     </li>
                   ))}

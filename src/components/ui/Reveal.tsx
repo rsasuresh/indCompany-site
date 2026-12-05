@@ -11,7 +11,7 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-8% 0px" }}
       transition={{ duration: 0.9, delay, ease }}
@@ -21,7 +21,7 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   );
 }
 
-/** A heading that eases into focus: a soft fade with a slight blur clearing. */
+/** A heading that eases into place with a soft fade. */
 export function RiseText({
   text,
   as: Tag = "h2",
@@ -37,13 +37,13 @@ export function RiseText({
   immediate?: boolean;
 }) {
   const MotionTag = motion[Tag];
-  const shown = { opacity: 1, y: 0, filter: "blur(0px)" };
+  const shown = { opacity: 1, y: 0 };
   return (
     <MotionTag
       className={className}
-      initial={{ opacity: 0, y: 14, filter: "blur(10px)" }}
+      initial={{ opacity: 0, y: 12 }}
       {...(immediate ? { animate: shown } : { whileInView: shown, viewport: { once: true, margin: "-8% 0px" } })}
-      transition={{ duration: 1.1, delay, ease }}
+      transition={{ duration: 0.9, delay, ease }}
     >
       {text}
     </MotionTag>

@@ -1,12 +1,10 @@
-"use client";
+import { ViewTransition } from "react";
 
-import { motion } from "motion/react";
-
-/** Re-mounts on every navigation: the new page fades in gently. */
+/**
+ * Re-mounts on every navigation. React's <ViewTransition> hands the swap to the
+ * browser's View Transitions API, so pages crossfade natively (timing in globals.css).
+ * Browsers without support simply switch pages instantly.
+ */
 export default function Template({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, ease: "easeOut" }}>
-      {children}
-    </motion.div>
-  );
+  return <ViewTransition>{children}</ViewTransition>;
 }

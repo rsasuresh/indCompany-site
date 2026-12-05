@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <>
-      <PageHeader title="Work we are proud to put our name on.">
+      <PageHeader eyebrow="Portfolio" title="Work we are proud to put our name on.">
         Web apps, mobile apps, AI projects and SaaS products. Filter by the kind of work you have in mind.
       </PageHeader>
-      <section className="section-b pt-8">
+      <section className="section-b">
         <Container>
           <PortfolioGrid />
         </Container>

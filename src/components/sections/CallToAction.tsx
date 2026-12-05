@@ -1,39 +1,39 @@
+import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Reveal, RiseText } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
+import { site } from "@/config/site";
 
-/** Closing call to action: the one saturated panel on an otherwise white page. */
+/** Closing call to action: one dark panel with a soft glow at the bottom edge. */
 export function CallToAction() {
   return (
-    <section className="section-y">
+    <section className="section-b">
       <Container>
-        <div className="rounded-[3rem]">
-          <div className="relative overflow-hidden rounded-[3rem] bg-linear-to-br from-electric via-[#5a55ff] to-violet px-6 py-28 text-center sm:px-16 sm:py-40">
-            <div aria-hidden="true" className="absolute inset-0">
-              <div className="animate-drift absolute -left-[10%] -top-[30%] size-[45vw] rounded-full bg-white/25 blur-[110px]" />
-              <div className="animate-drift absolute -bottom-[40%] right-[-5%] size-[45vw] rounded-full bg-[#0a1024]/45 blur-[110px] [animation-delay:-8s]" />
-              <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice">
-                {Array.from({ length: 9 }).map((_, i) => (
-                  <circle key={i} cx="600" cy="720" r={160 + i * 80} fill="none" stroke="white" strokeOpacity={0.4 - i * 0.04} />
-                ))}
-              </svg>
+        <Reveal>
+          <div className="relative isolate overflow-hidden rounded-[2rem] bg-fg px-6 py-20 text-center sm:rounded-[2.5rem] sm:px-16 sm:py-28">
+            <div aria-hidden="true" className="absolute inset-0 -z-10">
+              <div className="absolute inset-0 bg-[radial-gradient(55%_70%_at_50%_115%,color-mix(in_oklab,var(--color-electric)_55%,transparent),transparent)]" />
+              <div className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.05)_1px,transparent_1px)] bg-size-[64px_64px] [mask-image:radial-gradient(70%_60%_at_50%_100%,black,transparent)]" />
             </div>
 
-            <RiseText
-              text="Have an Idea? Let's Build Something Amazing."
-              className="display relative mx-auto max-w-[15ch] text-[10.4vw] text-white sm:text-7xl lg:text-[6.63rem]"
-            />
-            <Reveal delay={0.3} className="relative">
-              <p className="mx-auto mt-8 max-w-xl text-xl text-white/90">
-                Tell us what you have in mind. We reply within one working day with honest first thoughts and next
-                steps.
-              </p>
-              <ButtonLink href="/contact" variant="light" size="xl" className="mt-12">
-                Start Your Project
+            <p className="text-sm font-medium text-white/55">Let&apos;s talk</p>
+            <h2 className="display mx-auto mt-5 max-w-[16ch] text-[2.4rem] text-white sm:text-6xl lg:text-[4.25rem]">
+              Have an idea? Let&apos;s build something <span className="serif">amazing.</span>
+            </h2>
+            <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-white/70">
+              Tell us what you have in mind. We reply within one working day with honest first thoughts and next steps.
+            </p>
+            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+              <ButtonLink href="/contact" variant="light">
+                Start your project
+                <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </ButtonLink>
-            </Reveal>
+              <a href={`mailto:${site.email}`} className="text-[0.95rem] text-white/70 underline-offset-4 transition-colors hover:text-white hover:underline">
+                or email {site.email}
+              </a>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

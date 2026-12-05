@@ -3,7 +3,7 @@ import type { Project } from "@/content/projects";
 
 /**
  * Cover for a project card. Uses the project's screenshot when `image` is set;
- * otherwise draws a bright gradient canvas, tinted with the project's hue, holding
+ * otherwise draws a soft gradient canvas, tinted with the project's hue, holding
  * an abstract white interface (no real data, so nothing needs fact-checking).
  */
 export function ProjectArt({ project, className }: { project: Project; className?: string }) {
@@ -35,14 +35,14 @@ export function ProjectArt({ project, className }: { project: Project; className
     </div>
   );
   const windowClass =
-    "w-[80%] overflow-hidden rounded-[1.4em] border border-white/80 bg-white shadow-[0_3em_5em_-2em_rgb(20_30_90/0.45)]";
+    "w-[80%] overflow-hidden rounded-[1.4em] border border-white/80 bg-white shadow-[0_2.5em_4.5em_-2em_rgb(16_18_30/0.3)]";
 
   return (
     <div
       aria-hidden="true"
       className={`relative overflow-hidden [container-type:inline-size] ${className ?? ""}`}
       style={{
-        background: `radial-gradient(60% 80% at 12% 12%, hsl(${hue} 95% 70%) 0%, transparent 62%), radial-gradient(60% 80% at 92% 18%, hsl(${hue + 45} 95% 72%) 0%, transparent 62%), radial-gradient(70% 70% at 60% 112%, hsl(${hue - 40} 90% 76%) 0%, transparent 60%), hsl(${hue} 80% 93%)`,
+        background: `radial-gradient(60% 80% at 12% 12%, hsl(${hue} 85% 82%) 0%, transparent 62%), radial-gradient(60% 80% at 92% 18%, hsl(${hue + 45} 80% 85%) 0%, transparent 62%), radial-gradient(70% 70% at 60% 112%, hsl(${hue - 40} 75% 86%) 0%, transparent 60%), hsl(${hue} 45% 95%)`,
       }}
     >
       <div

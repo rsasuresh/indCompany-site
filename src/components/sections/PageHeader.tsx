@@ -3,30 +3,33 @@
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
-import { RiseText } from "@/components/ui/Reveal";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { ease } from "@/components/ui/Reveal";
 
-/** Shared full-height opening for inner pages. */
-export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
+/** Shared opening for inner pages: an optional label, the title and a short introduction. */
+export function PageHeader({ title, eyebrow, children }: { title: ReactNode; eyebrow?: string; children: ReactNode }) {
+  const enter = (delay: number) => ({
+    initial: { opacity: 0, y: 14 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.9, delay, ease },
+  });
+
   return (
-    <section className="relative isolate flex min-h-[82svh] items-end overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="animate-drift absolute -top-[30%] left-[5%] size-[55vw] rounded-full bg-electric/15 blur-[150px]" />
-        <div className="animate-drift absolute -top-[20%] right-[-10%] size-[45vw] rounded-full bg-violet/15 blur-[150px] [animation-delay:-9s]" />
-        <svg className="absolute inset-0 h-full w-full opacity-70" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <circle key={i} cx="950" cy="-60" r={140 + i * 95} fill="none" stroke="#2f5bff" strokeOpacity={0.22 - i * 0.022} />
-          ))}
-        </svg>
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-b from-transparent to-page" />
-      </div>
-      <Container className="pb-20 pt-44 sm:pb-28">
-        <RiseText as="h1" immediate delay={0.25} text={title} className="display text-gradient max-w-6xl text-[10.4vw] sm:text-7xl lg:text-[7.02rem]" />
-        <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 max-w-2xl text-xl leading-relaxed text-muted sm:text-2xl"
-        >
+    <section className="relative isolate overflow-hidden pb-16 pt-40 sm:pb-24 sm:pt-48">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(50%_60%_at_15%_0%,color-mix(in_oklab,var(--color-electric)_9%,transparent),transparent)]"
+      />
+      <Container>
+        {eyebrow && (
+          <motion.div {...enter(0)}>
+            <Eyebrow className="mb-6">{eyebrow}</Eyebrow>
+          </motion.div>
+        )}
+        <motion.h1 {...enter(0.06)} className="display max-w-4xl text-[2.6rem] text-fg sm:text-6xl lg:text-[4.5rem]">
+          {title}
+        </motion.h1>
+        <motion.p {...enter(0.16)} className="mt-8 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
           {children}
         </motion.p>
       </Container>
