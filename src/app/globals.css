@@ -5,23 +5,25 @@
  * Derived tints use color-mix(), so they track the base colors automatically.
  */
 @theme {
-  --color-page: #ffffff;
-  --color-surface: #f6f7fd;
-  --color-raised: #eceffb;
-  --color-fg: #0a1024;
-  --color-muted: #566080;
-  --color-electric: #2f5bff;
-  --color-violet: #7c4dff;
-  --color-line: color-mix(in oklab, var(--color-fg) 11%, transparent);
+  /* Warm, quiet neutrals with a single accent. */
+  --color-page: oklch(0.988 0.003 95);
+  --color-surface: oklch(0.966 0.004 95);
+  --color-raised: oklch(0.935 0.005 95);
+  --color-fg: oklch(0.2 0.012 270);
+  --color-muted: oklch(0.5 0.015 270);
+  --color-electric: oklch(0.55 0.2 266);
+  --color-violet: oklch(0.58 0.19 290);
+  --color-line: color-mix(in oklab, var(--color-fg) 10%, transparent);
 
   --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* One spacing rhythm for every section */
-  --spacing-section: clamp(6rem, 12vw, 11rem);
+  --spacing-section: clamp(5.5rem, 10vw, 9.5rem);
 
   --animate-marquee: marquee 70s linear infinite;
   --animate-marquee-reverse: marquee 85s linear infinite reverse;
@@ -84,6 +86,7 @@
 @layer base {
   html {
     overflow-x: clip;
+    interpolate-size: allow-keywords;
     scroll-padding-top: 6rem;
     background: var(--color-page);
     color-scheme: light;
@@ -99,7 +102,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   p {
@@ -127,30 +130,37 @@
 /* Large headline setting used for page and section titles */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.05em;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
 }
 
-/* Frosted white surface */
+/* Serif italic accent for a word or two inside a headline */
+@utility serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Frosted surface */
 @utility glass {
-  background: color-mix(in oklab, white 72%, transparent);
+  background: color-mix(in oklab, var(--color-page) 78%, transparent);
   border: 1px solid var(--color-line);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
 }
 
-/* Soft lifted card */
+/* Quiet card: white, hairline edge, barely-there shadow */
 @utility card {
-  background: var(--color-surface);
+  background: white;
   border: 1px solid var(--color-line);
-  box-shadow:
-    0 1px 0 0 white inset,
-    0 30px 60px -40px color-mix(in oklab, var(--color-electric) 35%, transparent);
+  box-shadow: 0 1px 2px rgb(16 18 30 / 0.04);
 }
 
+/* Ink with a faint shift toward the accent at the end */
 @utility text-gradient {
-  background: linear-gradient(100deg, var(--color-fg) 15%, var(--color-electric) 60%, var(--color-violet) 100%);
+  background: linear-gradient(100deg, var(--color-fg) 55%, color-mix(in oklab, var(--color-fg) 55%, var(--color-electric)) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -158,7 +168,7 @@
 
 @utility text-outline {
   color: transparent;
-  -webkit-text-stroke: 1px color-mix(in oklab, var(--color-electric) 30%, transparent);
+  -webkit-text-stroke: 1px var(--color-line);
 }
 
 @utility no-scrollbar {
@@ -183,30 +193,6 @@
 }
 
 @layer components {
-  /* Reading progress bar, driven by scroll position with no JavaScript */
-  .scroll-progress {
-    position: fixed;
-    inset: 0 0 auto 0;
-    z-index: 60;
-    height: 3px;
-    transform-origin: left;
-    background: linear-gradient(90deg, var(--color-electric), var(--color-violet));
-    display: none;
-  }
-  @supports (animation-timeline: scroll()) {
-    .scroll-progress {
-      display: block;
-      transform: scaleX(0);
-      animation: scroll-progress linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-  @keyframes scroll-progress {
-    to {
-      transform: scaleX(1);
-    }
-  }
-
   /*
    * Pop-up window built on the native <dialog> element.
    * @starting-style and allow-discrete let it fade in and out with CSS alone.
@@ -230,7 +216,7 @@
     }
   }
   dialog.modal::backdrop {
-    background: rgb(10 16 36 / 0);
+    background: rgb(16 18 30 / 0);
     backdrop-filter: blur(0);
     transition:
       background 0.45s ease-out,
@@ -239,10 +225,10 @@
       display 0.45s allow-discrete;
   }
   dialog.modal[open]::backdrop {
-    background: rgb(10 16 36 / 0.45);
+    background: rgb(16 18 30 / 0.35);
     backdrop-filter: blur(8px);
     @starting-style {
-      background: rgb(10 16 36 / 0);
+      background: rgb(16 18 30 / 0);
       backdrop-filter: blur(0);
     }
   }
@@ -256,6 +242,13 @@
   }
 }
 
+/* Page-to-page crossfade, driven by React's <ViewTransition> on navigation */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: var(--ease-out-soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -263,8 +256,5 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  .scroll-progress {
-    display: none;
   }
 }

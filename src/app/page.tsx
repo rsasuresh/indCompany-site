@@ -3,7 +3,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Manifesto } from "@/components/sections/Manifesto";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { Process } from "@/components/sections/Process";
-import { ServicesRail } from "@/components/sections/ServicesRail";
+import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { TrustedBy } from "@/components/sections/TrustedBy";
 import { WhyBento } from "@/components/sections/WhyBento";
@@ -14,7 +14,7 @@ export default function HomePage() {
       <Hero />
       <TrustedBy />
       <Manifesto />
-      <ServicesRail />
+      <ServicesGrid />
       <WhyBento />
       <Portfolio />
       <Process />

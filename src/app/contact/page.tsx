@@ -26,12 +26,12 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHeader title="Tell us what you want to build.">
+      <PageHeader eyebrow="Contact" title="Tell us what you want to build.">
         Fill in the form and we will reply within one working day. No sales script, just a conversation about
         whether we are the right team for it.
       </PageHeader>
 
-      <section className="section-b pt-8">
+      <section className="section-b">
         <Container className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
           <ContactForm />
 
@@ -39,7 +39,7 @@ export default function ContactPage() {
             <dl className="space-y-7">
               {details.map((d) => (
                 <div key={d.label} className="flex gap-4">
-                  <span className="glass grid size-12 shrink-0 place-items-center rounded-xl text-electric">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface text-fg ring-1 ring-line">
                     <d.icon size={20} strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <div>
@@ -81,7 +81,7 @@ export default function ContactPage() {
             <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-[1.5rem] border border-line bg-surface">
               <div aria-hidden="true" className="grid-fade absolute inset-0 [background-size:32px_32px] [mask-image:none]" />
               <div className="absolute inset-0 grid place-items-center">
-                <span className="relative grid size-12 place-items-center rounded-full bg-linear-to-br from-electric to-violet text-white shadow-[0_0_0_10px_rgb(68_112_255/0.18)]">
+                <span className="relative grid size-12 place-items-center rounded-full bg-fg text-white shadow-[0_0_0_10px_rgb(16_18_30/0.08)]">
                   <MapPin size={20} aria-hidden="true" />
                 </span>
               </div>

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader title="Everything it takes to ship software.">
+      <PageHeader eyebrow="Services" title="Everything it takes to ship software.">
         Eight services, one team. Use us for a single piece of the puzzle or for the whole product, from the first
         workshop to long-term support.
       </PageHeader>

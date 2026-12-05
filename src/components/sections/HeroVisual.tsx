@@ -20,7 +20,7 @@ export function HeroVisual({ progress }: { progress: MotionValue<number> }) {
   const yAi = drift(52, -4);
 
   const card =
-    "absolute rounded-[1.4em] border border-white/70 bg-white/85 p-[1.3em] shadow-[0_2.2em_4em_-1.6em_rgb(20_30_90/0.45)] backdrop-blur-xl max-sm:hidden";
+    "absolute rounded-[1.4em] border border-white/80 bg-white/90 p-[1.3em] shadow-[0_1.6em_3.5em_-1.8em_rgb(16_18_30/0.28)] backdrop-blur-xl max-sm:hidden";
   const label = "text-[0.92em] font-medium text-muted";
 
   const code: [string, string][] = [
@@ -43,17 +43,17 @@ export function HeroVisual({ progress }: { progress: MotionValue<number> }) {
   return (
     <div
       aria-hidden="true"
-      className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] [container-type:inline-size] sm:aspect-[16/9] sm:rounded-[2.5rem]"
+      className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] border border-line [container-type:inline-size] sm:aspect-[16/9] sm:rounded-[2rem]"
       style={{
         background:
-          "radial-gradient(55% 75% at 12% 18%, #8a63ff 0%, transparent 62%), radial-gradient(55% 80% at 88% 12%, #2f5bff 0%, transparent 62%), radial-gradient(65% 70% at 72% 105%, #5fd4ff 0%, transparent 60%), radial-gradient(50% 60% at 15% 105%, #ff9bd8 0%, transparent 60%), #dfe6ff",
+          "radial-gradient(55% 75% at 10% 15%, #d9dcff 0%, transparent 60%), radial-gradient(55% 80% at 90% 5%, #e7defc 0%, transparent 60%), radial-gradient(65% 70% at 75% 110%, #d6f0f7 0%, transparent 60%), radial-gradient(50% 60% at 12% 110%, #f6e3ee 0%, transparent 60%), #eef0f6",
       }}
     >
       <div className="absolute inset-0 text-left text-fg" style={{ fontSize: "clamp(7px, 1.32cqw, 16px)" }}>
         {/* Code on the left, the running product on the right */}
         <motion.div
           style={{ y: yWindow }}
-          className="absolute left-1/2 top-[13%] w-[88%] -translate-x-1/2 overflow-hidden rounded-[1.6em] border border-white/80 bg-white shadow-[0_3em_6em_-2em_rgb(20_30_90/0.5)] sm:w-[56%]"
+          className="absolute left-1/2 top-[13%] w-[88%] -translate-x-1/2 overflow-hidden rounded-[1.6em] border border-white/80 bg-white shadow-[0_2.4em_5em_-2em_rgb(16_18_30/0.3)] sm:w-[56%]"
         >
           <div className="flex items-center gap-[0.6em] border-b border-line px-[1.3em] py-[0.9em]">
             <span className="size-[0.8em] rounded-full bg-fg/15" />

@@ -1,11 +1,11 @@
+import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CountUp } from "@/components/ui/CountUp";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { ScrollWords } from "@/components/ui/ScrollWords";
 import { site } from "@/config/site";
 import { stats } from "@/content/home";
-import { OrbitVisual } from "./OrbitVisual";
 
 const pillars = [
   { title: "Our mission", body: "Turn good ideas into dependable digital products that people enjoy using." },
@@ -13,38 +13,44 @@ const pillars = [
   { title: "Our commitment", body: "Quality you can check: tested code, clear documentation and software you fully own." },
 ];
 
-/** About section: a scroll-lit statement, the orbit emblem, and mission / vision / commitment. */
+/** About section: a short statement, mission / vision / commitment, and the numbers. */
 export function Manifesto() {
   return (
-    <section id="about" className="relative section-y">
+    <section id="about" className="section-y">
       <Container>
-        <ScrollWords
-          className="display max-w-6xl text-[2.03rem] leading-[1.02] text-fg sm:text-6xl lg:text-[4.49rem]"
-          text={`${site.name} is a young software studio with one simple promise: we build it properly. Small on purpose, so the people who plan your product are the people who build it.`}
-        />
-
-        <div className="mt-28 grid items-center gap-20 lg:mt-40 lg:grid-cols-2 lg:gap-24">
-          <Reveal>
-            <OrbitVisual />
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <Eyebrow>About us</Eyebrow>
           </Reveal>
-          <div>
-            <dl className="space-y-12">
-              {pillars.map((p, i) => (
-                <Reveal key={p.title} delay={i * 0.1}>
-                  <dt className="display text-3xl text-fg sm:text-4xl">{p.title}</dt>
-                  <dd className="mt-3 max-w-md text-lg leading-relaxed text-muted">{p.body}</dd>
-                </Reveal>
-              ))}
-            </dl>
-            <Reveal delay={0.3}>
-              <ButtonLink href="/about" variant="secondary" className="mt-14">
+          <div className="lg:col-span-8">
+            <Reveal>
+              <p className="display text-[1.85rem] leading-[1.18] text-fg sm:text-4xl sm:leading-[1.15] lg:text-[2.6rem]">
+                {site.name} is a young software studio with one simple promise:{" "}
+                <span className="serif">we build it properly.</span>{" "}
+                <span className="text-muted">
+                  Small on purpose, so the people who plan your product are the people who build it.
+                </span>
+              </p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <ButtonLink href="/about" variant="secondary" className="mt-10">
                 More about us
+                <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </ButtonLink>
             </Reveal>
           </div>
         </div>
 
-        <Stats className="mt-28 lg:mt-40" />
+        <dl className="mt-20 grid gap-x-10 gap-y-10 sm:grid-cols-3 lg:mt-28">
+          {pillars.map((p, i) => (
+            <Reveal key={p.title} delay={i * 0.08} className="border-t border-line pt-6">
+              <dt className="text-lg font-medium text-fg">{p.title}</dt>
+              <dd className="mt-2 max-w-xs leading-relaxed text-muted">{p.body}</dd>
+            </Reveal>
+          ))}
+        </dl>
+
+        <Stats className="mt-16 lg:mt-20" />
       </Container>
     </section>
   );
@@ -52,11 +58,11 @@ export function Manifesto() {
 
 export function Stats({ className }: { className?: string }) {
   return (
-    <dl className={`grid gap-y-12 border-t border-line pt-14 sm:grid-cols-3 ${className ?? ""}`}>
+    <dl className={`grid gap-4 sm:grid-cols-3 ${className ?? ""}`}>
       {stats.map((s) => (
-        <div key={s.label} className="flex flex-col-reverse">
-          <dt className="mt-2 text-lg text-muted">{s.label}</dt>
-          <dd className="display text-gradient text-7xl lg:text-[7.02rem]">
+        <div key={s.label} className="flex flex-col-reverse rounded-3xl bg-surface p-8">
+          <dt className="mt-2 text-muted">{s.label}</dt>
+          <dd className="display text-6xl text-fg lg:text-7xl">
             <CountUp value={s.value} />
           </dd>
         </div>

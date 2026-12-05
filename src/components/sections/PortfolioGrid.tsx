@@ -25,7 +25,7 @@ export function PortfolioGrid({ limit }: { limit?: number }) {
       <div
         role="group"
         aria-label="Filter projects by category"
-        className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 sm:mx-0 sm:inline-flex sm:rounded-full sm:border sm:border-line sm:bg-surface sm:p-1.5"
+        className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 sm:mx-0 sm:inline-flex sm:rounded-full sm:border sm:border-line sm:bg-white sm:p-1"
       >
         {projectCategories.map((c) => (
           <button
@@ -34,7 +34,7 @@ export function PortfolioGrid({ limit }: { limit?: number }) {
             aria-pressed={active === c}
             onClick={() => setActive(c)}
             className={clsx(
-              "relative flex h-11 shrink-0 items-center gap-2 rounded-full px-5 transition-colors duration-300",
+              "relative flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm transition-colors duration-300",
               active === c ? "text-white" : "text-muted hover:text-fg max-sm:border max-sm:border-line",
             )}
           >
@@ -42,7 +42,7 @@ export function PortfolioGrid({ limit }: { limit?: number }) {
               <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-fg" transition={{ duration: 0.45, ease }} />
             )}
             <span className="relative font-medium">{c}</span>
-            <span className={clsx("relative text-sm tabular-nums", active === c ? "text-white/60" : "text-muted/70")}>{count(c)}</span>
+            <span className={clsx("relative text-xs tabular-nums", active === c ? "text-white/60" : "text-muted/70")}>{count(c)}</span>
           </button>
         ))}
       </div>
@@ -51,7 +51,7 @@ export function PortfolioGrid({ limit }: { limit?: number }) {
         Showing {shown.length} {shown.length === 1 ? "project" : "projects"}
       </p>
 
-      <ul className="mt-12 grid gap-6 lg:grid-cols-2">
+      <ul className="mt-10 grid gap-5 lg:grid-cols-2">
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((p, i) => {
             // Feature every third project, and any project that would otherwise sit alone in a row.
@@ -80,21 +80,21 @@ function ProjectCard({ project: p, feature, flip }: { project: Project; feature:
   return (
     <article
       className={clsx(
-        "group h-full overflow-hidden rounded-[2.25rem] border border-line bg-surface p-3 transition-shadow duration-700 hover:shadow-[0_40px_80px_-50px_rgb(47_91_255/0.6)]",
+        "card group h-full overflow-hidden rounded-[2rem] p-2.5 transition duration-500 ease-out-soft hover:border-fg/15 hover:shadow-[0_30px_60px_-40px_rgb(16_18_30/0.35)]",
         feature && "lg:grid lg:grid-cols-[1fr_1.35fr] lg:items-stretch",
       )}
     >
       <ProjectArt
         project={p}
-        className={clsx("aspect-[16/11] rounded-[1.6rem]", feature && "lg:aspect-auto lg:min-h-[30rem]", feature && !flip && "lg:order-2")}
+        className={clsx("aspect-[16/11] rounded-[1.5rem]", feature && "lg:aspect-auto lg:min-h-[28rem]", feature && !flip && "lg:order-2")}
       />
       <div className={clsx("flex flex-col p-6 sm:p-8", feature && "lg:justify-center lg:p-12")}>
-        <p className="w-fit rounded-full border border-line bg-page px-4 py-1.5 text-sm font-medium text-muted">{p.category}</p>
-        <h3 className={clsx("display mt-6 text-fg", feature ? "text-4xl sm:text-6xl" : "text-4xl")}>{p.title}</h3>
-        <p className={clsx("mt-4 leading-relaxed text-muted", feature ? "max-w-md text-lg sm:text-xl" : "text-lg")}>{p.description}</p>
+        <p className="text-sm font-medium text-electric">{p.category}</p>
+        <h3 className={clsx("display mt-3 text-fg", feature ? "text-3xl sm:text-5xl" : "text-3xl")}>{p.title}</h3>
+        <p className={clsx("mt-3 leading-relaxed text-muted", feature ? "max-w-md text-lg" : "")}>{p.description}</p>
         <ul aria-label="Technologies used" className={clsx("flex flex-wrap gap-2", feature ? "mt-8" : "mt-6")}>
           {p.tech.map((t) => (
-            <li key={t} className="rounded-full bg-page px-3.5 py-1.5 text-sm text-fg/80 ring-1 ring-line">
+            <li key={t} className="rounded-full bg-surface px-3 py-1 text-[0.8rem] text-fg/75">
               {t}
             </li>
           ))}

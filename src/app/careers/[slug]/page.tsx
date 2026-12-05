@@ -40,8 +40,7 @@ export default async function RolePage({ params }: Props) {
   return (
     <section className="relative isolate overflow-hidden section-b pt-36 sm:pt-44">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem]">
-        <div className="animate-drift absolute -top-[40%] left-[5%] size-[50vw] rounded-full bg-electric/14 blur-[150px]" />
-        <div className="animate-drift absolute -top-[30%] right-[-5%] size-[40vw] rounded-full bg-violet/14 blur-[150px] [animation-delay:-12s]" />
+        <div className="absolute inset-0 bg-[radial-gradient(50%_60%_at_15%_0%,color-mix(in_oklab,var(--color-electric)_9%,transparent),transparent)]" />
       </div>
 
       <Container>
@@ -52,7 +51,7 @@ export default async function RolePage({ params }: Props) {
 
         <div className="mt-10 grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <div>
-            <RiseText as="h1" immediate text={role.title} className="display text-gradient pb-2 text-5xl sm:text-7xl" />
+            <RiseText as="h1" immediate text={role.title} className="display pb-2 text-5xl text-fg sm:text-6xl" />
             <ul className="mt-8 flex flex-wrap gap-2.5">
               {facts.map((f) => (
                 <li key={f.text} className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-fg/85">
@@ -72,7 +71,7 @@ export default async function RolePage({ params }: Props) {
               .filter((block) => block.items.length > 0)
               .map((block) => (
                 <div key={block.heading} className="mt-14">
-                  <h2 className="display text-3xl text-fg sm:text-4xl">{block.heading}</h2>
+                  <h2 className="display text-2xl text-fg sm:text-3xl">{block.heading}</h2>
                   <ul className="mt-6 space-y-4">
                     {block.items.map((item) => (
                       <li key={item} className="flex gap-4 text-lg leading-relaxed text-fg/85">
