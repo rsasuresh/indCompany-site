@@ -13,7 +13,7 @@ export function WhyBento() {
             eyebrow="Why us"
             title={
               <>
-                Why teams <span className="serif">choose</span> to work with us
+                Why teams <span className="accent-word">choose</span> to work with us
               </>
             }
           >
@@ -25,8 +25,10 @@ export function WhyBento() {
           {reasons.map((r, i) => (
             <li key={r.title}>
               <Reveal delay={(i % 2) * 0.08} className="border-t border-line pt-7">
-                <r.icon size={22} strokeWidth={1.6} className="text-electric" aria-hidden="true" />
-                <h3 className="mt-5 text-xl font-medium tracking-tight text-fg">{r.title}</h3>
+                <span className="grid size-12 place-items-center rounded-xl bg-electric/[0.08] text-electric">
+                  <r.icon size={22} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-xl font-semibold tracking-tight text-fg">{r.title}</h3>
                 <p className="mt-2.5 leading-relaxed text-muted">{r.body}</p>
               </Reveal>
             </li>

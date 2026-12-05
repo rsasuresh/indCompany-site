@@ -15,7 +15,7 @@ export function PageHeader({ title, eyebrow, children }: { title: ReactNode; eye
   });
 
   return (
-    <section className="relative isolate overflow-hidden pb-16 pt-40 sm:pb-24 sm:pt-48">
+    <section className="relative isolate overflow-hidden border-b border-line bg-surface pb-16 pt-36 sm:pb-20 sm:pt-44">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(50%_60%_at_15%_0%,color-mix(in_oklab,var(--color-electric)_9%,transparent),transparent)]"

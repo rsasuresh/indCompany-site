@@ -13,7 +13,7 @@ export function Portfolio() {
             eyebrow="Work"
             title={
               <>
-                Selected <span className="serif">projects</span>
+                Selected <span className="accent-word">projects</span>
               </>
             }
           >
