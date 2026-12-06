@@ -99,3 +99,37 @@ export const stats = [
   { value: "12", label: "Engineers and designers" },
   { value: "6", label: "Countries served" },
 ];
+
+/** Frequently asked questions. Check every answer against how you really work before launch. */
+export const faqs = [
+  {
+    question: "How do we get started?",
+    answer:
+      "Send us a message with a few lines about what you want to build. We reply within one working day and set up a short call to understand your goals, users and constraints.",
+  },
+  {
+    question: "How much will my project cost?",
+    answer:
+      "It depends on scope. After the first call we send a written quote that lists what is included, so you know the cost before any work begins.",
+  },
+  {
+    question: "How long does a project take?",
+    answer:
+      "A marketing website usually takes weeks; a new product usually takes a few months. You get a timeline with your quote, and we work in short cycles so you see progress every week.",
+  },
+  {
+    question: "Who owns the code and designs?",
+    answer:
+      "You do. Once the work is paid for, the source code, designs and documentation are yours, and your own team can pick them up at any time.",
+  },
+  {
+    question: "Can you work with our existing team or product?",
+    answer:
+      "Yes. We can join your team for a specific piece of work, take over an existing codebase, or build something new alongside what you already have.",
+  },
+  {
+    question: "What happens after launch?",
+    answer:
+      "We stay on to monitor, fix and improve the product. Support is agreed in writing, including how quickly we respond when something needs attention.",
+  },
+];

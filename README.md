@@ -25,27 +25,23 @@ Requires Node.js 20.9 or newer.
 | Colors and fonts | `src/app/globals.css` (`@theme` block) |
 | Logo | `src/components/ui/Logo.tsx` and `src/app/icon.svg` |
 
-## How the animated parts work
+## Design
 
-| Effect | File |
+The look follows a studio style: a white page, soft grey rounded panels, near-black text and large medium-weight headings. Dark rounded panels are used for the hero, the top of each inner page, the closing call to action and the footer; the blue and violet light appears only inside those panels.
+
+| Part | File |
 | --- | --- |
-| Hero artwork with cards that drift on scroll | `src/components/sections/Hero.tsx`, `HeroVisual.tsx` |
-| Sideways-scrolling services reel | `src/components/sections/ServicesRail.tsx` |
-| Service pop-up window | `src/components/ui/Modal.tsx` (text comes from `src/content/services.ts`) |
-| Stacking service cards (Services page) | `src/components/sections/ServiceStack.tsx` |
-| Bento grid with animated tiles | `src/components/sections/WhyBento.tsx` |
-| Process line that draws on scroll | `src/components/sections/Process.tsx` |
+| Colors, fonts, spacing, panel styles | `src/app/globals.css` (`@theme` block and the `stage` / `card` utilities) |
+| Dark panel lighting | `src/components/ui/StageLight.tsx` |
+| Buttons (pill, optional arrow badge) | `src/components/ui/Button.tsx` |
+| Homepage sections, in order | `src/app/page.tsx` |
+| Hero and its three quick facts | `src/components/sections/Hero.tsx` |
+| Numbered service panels and pop-up | `src/components/sections/ServicesGrid.tsx`, `src/components/ui/Modal.tsx` |
+| FAQ (questions in `src/content/home.ts`) | `src/components/sections/Faq.tsx` |
+| Careers strip on the homepage | `src/components/sections/TeamStrip.tsx` |
 | Smooth scrolling | `src/components/ui/Providers.tsx` |
-| Page-change fade | `src/app/template.tsx` |
-| Heading fades, word reveals, count-up | `src/components/ui/` |
 
-All entrances share one easing curve and tempo, defined as `ease` in `src/components/ui/Reveal.tsx` and `--ease-out-soft` in `globals.css`.
-
-The site is white with dark navy text and blue/violet accents. Every section uses the same vertical spacing, set once as `--spacing-section` in `src/app/globals.css`.
-
-Current CSS features in use: `color-mix()` for derived tints, a registered `@property` for the animated gradient border, scroll-driven animation (`animation-timeline`) for the reading progress bar, container query units for the hero and project artwork, `:has()` for form label highlighting, and native nesting. The progress bar simply does not appear in browsers that lack scroll-driven animation.
-
-All motion is switched off for visitors whose device is set to reduce motion.
+Motion is limited to soft fades as content enters, slow drifting light in the dark panels and the logo strip. It is switched off for visitors whose device is set to reduce motion.
 
 ## Before you launch
 
@@ -54,6 +50,7 @@ Everything below is placeholder content and must be replaced:
 - **Brand and contact details** in `src/config/site.ts`, including `url` (used for SEO, sitemap and social previews).
 - **Client names** in the "Trusted by" strip. Drop real logo SVGs into `public/clients/` and render them in `src/components/sections/TrustedBy.tsx`.
 - **Job openings and the hiring steps** on the Careers page are examples. Edit them to match your real roles and process (including the "paid task" step).
+- **FAQ answers** in `src/content/home.ts` describe pricing, timelines, ownership and support in general terms. Check each one against how you really work.
 - **Testimonials, stats and projects.** These are invented examples. Use only real, approved quotes and figures.
 - **Project screenshots.** Cards draw an abstract cover by default. Add `image: "/projects/name.jpg"` to a project to show a real screenshot (served through `next/image`).
 - **About image.** `OrbitVisual.tsx` is an animated emblem. A comment in the file shows how to swap in a photo.

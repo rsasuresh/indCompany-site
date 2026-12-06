@@ -8,7 +8,7 @@ import { services } from "@/content/services";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-fg text-white/70">
+    <footer className="relative mx-2 mb-2 overflow-hidden rounded-[2rem] bg-stage text-white/70 sm:mx-3 sm:mb-3 sm:rounded-[2.75rem]">
       <Container className="grid gap-14 pb-14 pt-20 md:grid-cols-2 lg:grid-cols-[1.5fr_1.2fr_0.8fr_1.2fr]">
         <div>
           <Logo onDark />
