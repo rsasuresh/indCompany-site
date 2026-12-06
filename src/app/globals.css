@@ -5,14 +5,22 @@
  * Derived tints use color-mix(), so they track the base colors automatically.
  */
 @theme {
-  /* Clean and professional: white page, cool slate greys, navy ink and one blue accent. */
+  /*
+   * Studio look: white page, soft grey panels, near-black ink.
+   * The interface is monochrome; blue and violet appear only as light inside the dark panels.
+   */
   --color-page: oklch(1 0 0);
-  --color-surface: oklch(0.982 0.004 250);
-  --color-raised: oklch(0.955 0.008 250);
-  --color-fg: oklch(0.24 0.045 262);
-  --color-muted: oklch(0.5 0.03 258);
-  --color-electric: oklch(0.53 0.2 262);
-  --color-violet: oklch(0.6 0.14 230);
+  --color-surface: oklch(0.962 0.002 260);
+  --color-raised: oklch(0.93 0.003 260);
+  --color-fg: oklch(0.17 0.006 265);
+  --color-muted: oklch(0.52 0.01 262);
+  /* "electric" is the interface accent (icons, links, focus). It is ink-coloured in this design. */
+  --color-electric: oklch(0.17 0.006 265);
+  --color-violet: oklch(0.58 0.2 292);
+  /* Coloured light used in the dark panels */
+  --color-glow: oklch(0.58 0.22 264);
+  /* The dark panels (hero, page headers, closing call to action) */
+  --color-stage: oklch(0.13 0.008 268);
   --color-line: color-mix(in oklab, var(--color-fg) 11%, transparent);
 
   --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
@@ -129,14 +137,14 @@
 /* Large headline setting used for page and section titles */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
 }
 
 /* Accent for a word or two inside a headline: same typeface, in the brand blue */
 @utility accent-word {
-  color: var(--accent-word, var(--color-electric));
+  color: var(--accent-word, color-mix(in oklab, var(--color-fg) 38%, transparent));
 }
 
 /* Frosted surface */
@@ -147,11 +155,20 @@
   -webkit-backdrop-filter: blur(18px) saturate(150%);
 }
 
-/* Crisp card: white, slate edge, soft lift */
+/* Soft grey panel: the basic card of the site */
 @utility card {
-  background: white;
-  border: 1px solid var(--color-line);
-  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -16px rgb(15 23 42 / 0.12);
+  background: var(--color-surface);
+  border: 1px solid transparent;
+}
+
+/* Dark rounded panel used for the hero, page headers and the closing call to action */
+@utility stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(1.75rem, 3vw, 2.75rem);
+  background: var(--color-stage);
+  color: white;
 }
 
 /* Ink with a faint shift toward the accent at the end */
@@ -227,6 +244,24 @@
       background: rgb(16 18 30 / 0);
       backdrop-filter: blur(0);
     }
+  }
+
+  /* FAQ: answers open and close smoothly using the browser's own <details> element */
+  .faq details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 0.5s var(--ease-out-soft),
+      opacity 0.5s var(--ease-out-soft),
+      content-visibility 0.5s allow-discrete;
+  }
+  .faq details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
   }
 
   /* Highlight the label of whichever field is being filled in */

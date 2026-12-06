@@ -41,9 +41,9 @@ export function Navbar() {
       <motion.header
         animate={{ y: hidden && !open ? "-110%" : 0 }}
         transition={{ duration: 0.6, ease }}
-        className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white/95 backdrop-blur-md"
+        className="fixed inset-x-0 top-4 z-50 px-4 sm:top-6 sm:px-8"
       >
-        <div className="mx-auto flex h-[4.5rem] w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between rounded-full border border-line bg-white/90 pl-6 pr-2.5 shadow-[0_16px_40px_-24px_rgb(0_0_0/0.45)] backdrop-blur-xl">
           <Logo />
 
           <nav aria-label="Main" className="hidden items-center lg:flex">
@@ -53,14 +53,14 @@ export function Navbar() {
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={clsx(
-                  "relative rounded-md px-3.5 py-2 text-[0.95rem] font-medium transition-colors",
+                  "relative rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors",
                   isActive(link.href) ? "text-electric" : "text-fg/75 hover:text-electric",
                 )}
               >
                 {isActive(link.href) && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-x-3.5 -bottom-[1.05rem] h-0.5 rounded-full bg-electric"
+                    className="absolute inset-0 rounded-full bg-fg/[0.07]"
                     transition={{ duration: 0.45, ease }}
                   />
                 )}
@@ -75,7 +75,7 @@ export function Navbar() {
             </ButtonLink>
             <button
               type="button"
-              className="grid size-10 place-items-center rounded-lg border border-line lg:hidden"
+              className="grid size-11 place-items-center rounded-full bg-fg/[0.06] lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}

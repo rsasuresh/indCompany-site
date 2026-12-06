@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { CallToAction } from "@/components/sections/CallToAction";
-import { Stats } from "@/components/sections/Manifesto";
+import { Stats } from "@/components/sections/Stats";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { WhyBento } from "@/components/sections/WhyBento";
+import { WhyUs } from "@/components/sections/WhyUs";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -101,7 +101,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <WhyBento />
+      <WhyUs />
       <CallToAction />
     </>
   );

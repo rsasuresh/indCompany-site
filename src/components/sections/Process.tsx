@@ -1,38 +1,33 @@
+import clsx from "clsx";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { processSteps } from "@/content/home";
 
-/** Six numbered steps beside a heading that stays in view on large screens. */
+/** The six steps, in order, as numbered panels. The last step is highlighted. */
 export function Process() {
   return (
-    <section id="process" className="section-y bg-surface">
-      <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
-          <SectionHeading
-            eyebrow="Process"
-            title={
-              <>
-                A clear path from <span className="accent-word">idea</span> to launch
-              </>
-            }
-          >
-            Six steps, in this order, every time. You always know where your project is and what comes next.
-          </SectionHeading>
-        </div>
+    <section id="process" className="section-y">
+      <Container>
+        <SectionHeading eyebrow="How we work" title="Our development process">
+          Six steps, in this order, every time. You always know where your project is and what comes next.
+        </SectionHeading>
 
-        <ol className="lg:col-span-7">
-          {processSteps.map((step, i) => (
-            <li key={step.title}>
-              <Reveal className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-t border-line py-9 sm:grid-cols-[5rem_1fr]">
-                <span className="grid size-11 place-items-center rounded-full bg-electric text-sm font-semibold text-white sm:size-12">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3 className="pt-1.5 text-2xl font-semibold tracking-tight text-fg">{step.title}</h3>
-                  <p className="mt-2.5 max-w-md leading-relaxed text-muted">{step.body}</p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
+        <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+          {processSteps.map((step, i) => {
+            const last = i === processSteps.length - 1;
+            return (
+              <li key={step.title}>
+                <Reveal delay={(i % 3) * 0.06} className="h-full">
+                  <div className={clsx("flex h-full min-h-72 flex-col rounded-[2rem] p-8 sm:p-10", last ? "bg-fg text-white" : "bg-surface text-fg")}>
+                    <span className={clsx("font-mono text-sm", last ? "text-white/60" : "text-muted")}>Step {String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="display mt-auto pt-14 text-3xl">{step.title}</h3>
+                    <p className={clsx("mt-3 text-lg leading-relaxed", last ? "text-white/70" : "text-muted")}>{step.body}</p>
+                  </div>
+                </Reveal>
+              </li>
+            );
+          })}
         </ol>
       </Container>
     </section>
