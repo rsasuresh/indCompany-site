@@ -8,9 +8,13 @@ export function Logo({ className, onDark = false }: { className?: string; onDark
     <Link href="/" aria-label={`${site.name} home`} className={`inline-flex items-center gap-2.5 ${className ?? ""}`}>
       <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
         <rect width="30" height="30" rx="8" className="fill-electric" />
-        <path d="M9 21V9l12 12V9" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M19.6 10.9a6.2 6.2 0 1 0 0 8.2" stroke="white" strokeWidth="2.6" strokeLinecap="round" />
       </svg>
-      <span className={`font-display text-lg font-bold tracking-tight ${onDark ? "text-white" : "text-fg"}`}>{site.name}</span>
+      <span className={`whitespace-nowrap font-display text-lg font-bold tracking-tight ${onDark ? "text-white" : "text-fg"}`}>
+        {/* The short name on phones, where the header is narrow */}
+        <span className="sm:hidden">{site.shortName}</span>
+        <span className="max-sm:hidden">{site.name}</span>
+      </span>
     </Link>
   );
 }

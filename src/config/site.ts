@@ -3,11 +3,14 @@
  * Everything here is placeholder content: replace it with your real company information.
  */
 export const site = {
-  name: "Northlane",
-  legalName: "Northlane Software Pvt. Ltd.",
+  name: "Codevik Software",
+  /** Short form, used for the large wordmark in the footer. */
+  shortName: "Codevik",
+  /** Registered company name, used in the copyright line. Add the legal suffix (for example "Pvt. Ltd.") if you have one. */
+  legalName: "Codevik Software",
   tagline: "Turning Ideas Into Powerful Digital Solutions.",
   description:
-    "Northlane is a software development studio that designs, builds and runs web apps, mobile apps, AI features and SaaS products for growing companies.",
+    "Codevik Software is a software development studio that designs, builds and runs web apps, mobile apps, AI features and SaaS products for growing companies.",
   url: "https://www.example.com",
   email: "hello@example.com",
   phone: "+00 000 000 0000",

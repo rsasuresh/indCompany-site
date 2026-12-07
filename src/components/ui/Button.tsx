@@ -6,7 +6,7 @@ import type { ComponentProps, ReactNode } from "react";
 type Variant = "primary" | "secondary" | "light" | "ghost";
 
 const base =
-  "group inline-flex items-center justify-center gap-3 rounded-full font-medium transition duration-500 ease-out-soft disabled:pointer-events-none disabled:opacity-60";
+  "group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full font-medium transition duration-500 ease-out-soft disabled:pointer-events-none disabled:opacity-60";
 
 /** `light` and `ghost` are for use on the dark panels. */
 const variants: Record<Variant, string> = {

@@ -89,7 +89,7 @@ export function Footer() {
 
       <Container className="flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © {new Date().getFullYear()} {site.legalName} All rights reserved.
+          © {new Date().getFullYear()} {site.legalName}. All rights reserved.
         </p>
         <a href="#main" className="transition-colors hover:text-white">
           Back to top
@@ -101,7 +101,7 @@ export function Footer() {
         aria-hidden="true"
         className="display pointer-events-none -mb-[0.22em] select-none whitespace-nowrap text-center text-[18.4vw] leading-none text-white/[0.04]"
       >
-        {site.name}
+        {site.shortName}
       </p>
     </footer>
   );

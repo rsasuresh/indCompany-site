@@ -1,4 +1,4 @@
-# Northlane: software agency website
+# Codevik Software: company website
 
 Next.js (App Router) + React + Tailwind CSS v4 + Lucide icons + Motion, with Lenis smooth scrolling.
 
