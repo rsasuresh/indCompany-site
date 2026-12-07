@@ -8,8 +8,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/** Placeholder client names. Swap for real logos (see TrustedBy.tsx). */
-export const clients = ["Altavia", "Brightloop", "Corvane", "Dunmore", "Everline", "Fablewood", "Greyfinch", "Halcyon Bay"];
+/**
+ * Client names shown in the "Our clients" strip.
+ * With six or more names the strip scrolls; with fewer it shows them in a still row.
+ */
+export const clients = ["Freightboard", "Ledgerline", "Pulse Clinic"];
 
 export const reasons: { title: string; body: string; icon: LucideIcon }[] = [
   {
