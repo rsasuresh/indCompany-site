@@ -15,7 +15,11 @@ export type Project = {
   image?: string;
 };
 
-/** Placeholder projects. Replace with real case studies. */
+/**
+ * Placeholder projects. Replace with real case studies.
+ * The images in /public/projects are illustrative screens made for these placeholders, not real client work.
+ * For a real project, put its screenshot (4:3 works best) in /public/projects and point `image` at it.
+ */
 export const projects: Project[] = [
   {
     slug: "ledgerline",
@@ -25,6 +29,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "PostgreSQL", "Stripe"],
     art: "dashboard",
     hue: 228,
+    image: "/projects/ledgerline.webp",
   },
   {
     slug: "pulse-clinic",
@@ -34,6 +39,7 @@ export const projects: Project[] = [
     tech: ["React Native", "Node.js", "WebRTC"],
     art: "phone",
     hue: 262,
+    image: "/projects/pulse-clinic.webp",
   },
   {
     slug: "docsight",
@@ -43,6 +49,7 @@ export const projects: Project[] = [
     tech: ["Python", "LLM pipeline", "FastAPI", "AWS"],
     art: "chat",
     hue: 200,
+    image: "/projects/docsight.webp",
   },
   {
     slug: "freightboard",
@@ -52,6 +59,7 @@ export const projects: Project[] = [
     tech: ["React", "GraphQL", "Mapbox", "Redis"],
     art: "chart",
     hue: 215,
+    image: "/projects/freightboard.webp",
   },
   {
     slug: "tally-pos",
@@ -61,6 +69,7 @@ export const projects: Project[] = [
     tech: ["Flutter", "SQLite", "Firebase"],
     art: "phone",
     hue: 286,
+    image: "/projects/tally-pos.webp",
   },
   {
     slug: "cohortly",
@@ -70,6 +79,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "Prisma", "Azure", "Mux"],
     art: "dashboard",
     hue: 246,
+    image: "/projects/cohortly.webp",
   },
   {
     slug: "demand-lens",
@@ -79,6 +89,7 @@ export const projects: Project[] = [
     tech: ["Python", "PyTorch", "BigQuery", "dbt"],
     art: "chart",
     hue: 270,
+    image: "/projects/demand-lens.webp",
   },
   {
     slug: "harbor-desk",
@@ -88,5 +99,6 @@ export const projects: Project[] = [
     tech: ["Remix", "Tailwind CSS", "Supabase"],
     art: "chat",
     hue: 222,
+    image: "/projects/harbor-desk.webp",
   },
 ];

@@ -17,9 +17,9 @@ export function ProjectArt({ project, className }: { project: Project; className
       <div className={`relative overflow-hidden ${className ?? ""}`}>
         <Image
           src={project.image}
-          alt={`${title} screenshot`}
+          alt={`${title} interface`}
           fill
-          sizes="(min-width: 1024px) 60vw, 100vw"
+          sizes="(min-width: 768px) 50vw, 100vw"
           className="object-cover transition duration-1000 ease-out-soft group-hover:scale-[1.03]"
         />
       </div>

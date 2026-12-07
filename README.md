@@ -52,7 +52,7 @@ Everything below is placeholder content and must be replaced:
 - **Job openings and the hiring steps** on the Careers page are examples. Edit them to match your real roles and process (including the "paid task" step).
 - **FAQ answers** in `src/content/home.ts` describe pricing, timelines, ownership and support in general terms. Check each one against how you really work.
 - **Testimonials, stats and projects.** These are invented examples. Use only real, approved quotes and figures.
-- **Project screenshots.** Cards draw an abstract cover by default. Add `image: "/projects/name.jpg"` to a project to show a real screenshot (served through `next/image`).
+- **Project images.** The pictures in `public/projects/` are illustrative screens made for the placeholder projects, not real client work. Replace each with a real screenshot (4:3 works best) and update `image` in `src/content/projects.ts`.
 - **About image.** `OrbitVisual.tsx` is an animated emblem. A comment in the file shows how to swap in a photo.
 - **Tool names and the "+8" team chip** in `WhyBento.tsx` are examples; list the tools you really use.
 - **Contact form email.** Add your mail settings as described under "Contact form" below. Until you do, the live site shows visitors an error rather than pretending to send.
