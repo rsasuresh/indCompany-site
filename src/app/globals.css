@@ -23,8 +23,9 @@
   --color-stage: oklch(0.13 0.008 268);
   --color-line: color-mix(in oklab, var(--color-fg) 11%, transparent);
 
-  --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Host Grotesk (2024) for all text; Geist Mono for code and small numbers. */
+  --font-display: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/geist";
+import "@fontsource-variable/host-grotesk";
 import "@fontsource-variable/geist-mono";
 import "./globals.css";
 import { ChatWidget } from "@/components/chat/ChatWidget";
