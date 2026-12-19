@@ -39,7 +39,7 @@ export default function ContactPage() {
             <dl className="space-y-7">
               {details.map((d) => (
                 <div key={d.label} className="flex gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-linear-to-b from-fg/10 to-fg/[0.02] text-electric">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl border-[1.5px] border-fg bg-lime text-fg">
                     <d.icon size={20} strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <div>
@@ -59,7 +59,7 @@ export default function ContactPage() {
             </dl>
 
             <div className="mt-10 border-t border-line pt-8">
-              <h2 className="label-mono text-fg/45">Follow us</h2>
+              <h2 className="label-mono text-muted">Follow us</h2>
               <ul className="mt-4 flex gap-2">
                 {site.socials.map((s) => (
                   <li key={s.label}>
@@ -68,7 +68,7 @@ export default function ContactPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={s.label}
-                      className="glass grid size-11 place-items-center rounded-full text-muted transition hover:-translate-y-0.5 hover:text-fg"
+                      className="grid size-11 place-items-center rounded-full border-[1.5px] border-fg text-fg transition hover:bg-electric hover:border-electric hover:text-page"
                     >
                       <SocialIcon name={s.icon} />
                     </a>
@@ -78,10 +78,10 @@ export default function ContactPage() {
             </div>
 
             {/* Map placeholder: replace with an embedded map of your office */}
-            <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-[1.5rem] border border-line bg-surface">
-              <div aria-hidden="true" className="bg-grid absolute inset-0 [background-size:32px_32px] [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]" />
+            <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-[1.5rem] border-[1.5px] border-fg bg-surface">
+              <div aria-hidden="true" className="bg-dots absolute inset-0 [mask-image:none]" />
               <div className="absolute inset-0 grid place-items-center">
-                <span className="relative grid size-12 place-items-center rounded-full bg-linear-to-br from-violet to-electric text-white shadow-[0_0_0_10px_color-mix(in_oklab,var(--color-electric)_15%,transparent),0_0_40px_var(--color-electric)]">
+                <span className="relative grid size-12 place-items-center rounded-full border-[1.5px] border-fg bg-electric text-page shadow-[3px_3px_0_0_var(--color-fg)]">
                   <MapPin size={20} aria-hidden="true" />
                 </span>
               </div>

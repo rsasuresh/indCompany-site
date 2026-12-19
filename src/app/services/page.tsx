@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { CallToAction } from "@/components/sections/CallToAction";
+import { Engagements } from "@/components/sections/Engagements";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Process } from "@/components/sections/Process";
 import { ServiceStack } from "@/components/sections/ServiceStack";
+import { TechStack } from "@/components/sections/TechStack";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -19,7 +21,9 @@ export default function ServicesPage() {
         workshop to long-term support.
       </PageHeader>
       <ServiceStack />
+      <Engagements />
       <Process />
+      <TechStack />
       <CallToAction />
     </>
   );

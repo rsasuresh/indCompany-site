@@ -9,7 +9,14 @@ export function Portfolio() {
     <section id="projects" className="section-y">
       <Container>
         <div className="mb-14 flex flex-col gap-8 lg:mb-20 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading eyebrow="Selected work" title={<>Featured <span className="accent-word">projects</span></>}>
+          <SectionHeading
+            eyebrow="Selected work"
+            title={
+              <>
+                Work we&apos;re <span className="accent-word">proud of</span>
+              </>
+            }
+          >
             A sample of what we have shipped, from first-version startups to systems teams rely on every day.
           </SectionHeading>
           <Reveal className="shrink-0">

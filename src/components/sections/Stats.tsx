@@ -2,25 +2,23 @@ import clsx from "clsx";
 import { CountUp } from "@/components/ui/CountUp";
 import { stats } from "@/content/home";
 
-/**
- * The key figures, in big gradient numbers. Numbers come from content/home.ts.
- * `stacked` lays them out one above the other, for use inside a tall bento panel.
- */
-export function Stats({ className, stacked = false }: { className?: string; stacked?: boolean }) {
+/** The key figures, huge, divided by ink rules. Numbers come from content/home.ts. */
+export function Stats({ className }: { className?: string }) {
   return (
-    <dl className={clsx("grid", stacked ? "gap-0" : "card gap-0 overflow-hidden rounded-[2rem] sm:grid-cols-3", className)}>
+    <dl className={clsx("grid border-y-[1.5px] border-fg sm:grid-cols-3", className)}>
       {stats.map((s, i) => (
         <div
           key={s.label}
           className={clsx(
-            "flex flex-col-reverse justify-between gap-6",
-            stacked ? "border-t border-line py-7 first:border-t-0 first:pt-0 last:pb-0" : "min-h-52 p-8 sm:p-10",
-            !stacked && i > 0 && "border-line max-sm:border-t sm:border-l",
+            "flex flex-col-reverse gap-3 py-8 sm:px-8 sm:py-10",
+            i > 0 && "border-fg max-sm:border-t sm:border-l-[1.5px]",
+            i === 0 && "sm:pl-0",
           )}
         >
-          <dt className="text-muted">{s.label}</dt>
-          <dd className="display accent-word w-fit pb-1 text-7xl lg:text-8xl">
+          <dt className="label-mono text-muted">{s.label}</dt>
+          <dd className="display text-7xl text-fg lg:text-[6.5rem]">
             <CountUp value={s.value} />
+            {i === 0 && <span className="text-electric">.</span>}
           </dd>
         </div>
       ))}

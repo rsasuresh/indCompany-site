@@ -1,44 +1,67 @@
+import clsx from "clsx";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Spotlight } from "@/components/ui/Spotlight";
 import { testimonials } from "@/content/home";
 
-/** Client quotes as glowing cards. Quotes come from content/home.ts. */
+/** Client quotes: the first one large in serif, the others as paper cards. Quotes come from content/home.ts. */
 export function Testimonials() {
-  return (
-    <section id="testimonials" className="section-y relative isolate">
-      <div aria-hidden="true" className="absolute left-1/2 top-1/2 -z-10 h-[30rem] w-[60rem] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-glow/15 blur-[120px]" />
-      <Container>
-        <SectionHeading eyebrow="Testimonials" align="center" title={<>What clients <span className="accent-word">say</span></>}>
-          The people we build for, in their own words.
-        </SectionHeading>
+  const [first, ...rest] = testimonials;
+  const person = (t: (typeof testimonials)[number], dark = false) => (
+    <figcaption className="flex items-center gap-4">
+      <span
+        aria-hidden="true"
+        className={clsx(
+          "display grid size-12 place-items-center rounded-full border-[1.5px] text-lg",
+          dark ? "border-page bg-lime text-fg" : "border-fg bg-electric text-page",
+        )}
+      >
+        {t.name.charAt(0)}
+      </span>
+      <span>
+        <span className={clsx("block font-medium", dark ? "text-page" : "text-fg")}>{t.name}</span>
+        <span className={clsx("block text-sm", dark ? "text-page/60" : "text-muted")}>{t.role}</span>
+      </span>
+    </figcaption>
+  );
 
-        <ul className="mt-14 grid gap-4 lg:mt-20 lg:grid-cols-3">
-          {testimonials.map((t, i) => (
-            <li key={i} className={i === 1 ? "lg:translate-y-8" : undefined}>
-              <Reveal delay={i * 0.08} className="h-full">
-                <Spotlight className="h-full rounded-[2rem]">
-                  <figure className="flex h-full flex-col p-8 sm:p-10">
-                    <span aria-hidden="true" className="display accent-word h-10 w-fit text-7xl leading-none">
-                      &ldquo;
-                    </span>
-                    <blockquote className="mb-10 mt-4 text-xl leading-relaxed text-fg/90">{t.quote}</blockquote>
-                    <figcaption className="mt-auto flex items-center gap-4 border-t border-line pt-6">
-                      <span aria-hidden="true" className="display grid size-11 place-items-center rounded-full bg-linear-to-br from-violet to-cyan text-lg text-white">
-                        {t.name.charAt(0)}
-                      </span>
-                      <span>
-                        <span className="block font-medium text-fg">{t.name}</span>
-                        <span className="block text-sm text-muted">{t.role}</span>
-                      </span>
-                    </figcaption>
+  return (
+    <section id="testimonials" className="section-y">
+      <Container>
+        <SectionHeading
+          eyebrow="Testimonials"
+          title={
+            <>
+              In their <span className="accent-word">own words</span>
+            </>
+          }
+        />
+
+        <div className="mt-14 grid gap-6 lg:mt-20 lg:grid-cols-[1.4fr_1fr]">
+          <Reveal className="h-full">
+            <figure className="stage flex h-full flex-col justify-between gap-12 rounded-[1.75rem] p-8 sm:p-12">
+              <blockquote className="serif text-3xl leading-[1.2] text-page sm:text-[2.75rem]">
+                <span className="text-electric">&ldquo;</span>
+                {first.quote}
+                <span className="text-electric">&rdquo;</span>
+              </blockquote>
+              {person(first, true)}
+            </figure>
+          </Reveal>
+
+          <ul className="grid gap-6">
+            {rest.map((t, i) => (
+              <li key={i}>
+                <Reveal delay={0.08 + i * 0.08} className="h-full">
+                  <figure className="card-pop flex h-full flex-col justify-between gap-8 rounded-[1.75rem] p-8">
+                    <blockquote className="text-lg leading-relaxed text-fg">&ldquo;{t.quote}&rdquo;</blockquote>
+                    {person(t)}
                   </figure>
-                </Spotlight>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Container>
     </section>
   );

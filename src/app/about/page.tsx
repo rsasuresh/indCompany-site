@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CallToAction } from "@/components/sections/CallToAction";
+import { Industries } from "@/components/sections/Industries";
 import { Stats } from "@/components/sections/Stats";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { WhyUs } from "@/components/sections/WhyUs";
@@ -74,7 +75,7 @@ export default function AboutPage() {
             },
           ].map((card, i) => (
             <Reveal key={card.title} delay={i * 0.1} className="h-full">
-              <article className="card h-full rounded-3xl p-10 sm:p-12">
+              <article className="card-pop h-full rounded-3xl p-10 sm:p-12">
                 <h2 className="display text-3xl text-fg sm:text-4xl">{card.title}</h2>
                 <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">{card.body}</p>
               </article>
@@ -90,7 +91,7 @@ export default function AboutPage() {
             {values.map((v, i) => (
               <li key={v.title}>
                 <Reveal delay={i * 0.05}>
-                  <div className="grid gap-4 border-t border-line py-10 md:grid-cols-2 md:gap-16">
+                  <div className="grid gap-4 border-t-[1.5px] border-fg py-10 md:grid-cols-2 md:gap-16">
                     <h3 className="display text-3xl text-fg sm:text-4xl">{v.title}</h3>
                     <p className="max-w-md text-lg leading-relaxed text-muted">{v.body}</p>
                   </div>
@@ -102,6 +103,7 @@ export default function AboutPage() {
       </section>
 
       <WhyUs />
+      <Industries />
       <CallToAction />
     </>
   );

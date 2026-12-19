@@ -6,95 +6,50 @@
  */
 @theme {
   /*
-   * Dark studio look: a near-black canvas, slightly lifted panels, soft white ink,
-   * and one signature gradient (violet to cyan) used for light, highlights and accents.
+   * Editorial look: warm paper, black ink, one bold signal orange,
+   * and a lime highlight used sparingly for stickers and marks.
    */
-  --color-page: oklch(0.145 0.006 275);
-  --color-surface: oklch(0.185 0.008 275);
-  --color-raised: oklch(0.225 0.01 275);
-  --color-fg: oklch(0.97 0.004 275);
-  --color-muted: oklch(0.71 0.014 275);
-  /* "electric" is the interface accent (icons, links, focus, highlights). */
-  --color-electric: oklch(0.72 0.17 285);
-  --color-violet: oklch(0.62 0.23 293);
-  --color-cyan: oklch(0.83 0.13 215);
-  /* Coloured light used behind content */
-  --color-glow: oklch(0.58 0.24 280);
-  /* Deepest tone, used for the hero and closing call to action */
-  --color-stage: oklch(0.12 0.008 275);
-  --color-line: color-mix(in oklab, var(--color-fg) 10%, transparent);
+  --color-page: oklch(0.968 0.012 85);
+  --color-surface: oklch(0.993 0.004 85);
+  --color-raised: oklch(0.935 0.016 85);
+  --color-fg: oklch(0.2 0.012 60);
+  --color-muted: oklch(0.47 0.012 60);
+  /* "electric" is the interface accent (links, highlights, focus): signal orange. */
+  --color-electric: oklch(0.64 0.21 37);
+  --color-lime: oklch(0.91 0.18 122);
+  /* Ink sections (services, footer) */
+  --color-stage: oklch(0.2 0.012 60);
+  --color-line: color-mix(in oklab, var(--color-fg) 14%, transparent);
 
-  /* Host Grotesk (2024) for all text; Geist Mono for labels, code and small numbers. */
+  /* Host Grotesk for text, Instrument Serif italic for accent words, Geist Mono for labels. */
   --font-display: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* One spacing rhythm for every section */
-  --spacing-section: clamp(4.5rem, 8vw, 7.5rem);
+  --spacing-section: clamp(3.5rem, 6vw, 6rem);
 
-  --animate-marquee: marquee 50s linear infinite;
-  --animate-marquee-reverse: marquee 60s linear infinite reverse;
-  --animate-drift: drift 30s ease-in-out infinite alternate;
-  --animate-float: float 7s ease-in-out infinite alternate;
-  --animate-border-spin: border-spin 6s linear infinite;
-  --animate-shine: shine 6s ease-in-out infinite;
-  --animate-beam: beam 9s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-reverse: marquee 48s linear infinite reverse;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-float: float 6s ease-in-out infinite alternate;
 
   @keyframes marquee {
     to {
       transform: translateX(-50%);
     }
   }
-  @keyframes drift {
-    from {
-      transform: translate3d(-6%, -3%, 0) scale(1);
-    }
-    to {
-      transform: translate3d(6%, 5%, 0) scale(1.15);
-    }
-  }
   @keyframes float {
     from {
-      transform: translateY(-8px);
+      transform: translateY(-6px) rotate(var(--r, 0deg));
     }
     to {
-      transform: translateY(8px);
+      transform: translateY(6px) rotate(var(--r, 0deg));
     }
   }
-  @keyframes border-spin {
-    to {
-      --angle: 360deg;
-    }
-  }
-  @keyframes shine {
-    0%,
-    60% {
-      background-position: 200% 0;
-    }
-    100% {
-      background-position: -100% 0;
-    }
-  }
-  @keyframes beam {
-    0%,
-    100% {
-      opacity: 0.55;
-      transform: translateX(-50%) scaleX(1);
-    }
-    50% {
-      opacity: 1;
-      transform: translateX(-50%) scaleX(1.15);
-    }
-  }
-}
-
-/* A registered custom property, so the gradient angle itself can be animated */
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
 }
 
 @layer base {
@@ -103,25 +58,14 @@
     interpolate-size: allow-keywords;
     scroll-padding-top: 6rem;
     background: var(--color-page);
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
-    position: relative;
     font-family: var(--font-sans);
     color: var(--color-fg);
     background: var(--color-page);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-  }
-  /* Fine film grain over the whole page, so the dark areas never look flat */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 70;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   h1,
   h2,
@@ -134,8 +78,8 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-electric);
-    color: var(--color-stage);
+    background: var(--color-lime);
+    color: var(--color-fg);
   }
   :focus-visible {
     outline: 2px solid var(--color-electric);
@@ -156,8 +100,8 @@
 @utility display {
   font-family: var(--font-display);
   font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
 }
 
 /* Small technical label: mono, uppercase, spaced out */
@@ -165,135 +109,84 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-/* Accent for a word or two inside a headline: the signature gradient */
+/* Accent for a word or two inside a headline: serif italic in signal orange */
 @utility accent-word {
-  background: linear-gradient(100deg, var(--color-violet) 0%, var(--color-electric) 40%, var(--color-cyan) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--accent-word, var(--color-electric));
 }
 
-/* Headline ink: bright white fading softly to grey at the bottom */
+/* Serif italic without the colour, for quotes and soft emphasis */
+@utility serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Kept for older markup: plain ink */
 @utility text-gradient {
-  background: linear-gradient(180deg, var(--color-fg) 30%, color-mix(in oklab, var(--color-fg) 55%, transparent) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-fg);
 }
 
-/* A slow light sweeping across text */
-@utility text-shine {
-  background: linear-gradient(110deg, var(--color-muted) 35%, var(--color-fg) 50%, var(--color-muted) 65%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: var(--animate-shine);
-}
-
-/* Frosted surface */
+/* Frosted paper */
 @utility glass {
-  background: color-mix(in oklab, var(--color-surface) 62%, transparent);
+  background: color-mix(in oklab, var(--color-surface) 80%, transparent);
   border: 1px solid var(--color-line);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
 }
 
-/* The basic panel of the site: lifted from the page, hairline edge, faint top highlight */
+/* The basic panel: white paper with a hairline edge */
 @utility card {
-  background:
-    linear-gradient(180deg, color-mix(in oklab, var(--color-fg) 3.5%, transparent), transparent 40%),
-    var(--color-surface);
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
 }
 
-/* Deep panel with its own light, used for the hero and the closing call to action */
+/*
+ * Panel with an ink outline that lifts on hover and casts a hard offset shadow,
+ * like a sheet of paper picked up off the desk.
+ */
+@utility card-pop {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-fg);
+  box-shadow: 0 0 0 0 var(--color-fg);
+  transition:
+    transform 0.35s var(--ease-out-soft),
+    box-shadow 0.35s var(--ease-out-soft);
+  &:hover,
+  &:focus-within {
+    transform: translate(-4px, -4px);
+    box-shadow: 6px 6px 0 0 var(--color-fg);
+  }
+}
+
+/* Ink section with paper-coloured text */
 @utility stage {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background: var(--color-stage);
-  color: var(--color-fg);
+  color: var(--color-page);
 }
 
-/* Faint square grid, faded out toward the edges */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--color-fg) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--color-fg) 6%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 80%);
+/* Fine dot pattern, like graph paper, fading toward the bottom */
+@utility bg-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--color-fg) 22%, transparent) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent);
 }
 
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
-  }
-}
-
-/* Rotating gradient edge, driven by the animated --angle property */
-@utility spin-border {
-  position: relative;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    z-index: -1;
-    border-radius: inherit;
-    background: conic-gradient(from var(--angle), transparent 0 55%, var(--color-violet), var(--color-cyan), transparent 85%);
-    animation: var(--animate-border-spin);
-  }
-}
-
-/*
- * Card that lights up where the pointer is. The Spotlight component sets --x and --y;
- * a soft glow follows the pointer inside the card and along its edge.
- */
-@utility spotlight {
-  position: relative;
-  isolation: isolate;
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
-  &::before {
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(
-      28rem circle at var(--x, 50%) var(--y, 50%),
-      color-mix(in oklab, var(--color-electric) 13%, transparent),
-      transparent 45%
-    );
-  }
-  &::after {
-    inset: -1px;
-    padding: 1px;
-    background: radial-gradient(
-      20rem circle at var(--x, 50%) var(--y, 50%),
-      color-mix(in oklab, var(--color-electric) 70%, transparent),
-      transparent 50%
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
-  &:hover::before,
-  &:hover::after,
-  &:focus-visible::before,
-  &:focus-visible::after {
-    opacity: 1;
   }
 }
 
@@ -321,7 +214,7 @@
     }
   }
   dialog.modal::backdrop {
-    background: rgb(4 5 10 / 0);
+    background: rgb(30 26 20 / 0);
     backdrop-filter: blur(0);
     transition:
       background 0.45s ease-out,
@@ -330,10 +223,10 @@
       display 0.45s allow-discrete;
   }
   dialog.modal[open]::backdrop {
-    background: rgb(4 5 10 / 0.7);
-    backdrop-filter: blur(8px);
+    background: rgb(30 26 20 / 0.4);
+    backdrop-filter: blur(6px);
     @starting-style {
-      background: rgb(4 5 10 / 0);
+      background: rgb(30 26 20 / 0);
       backdrop-filter: blur(0);
     }
   }

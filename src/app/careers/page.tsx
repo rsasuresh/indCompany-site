@@ -35,7 +35,7 @@ export default function CareersPage() {
         <Container>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading title="Open roles">Choose a role to read the details and apply online.</SectionHeading>
-            <p className="shrink-0 rounded-full border border-line bg-surface px-5 py-2.5 font-medium text-fg">
+            <p className="shrink-0 rounded-full border-[1.5px] border-fg bg-lime px-5 py-2.5 font-medium text-fg">
               {openings.length} open {openings.length === 1 ? "position" : "positions"}
             </p>
           </div>
@@ -46,11 +46,11 @@ export default function CareersPage() {
                 <Reveal delay={(i % 2) * 0.08} className="h-full">
                   <Link
                     href={`/careers/${job.slug}`}
-                    className="card group relative flex h-full flex-col overflow-hidden rounded-3xl p-8 transition duration-500 ease-out-soft hover:-translate-y-1 hover:border-electric/40 hover:shadow-[0_24px_60px_-30px_color-mix(in_oklab,var(--color-electric)_60%,transparent)] sm:p-10"
+                    className="card-pop group relative flex h-full flex-col overflow-hidden rounded-3xl p-8 sm:p-10"
                   >
                     <div className="relative flex items-start justify-between gap-4">
-                      <span className="rounded-full bg-electric/10 px-4 py-1.5 text-sm font-medium text-electric">{job.team}</span>
-                      <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-muted transition duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-fg group-hover:text-stage">
+                      <span className="rounded-full border-[1.5px] border-fg bg-lime px-4 py-1 text-sm font-medium text-fg">{job.team}</span>
+                      <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-muted transition duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-electric group-hover:text-page">
                         <ArrowUpRight size={20} aria-hidden="true" />
                       </span>
                     </div>
@@ -74,11 +74,10 @@ export default function CareersPage() {
           </ul>
 
           <Reveal>
-            <div className="relative mt-5 flex flex-col items-start gap-8 overflow-hidden rounded-3xl border border-line bg-surface p-10 text-fg sm:flex-row sm:items-center sm:justify-between sm:p-14">
-              <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(50%_80%_at_100%_100%,color-mix(in_oklab,var(--color-violet)_40%,transparent),transparent)]" />
+            <div className="relative mt-5 flex flex-col items-start gap-8 overflow-hidden rounded-3xl stage p-10 sm:flex-row sm:items-center sm:justify-between sm:p-14">
               <div className="relative">
                 <h2 className="display text-3xl sm:text-4xl">No role that fits?</h2>
-                <p className="mt-4 max-w-lg text-lg text-muted">{generalApplication.summary}</p>
+                <p className="mt-4 max-w-lg text-lg text-page/70">{generalApplication.summary}</p>
               </div>
               <ButtonLink href={`/careers/${generalApplication.slug}`} variant="light" className="relative shrink-0">
                 Send a general application
@@ -96,7 +95,7 @@ export default function CareersPage() {
             {perks.map((p, i) => (
               <li key={p.title}>
                 <Reveal delay={i * 0.06}>
-                  <div className="border-t border-line py-8">
+                  <div className="border-t-[1.5px] border-fg py-8">
                     <h3 className="text-xl font-medium tracking-tight text-fg">{p.title}</h3>
                     <p className="mt-2.5 leading-relaxed text-muted">{p.body}</p>
                   </div>
@@ -115,8 +114,8 @@ export default function CareersPage() {
             {steps.map((step, i) => (
               <li key={step.title}>
                 <Reveal delay={i * 0.06} className="h-full">
-                  <div className="card h-full rounded-3xl p-8">
-                    <span className="font-mono text-sm text-electric">{String(i + 1).padStart(2, "0")}</span>
+                  <div className="h-full border-t-[1.5px] border-fg pt-6">
+                    <span className="serif text-5xl leading-none text-electric">{String(i + 1).padStart(2, "0")}</span>
                     <h3 className="mt-8 text-xl font-medium tracking-tight text-fg">{step.title}</h3>
                     <p className="mt-3 leading-relaxed text-muted">{step.body}</p>
                   </div>

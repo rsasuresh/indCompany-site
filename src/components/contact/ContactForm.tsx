@@ -16,7 +16,7 @@ import {
 type Status = "idle" | "sending" | "sent" | "failed";
 
 const inputClass =
-  "w-full rounded-2xl border bg-page/70 px-5 py-4 text-lg text-fg placeholder:text-muted/60 transition focus:outline-none focus:ring-2 focus:ring-electric/70";
+  "w-full rounded-2xl border-[1.5px] bg-page px-5 py-4 text-lg text-fg placeholder:text-muted/60 transition focus:outline-none focus:border-electric focus:ring-2 focus:ring-electric/30";
 
 export function ContactForm() {
   const id = useId();
@@ -77,8 +77,8 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="card flex min-h-96 flex-col items-start justify-center rounded-[2.5rem] p-8 sm:p-14">
-        <CircleCheck size={40} strokeWidth={1.5} className="text-emerald-400" aria-hidden="true" />
+      <div role="status" className="card !border-[1.5px] !border-fg shadow-[6px_6px_0_0_var(--color-fg)] flex min-h-96 flex-col items-start justify-center rounded-[2.5rem] p-8 sm:p-14">
+        <CircleCheck size={40} strokeWidth={1.5} className="text-emerald-600" aria-hidden="true" />
         <h2 className="display mt-6 text-5xl text-fg">Message sent</h2>
         <p className="mt-3 max-w-md leading-relaxed text-muted">
           Thanks for telling us about your project. We will reply by email within one working day.
@@ -98,7 +98,7 @@ export function ContactForm() {
     onBlur: blur(key),
     "aria-invalid": errors[key] ? true : undefined,
     "aria-describedby": errors[key] ? `${id}-${key}-error` : undefined,
-    className: clsx(inputClass, errors[key] ? "border-rose-500" : "border-line"),
+    className: clsx(inputClass, errors[key] ? "border-rose-500" : "border-fg/20 hover:border-fg/50"),
   });
 
   const Label = ({ k, children, optional }: { k: keyof ContactValues; children: string; optional?: boolean }) => (
@@ -109,14 +109,14 @@ export function ContactForm() {
 
   const Err = ({ k }: { k: keyof ContactValues }) =>
     errors[k] ? (
-      <p id={`${id}-${k}-error`} className="mt-2 flex items-start gap-1.5 text-sm text-rose-400">
+      <p id={`${id}-${k}-error`} className="mt-2 flex items-start gap-1.5 text-sm text-rose-600">
         <CircleAlert size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
         {errors[k]}
       </p>
     ) : null;
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="contact-form card rounded-[2.5rem] p-7 sm:p-12">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="contact-form card !border-[1.5px] !border-fg shadow-[6px_6px_0_0_var(--color-fg)] rounded-[2.5rem] p-7 sm:p-12">
       <div className="grid gap-8 sm:grid-cols-2">
         <div>
           <Label k="name">Name</Label>
@@ -185,7 +185,7 @@ export function ContactForm() {
       </div>
 
       {status === "failed" && (
-        <p role="alert" className="mt-6 flex items-start gap-2.5 rounded-xl border border-rose-400/30 bg-rose-500/10 p-4 text-sm text-rose-300">
+        <p role="alert" className="mt-6 flex items-start gap-2.5 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-700">
           <CircleAlert size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
           <span>
             {failure || "Your message was not sent. Check your connection and try again."} You can also email us at{" "}

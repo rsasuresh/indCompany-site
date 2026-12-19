@@ -136,3 +136,46 @@ export const faqs = [
       "We stay on to monitor, fix and improve the product. Support is agreed in writing, including how quickly we respond when something needs attention.",
   },
 ];
+
+/**
+ * Industries, one per project in content/projects.ts (`project` is that project's slug).
+ * When you replace the placeholder projects, update this list to match your real work.
+ */
+export const industries = [
+  { name: "Finance & accounting", project: "ledgerline" },
+  { name: "Healthcare", project: "pulse-clinic" },
+  { name: "Legal & procurement", project: "docsight" },
+  { name: "Logistics", project: "freightboard" },
+  { name: "Food & hospitality", project: "tally-pos" },
+  { name: "Education & training", project: "cohortly" },
+  { name: "Retail", project: "demand-lens" },
+  { name: "Property management", project: "harbor-desk" },
+];
+
+/** Ways to work with us. Each one restates something the FAQ above already promises. */
+export const engagements = [
+  {
+    title: "Build a product",
+    body: "We take your idea from first workshop to launch, with a written quote and timeline agreed before work begins.",
+    points: ["Written quote up front", "Working software every week", "You own the code"],
+  },
+  {
+    title: "Extend your team",
+    body: "Our engineers and designers join your team for a specific piece of work, or take over an existing codebase.",
+    points: ["Joins your existing team", "Takes over existing code", "For a specific piece of work"],
+  },
+  {
+    title: "Run and improve",
+    body: "After launch we stay on to monitor, fix and improve the product, with support terms agreed in writing.",
+    points: ["Monitoring and fixes", "New features as you grow", "Agreed response times"],
+  },
+];
+
+/** Technologies we work with, grouped. Taken from the projects and services on this site. */
+export const techStack = [
+  { group: "Frontend", items: ["React", "Next.js", "Remix", "TypeScript", "Tailwind CSS"] },
+  { group: "Mobile", items: ["React Native", "Flutter"] },
+  { group: "Backend", items: ["Node.js", "Python", "FastAPI", "GraphQL", "PostgreSQL", "Redis"] },
+  { group: "Data & AI", items: ["PyTorch", "LLM pipelines", "BigQuery", "dbt"] },
+  { group: "Cloud", items: ["AWS", "Azure", "Firebase", "Supabase"] },
+];

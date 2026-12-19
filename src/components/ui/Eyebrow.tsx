@@ -2,16 +2,13 @@ import clsx from "clsx";
 import type { ReactNode } from "react";
 
 /**
- * Small technical label above a section title: a glowing dot and mono capitals.
- * `tone` is kept for compatibility; both tones look the same on the dark theme.
+ * Small label above a section title: an orange square and mono capitals.
+ * `tone="dark"` is for the ink sections.
  */
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string; tone?: "light" | "dark" }) {
+export function Eyebrow({ children, className, tone = "light" }: { children: ReactNode; className?: string; tone?: "light" | "dark" }) {
   return (
-    <p className={clsx("label-mono inline-flex w-fit items-center gap-2.5 text-muted", className)}>
-      <span className="relative flex size-1.5">
-        <span className="absolute inset-0 rounded-full bg-electric blur-[3px]" />
-        <span className="relative size-1.5 rounded-full bg-electric" />
-      </span>
+    <p className={clsx("label-mono inline-flex w-fit items-center gap-2.5", tone === "light" ? "text-fg" : "text-page", className)}>
+      <span aria-hidden="true" className="size-2 bg-electric" />
       {children}
     </p>
   );

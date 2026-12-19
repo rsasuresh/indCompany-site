@@ -19,10 +19,10 @@ export function Faq() {
 
         <Reveal className="faq">
           {faqs.map((item) => (
-            <details key={item.question} name="faq" className="group border-t border-line last:border-b">
+            <details key={item.question} name="faq" className="group border-t-[1.5px] border-fg last:border-b-[1.5px]">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-7">
                 <span className="text-xl font-medium tracking-tight text-fg sm:text-2xl">{item.question}</span>
-                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-fg transition duration-500 ease-out-soft group-open:rotate-45 group-open:border-transparent group-open:bg-fg group-open:text-stage">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] border-fg text-fg transition duration-500 ease-out-soft group-open:rotate-45 group-open:border-electric group-open:bg-electric group-open:text-page">
                   <Plus size={20} aria-hidden="true" />
                 </span>
               </summary>
