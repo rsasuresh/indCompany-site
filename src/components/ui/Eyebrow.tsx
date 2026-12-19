@@ -1,17 +1,17 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
 
-/** Small pill label with a dot, sitting above a section title. `tone="dark"` is for the dark panels. */
-export function Eyebrow({ children, className, tone = "light" }: { children: ReactNode; className?: string; tone?: "light" | "dark" }) {
+/**
+ * Small technical label above a section title: a glowing dot and mono capitals.
+ * `tone` is kept for compatibility; both tones look the same on the dark theme.
+ */
+export function Eyebrow({ children, className }: { children: ReactNode; className?: string; tone?: "light" | "dark" }) {
   return (
-    <p
-      className={clsx(
-        "inline-flex w-fit items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium",
-        tone === "light" ? "border-line bg-white text-fg" : "border-white/20 bg-white/10 text-white",
-        className,
-      )}
-    >
-      <span className={clsx("size-1.5 rounded-full", tone === "light" ? "bg-fg" : "bg-white")} />
+    <p className={clsx("label-mono inline-flex w-fit items-center gap-2.5 text-muted", className)}>
+      <span className="relative flex size-1.5">
+        <span className="absolute inset-0 rounded-full bg-electric blur-[3px]" />
+        <span className="relative size-1.5 rounded-full bg-electric" />
+      </span>
       {children}
     </p>
   );

@@ -16,7 +16,7 @@ import {
 type Status = "idle" | "sending" | "sent" | "failed";
 
 const inputClass =
-  "w-full rounded-2xl border bg-white px-5 py-4 text-lg text-fg placeholder:text-muted/60 transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-electric/70";
+  "w-full rounded-2xl border bg-page/70 px-5 py-4 text-lg text-fg placeholder:text-muted/60 transition focus:outline-none focus:ring-2 focus:ring-electric/70";
 
 export function ContactForm() {
   const id = useId();
@@ -78,7 +78,7 @@ export function ContactForm() {
   if (status === "sent") {
     return (
       <div role="status" className="card flex min-h-96 flex-col items-start justify-center rounded-[2.5rem] p-8 sm:p-14">
-        <CircleCheck size={40} strokeWidth={1.5} className="text-emerald-600" aria-hidden="true" />
+        <CircleCheck size={40} strokeWidth={1.5} className="text-emerald-400" aria-hidden="true" />
         <h2 className="display mt-6 text-5xl text-fg">Message sent</h2>
         <p className="mt-3 max-w-md leading-relaxed text-muted">
           Thanks for telling us about your project. We will reply by email within one working day.
@@ -109,7 +109,7 @@ export function ContactForm() {
 
   const Err = ({ k }: { k: keyof ContactValues }) =>
     errors[k] ? (
-      <p id={`${id}-${k}-error`} className="mt-2 flex items-start gap-1.5 text-sm text-rose-600">
+      <p id={`${id}-${k}-error`} className="mt-2 flex items-start gap-1.5 text-sm text-rose-400">
         <CircleAlert size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
         {errors[k]}
       </p>
@@ -185,7 +185,7 @@ export function ContactForm() {
       </div>
 
       {status === "failed" && (
-        <p role="alert" className="mt-6 flex items-start gap-2.5 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-700">
+        <p role="alert" className="mt-6 flex items-start gap-2.5 rounded-xl border border-rose-400/30 bg-rose-500/10 p-4 text-sm text-rose-300">
           <CircleAlert size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
           <span>
             {failure || "Your message was not sent. Check your connection and try again."} You can also email us at{" "}

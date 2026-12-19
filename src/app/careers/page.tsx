@@ -46,11 +46,11 @@ export default function CareersPage() {
                 <Reveal delay={(i % 2) * 0.08} className="h-full">
                   <Link
                     href={`/careers/${job.slug}`}
-                    className="card group relative flex h-full flex-col overflow-hidden rounded-3xl p-8 transition duration-500 ease-out-soft hover:-translate-y-1 hover:border-fg/15 hover:shadow-[0_24px_50px_-30px_rgb(16_18_30/0.3)] sm:p-10"
+                    className="card group relative flex h-full flex-col overflow-hidden rounded-3xl p-8 transition duration-500 ease-out-soft hover:-translate-y-1 hover:border-electric/40 hover:shadow-[0_24px_60px_-30px_color-mix(in_oklab,var(--color-electric)_60%,transparent)] sm:p-10"
                   >
                     <div className="relative flex items-start justify-between gap-4">
                       <span className="rounded-full bg-electric/10 px-4 py-1.5 text-sm font-medium text-electric">{job.team}</span>
-                      <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-page text-muted transition-colors duration-500 group-hover:border-transparent group-hover:bg-fg group-hover:text-white">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-muted transition duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-fg group-hover:text-stage">
                         <ArrowUpRight size={20} aria-hidden="true" />
                       </span>
                     </div>
@@ -74,11 +74,11 @@ export default function CareersPage() {
           </ul>
 
           <Reveal>
-            <div className="relative mt-5 flex flex-col items-start gap-8 overflow-hidden rounded-3xl bg-fg p-10 text-white sm:flex-row sm:items-center sm:justify-between sm:p-14">
-              <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(50%_80%_at_100%_100%,color-mix(in_oklab,var(--color-electric)_45%,transparent),transparent)]" />
+            <div className="relative mt-5 flex flex-col items-start gap-8 overflow-hidden rounded-3xl border border-line bg-surface p-10 text-fg sm:flex-row sm:items-center sm:justify-between sm:p-14">
+              <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(50%_80%_at_100%_100%,color-mix(in_oklab,var(--color-violet)_40%,transparent),transparent)]" />
               <div className="relative">
                 <h2 className="display text-3xl sm:text-4xl">No role that fits?</h2>
-                <p className="mt-4 max-w-lg text-lg text-white/75">{generalApplication.summary}</p>
+                <p className="mt-4 max-w-lg text-lg text-muted">{generalApplication.summary}</p>
               </div>
               <ButtonLink href={`/careers/${generalApplication.slug}`} variant="light" className="relative shrink-0">
                 Send a general application
@@ -115,7 +115,7 @@ export default function CareersPage() {
             {steps.map((step, i) => (
               <li key={step.title}>
                 <Reveal delay={i * 0.06} className="h-full">
-                  <div className="h-full rounded-3xl bg-surface p-8">
+                  <div className="card h-full rounded-3xl p-8">
                     <span className="font-mono text-sm text-electric">{String(i + 1).padStart(2, "0")}</span>
                     <h3 className="mt-8 text-xl font-medium tracking-tight text-fg">{step.title}</h3>
                     <p className="mt-3 leading-relaxed text-muted">{step.body}</p>

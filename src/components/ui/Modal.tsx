@@ -41,14 +41,14 @@ export function Modal({
       onClose={onClose}
       // A click on the dimmed area lands on the dialog element itself.
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="modal w-[min(44rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-[2rem] bg-page p-0 text-fg shadow-[0_50px_120px_-30px_rgb(10_16_36/0.55)]"
+      className="modal w-[min(44rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-[2rem] border border-line bg-surface p-0 text-fg shadow-[0_50px_120px_-30px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.06)]"
     >
       <div className="relative p-7 sm:p-12">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-5 top-5 grid size-11 place-items-center rounded-full border border-line bg-page text-muted transition-colors duration-300 hover:border-fg/30 hover:text-fg"
+          className="absolute right-5 top-5 grid size-11 place-items-center rounded-full border border-line bg-fg/[0.04] text-muted transition-colors duration-300 hover:border-fg/30 hover:text-fg"
         >
           <X size={20} aria-hidden="true" />
         </button>

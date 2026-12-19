@@ -110,7 +110,7 @@ export function ChatWidget() {
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             style={{ transformOrigin: "bottom right" }}
-            className="flex h-[min(38rem,calc(100dvh-7rem))] w-[min(25rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[1.75rem] border border-line bg-page shadow-[0_40px_100px_-30px_rgb(10_16_36/0.5)]"
+            className="flex h-[min(38rem,calc(100dvh-7rem))] w-[min(25rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-[0_40px_100px_-30px_rgb(10_16_36/0.5)]"
           >
             {/* Header: dark stage panel with a soft glow, matching the hero */}
             <header className="relative overflow-hidden bg-stage px-5 pb-5 pt-5 text-white">
@@ -199,7 +199,7 @@ export function ChatWidget() {
                   type="submit"
                   disabled={busy || !input.trim()}
                   aria-label="Send"
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-fg text-white transition-opacity disabled:opacity-30"
+                  className="grid size-9 shrink-0 place-items-center rounded-full bg-fg text-stage transition-opacity disabled:opacity-30"
                 >
                   <ArrowUp size={18} aria-hidden="true" />
                 </button>
@@ -222,7 +222,7 @@ export function ChatWidget() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={open ? "Close chat" : "Open chat assistant"}
-        className="group relative flex h-14 items-center gap-2.5 rounded-full bg-stage pl-4 pr-5 text-white shadow-[0_20px_50px_-15px_rgb(10_16_36/0.6)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-0.5"
+        className="group relative flex h-14 items-center gap-2.5 rounded-full bg-stage pl-4 pr-5 text-white shadow-[0_20px_50px_-15px_color-mix(in_oklab,var(--color-electric)_70%,transparent)] ring-1 ring-white/15 transition-transform duration-300 hover:-translate-y-0.5"
       >
         <span
           aria-hidden="true"
@@ -244,8 +244,8 @@ function Bubble({ role, children }: { role: Turn["role"]; children: ReactNode })
       <div
         className={
           mine
-            ? "max-w-[85%] whitespace-pre-wrap rounded-[1.25rem] rounded-br-md bg-fg px-4 py-2.5 text-[14px] leading-relaxed text-white"
-            : "max-w-[85%] whitespace-pre-wrap rounded-[1.25rem] rounded-bl-md border border-line bg-page px-4 py-2.5 text-[14px] leading-relaxed text-fg"
+            ? "max-w-[85%] whitespace-pre-wrap rounded-[1.25rem] rounded-br-md bg-linear-to-br from-violet to-electric px-4 py-2.5 text-[14px] leading-relaxed text-white"
+            : "max-w-[85%] whitespace-pre-wrap rounded-[1.25rem] rounded-bl-md border border-line bg-raised px-4 py-2.5 text-[14px] leading-relaxed text-fg"
         }
       >
         {children}

@@ -12,7 +12,7 @@ export function TeamStrip() {
     <section id="team" className="section-y">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <SectionHeading eyebrow="Careers" title="Our team, your vision">
+          <SectionHeading eyebrow="Careers" title={<>Our team, <span className="accent-word">your vision</span></>}>
             We are always looking for people who care about their craft. If that is you, we would like to hear from
             you.
           </SectionHeading>
@@ -33,11 +33,11 @@ export function TeamStrip() {
                 >
                   <span>
                     <span className="display block text-2xl text-fg sm:text-3xl">{job.title}</span>
-                    <span className="mt-1 block text-muted">
+                    <span className="label-mono mt-2 block text-fg/45">
                       {job.team}, {job.location}
                     </span>
                   </span>
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-fg transition duration-500 ease-out-soft group-hover:bg-fg group-hover:text-white">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-fg transition duration-500 ease-out-soft group-hover:rotate-45 group-hover:border-transparent group-hover:bg-fg group-hover:text-stage">
                     <ArrowUpRight size={18} aria-hidden="true" />
                   </span>
                 </Link>

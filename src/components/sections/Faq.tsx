@@ -13,7 +13,7 @@ export function Faq() {
   return (
     <section id="faq" className="section-y">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-        <SectionHeading eyebrow="FAQ" title="Questions, answered">
+        <SectionHeading eyebrow="FAQ" title={<>Questions, <span className="accent-word">answered</span></>}>
           The things people ask us most before starting a project.
         </SectionHeading>
 
@@ -21,8 +21,8 @@ export function Faq() {
           {faqs.map((item) => (
             <details key={item.question} name="faq" className="group border-t border-line last:border-b">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-7">
-                <span className="display text-2xl text-fg sm:text-[1.75rem]">{item.question}</span>
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-fg transition duration-500 ease-out-soft group-open:rotate-45 group-open:bg-fg group-open:text-white">
+                <span className="text-xl font-medium tracking-tight text-fg sm:text-2xl">{item.question}</span>
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-fg transition duration-500 ease-out-soft group-open:rotate-45 group-open:border-transparent group-open:bg-fg group-open:text-stage">
                   <Plus size={20} aria-hidden="true" />
                 </span>
               </summary>

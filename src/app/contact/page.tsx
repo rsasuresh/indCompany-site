@@ -39,7 +39,7 @@ export default function ContactPage() {
             <dl className="space-y-7">
               {details.map((d) => (
                 <div key={d.label} className="flex gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface text-fg ring-1 ring-line">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-linear-to-b from-fg/10 to-fg/[0.02] text-electric">
                     <d.icon size={20} strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <div>
@@ -59,7 +59,7 @@ export default function ContactPage() {
             </dl>
 
             <div className="mt-10 border-t border-line pt-8">
-              <h2 className="font-sans text-sm font-normal tracking-normal text-muted">Follow us</h2>
+              <h2 className="label-mono text-fg/45">Follow us</h2>
               <ul className="mt-4 flex gap-2">
                 {site.socials.map((s) => (
                   <li key={s.label}>
@@ -79,9 +79,9 @@ export default function ContactPage() {
 
             {/* Map placeholder: replace with an embedded map of your office */}
             <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-[1.5rem] border border-line bg-surface">
-              <div aria-hidden="true" className="grid-fade absolute inset-0 [background-size:32px_32px] [mask-image:none]" />
+              <div aria-hidden="true" className="bg-grid absolute inset-0 [background-size:32px_32px] [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]" />
               <div className="absolute inset-0 grid place-items-center">
-                <span className="relative grid size-12 place-items-center rounded-full bg-fg text-white shadow-[0_0_0_10px_rgb(16_18_30/0.08)]">
+                <span className="relative grid size-12 place-items-center rounded-full bg-linear-to-br from-violet to-electric text-white shadow-[0_0_0_10px_color-mix(in_oklab,var(--color-electric)_15%,transparent),0_0_40px_var(--color-electric)]">
                   <MapPin size={20} aria-hidden="true" />
                 </span>
               </div>

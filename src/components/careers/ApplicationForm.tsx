@@ -17,7 +17,7 @@ type Status = "idle" | "sending" | "sent" | "failed";
 type Field = keyof ApplicationErrors;
 
 const inputClass =
-  "w-full rounded-2xl border bg-white px-5 py-3.5 text-fg placeholder:text-muted/60 transition focus:outline-none focus:ring-2 focus:ring-electric/70";
+  "w-full rounded-2xl border bg-page/70 px-5 py-3.5 text-fg placeholder:text-muted/60 transition focus:outline-none focus:ring-2 focus:ring-electric/70";
 
 const formatSize = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
 
@@ -83,7 +83,7 @@ export function ApplicationForm({ role, roleTitle }: { role: string; roleTitle: 
   if (status === "sent") {
     return (
       <div role="status" className="card rounded-[2.25rem] p-8 sm:p-10">
-        <CircleCheck size={40} strokeWidth={1.5} className="text-emerald-600" aria-hidden="true" />
+        <CircleCheck size={40} strokeWidth={1.5} className="text-emerald-400" aria-hidden="true" />
         <h2 className="display mt-6 text-4xl text-fg">Application sent</h2>
         <p className="mt-3 leading-relaxed text-muted">
           Thank you for applying for {roleTitle}. We read every application and will email you if your experience
@@ -110,7 +110,7 @@ export function ApplicationForm({ role, roleTitle }: { role: string; roleTitle: 
   );
   const error = (key: Field) =>
     errors[key] ? (
-      <p id={`${id}-${key}-error`} className="mt-2 flex items-start gap-1.5 text-sm text-rose-600">
+      <p id={`${id}-${key}-error`} className="mt-2 flex items-start gap-1.5 text-sm text-rose-400">
         <CircleAlert size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
         {errors[key]}
       </p>
@@ -121,7 +121,7 @@ export function ApplicationForm({ role, roleTitle }: { role: string; roleTitle: 
       <h2 className="display text-4xl text-fg">Apply for this role</h2>
       <p className="mt-2 text-muted">{roleTitle}</p>
       {errors.role && (
-        <p role="alert" className="mt-4 text-sm text-rose-600">
+        <p role="alert" className="mt-4 text-sm text-rose-400">
           {errors.role}
         </p>
       )}
@@ -161,7 +161,7 @@ export function ApplicationForm({ role, roleTitle }: { role: string; roleTitle: 
             onChange={(e) => chooseFile(e.target.files?.[0] ?? null)}
           />
           {cv ? (
-            <div className={clsx("flex items-center gap-3 rounded-2xl border bg-white px-4 py-3.5", errors.cv ? "border-rose-500" : "border-line")}>
+            <div className={clsx("flex items-center gap-3 rounded-2xl border bg-page/70 px-4 py-3.5", errors.cv ? "border-rose-500" : "border-line")}>
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-electric/10 text-electric">
                 <FileText size={20} aria-hidden="true" />
               </span>
@@ -195,8 +195,8 @@ export function ApplicationForm({ role, roleTitle }: { role: string; roleTitle: 
                 chooseFile(e.dataTransfer.files?.[0] ?? null);
               }}
               className={clsx(
-                "flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-dashed bg-white px-5 py-8 text-center transition-colors duration-300 peer-focus-visible:ring-2 peer-focus-visible:ring-electric/70",
-                dragging ? "border-electric bg-electric/5" : errors.cv ? "border-rose-500" : "border-fg/25 hover:border-electric",
+                "flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-dashed bg-page/50 px-5 py-8 text-center transition-colors duration-300 peer-focus-visible:ring-2 peer-focus-visible:ring-electric/70",
+                dragging ? "border-electric bg-electric/5" : errors.cv ? "border-rose-500" : "border-fg/20 hover:border-electric",
               )}
             >
               <Upload size={22} className="text-electric" aria-hidden="true" />
@@ -225,7 +225,7 @@ export function ApplicationForm({ role, roleTitle }: { role: string; roleTitle: 
       </div>
 
       {status === "failed" && (
-        <p role="alert" className="mt-6 flex items-start gap-2.5 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-700">
+        <p role="alert" className="mt-6 flex items-start gap-2.5 rounded-xl border border-rose-400/30 bg-rose-500/10 p-4 text-sm text-rose-300">
           <CircleAlert size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
           <span>
             {failure || "Your application was not sent. Check your connection and try again."} You can also email your CV

@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { StageLight } from "@/components/ui/StageLight";
@@ -9,37 +10,46 @@ const promises = [
   { title: "No obligation", body: "Honest first thoughts, whether or not we work together." },
 ];
 
-/** Closing call to action, in the same dark panel as the hero. */
+/** Closing call to action: a framed panel lit from below, with a rotating gradient edge. */
 export function CallToAction() {
   return (
-    <section className="p-2 sm:p-3">
-      <div className="stage px-6 py-20 sm:px-12 sm:py-28 lg:px-20 lg:py-36">
-        <StageLight rings="center" />
-        <Reveal>
-          <Eyebrow tone="dark">Let&apos;s talk</Eyebrow>
-          <h2 className="display mt-8 max-w-5xl text-[11.5vw] sm:text-7xl lg:text-[6rem]">
-            Have an Idea? Let&apos;s Build Something Amazing.
-          </h2>
-        </Reveal>
+    <section className="section-b">
+      <Container>
+        <div className="spin-border isolate rounded-[2.5rem]">
+          <div className="stage rounded-[2.5rem] border border-line px-6 py-20 text-center sm:px-12 sm:py-28">
+            <StageLight rings="center" />
+            <Reveal>
+              <Eyebrow className="mx-auto">Let&apos;s talk</Eyebrow>
+              <h2 className="display text-gradient mx-auto mt-8 max-w-4xl pb-2 text-[11vw] sm:text-7xl lg:text-[5.5rem]">
+                Have an idea? <span className="accent-word">Let&apos;s build it.</span>
+              </h2>
+              <p className="mx-auto mt-6 max-w-lg text-lg text-muted">
+                Tell us what you want to make. We&apos;ll come back with honest thoughts and a clear plan.
+              </p>
+            </Reveal>
 
-        <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-[1.6fr_1fr] lg:items-end">
-          <dl className="grid gap-8 sm:grid-cols-3">
-            {promises.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.06}>
-                <div className="border-t border-white/20 pt-5">
-                  <dt className="text-lg font-medium">{p.title}</dt>
-                  <dd className="mt-2 text-white/65">{p.body}</dd>
-                </div>
-              </Reveal>
-            ))}
-          </dl>
-          <Reveal delay={0.2} className="lg:justify-self-end">
-            <ButtonLink href="/contact" variant="light" size="xl" arrow>
-              Start Your Project
-            </ButtonLink>
-          </Reveal>
+            <Reveal delay={0.15} className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+              <ButtonLink href="/contact" size="xl" arrow>
+                Start your project
+              </ButtonLink>
+              <ButtonLink href="/portfolio" variant="secondary" size="xl">
+                See our work
+              </ButtonLink>
+            </Reveal>
+
+            <dl className="mx-auto mt-16 grid max-w-4xl gap-6 text-left sm:grid-cols-3">
+              {promises.map((p, i) => (
+                <Reveal key={p.title} delay={0.2 + i * 0.06}>
+                  <div className="border-t border-line pt-5">
+                    <dt className="font-medium text-fg">{p.title}</dt>
+                    <dd className="mt-1.5 text-sm text-muted">{p.body}</dd>
+                  </div>
+                </Reveal>
+              ))}
+            </dl>
+          </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -74,7 +74,7 @@ export default function AboutPage() {
             },
           ].map((card, i) => (
             <Reveal key={card.title} delay={i * 0.1} className="h-full">
-              <article className="h-full rounded-3xl bg-surface p-10 sm:p-12">
+              <article className="card h-full rounded-3xl p-10 sm:p-12">
                 <h2 className="display text-3xl text-fg sm:text-4xl">{card.title}</h2>
                 <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">{card.body}</p>
               </article>

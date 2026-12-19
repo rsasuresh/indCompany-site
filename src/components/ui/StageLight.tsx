@@ -1,25 +1,23 @@
-/** The slow coloured light and fine rings behind the content of a dark panel. Purely decorative. */
+/**
+ * The light behind a dark section: a faint grid, a beam of violet light from the top
+ * and slow drifting colour. Purely decorative. `rings` picks where the light gathers.
+ */
 export function StageLight({ rings = "right" }: { rings?: "right" | "center" }) {
+  const center = rings === "center";
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <div className="animate-drift absolute -right-[10%] -top-[30%] size-[70vmax] rounded-full bg-glow/45 blur-[140px]" />
-      <div className="animate-drift absolute -bottom-[45%] right-[15%] size-[55vmax] rounded-full bg-violet/40 blur-[150px] [animation-delay:-14s]" />
-      <div className="animate-drift absolute -left-[20%] top-[10%] size-[40vmax] rounded-full bg-sky-400/15 blur-[140px] [animation-delay:-7s]" />
-      <svg className="absolute inset-0 h-full w-full opacity-60" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
-        {Array.from({ length: 7 }).map((_, i) => (
-          <circle
-            key={i}
-            cx={rings === "right" ? 980 : 600}
-            cy={rings === "right" ? 120 : 900}
-            r={150 + i * 110}
-            fill="none"
-            stroke="white"
-            strokeOpacity={0.16 - i * 0.02}
-          />
-        ))}
-      </svg>
-      {/* keeps text at the bottom-left readable over the light */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_top_right,var(--color-stage)_18%,transparent_70%)]" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div className="bg-grid absolute inset-0" />
+      {/* beam of light from the top edge */}
+      <div
+        className={`animate-beam absolute left-1/2 h-[34rem] w-[60rem] max-w-[140%] rounded-[50%] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-violet)_55%,transparent),transparent)] blur-2xl ${center ? "-bottom-[22rem]" : "-top-[22rem]"}`}
+      />
+      <div
+        className={`absolute left-1/2 h-px w-[min(56rem,90%)] -translate-x-1/2 bg-linear-to-r from-transparent via-electric to-transparent ${center ? "bottom-0" : "top-0"}`}
+      />
+      <div className="animate-drift absolute -right-[15%] top-[10%] size-[40vmax] rounded-full bg-glow/20 blur-[140px]" />
+      <div className="animate-drift absolute -left-[20%] bottom-[-20%] size-[36vmax] rounded-full bg-cyan/10 blur-[140px] [animation-delay:-12s]" />
+      {/* fade the light out into the page below */}
+      {!center && <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-page to-transparent" />}
     </div>
   );
 }

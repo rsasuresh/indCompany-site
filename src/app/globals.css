@@ -6,24 +6,25 @@
  */
 @theme {
   /*
-   * Studio look: white page, soft grey panels, near-black ink.
-   * The interface is monochrome; blue and violet appear only as light inside the dark panels.
+   * Dark studio look: a near-black canvas, slightly lifted panels, soft white ink,
+   * and one signature gradient (violet to cyan) used for light, highlights and accents.
    */
-  --color-page: oklch(1 0 0);
-  --color-surface: oklch(0.962 0.002 260);
-  --color-raised: oklch(0.93 0.003 260);
-  --color-fg: oklch(0.17 0.006 265);
-  --color-muted: oklch(0.52 0.01 262);
-  /* "electric" is the interface accent (icons, links, focus). It is ink-coloured in this design. */
-  --color-electric: oklch(0.17 0.006 265);
-  --color-violet: oklch(0.58 0.2 292);
-  /* Coloured light used in the dark panels */
-  --color-glow: oklch(0.58 0.22 264);
-  /* The dark panels (hero, page headers, closing call to action) */
-  --color-stage: oklch(0.13 0.008 268);
-  --color-line: color-mix(in oklab, var(--color-fg) 11%, transparent);
+  --color-page: oklch(0.145 0.006 275);
+  --color-surface: oklch(0.185 0.008 275);
+  --color-raised: oklch(0.225 0.01 275);
+  --color-fg: oklch(0.97 0.004 275);
+  --color-muted: oklch(0.71 0.014 275);
+  /* "electric" is the interface accent (icons, links, focus, highlights). */
+  --color-electric: oklch(0.72 0.17 285);
+  --color-violet: oklch(0.62 0.23 293);
+  --color-cyan: oklch(0.83 0.13 215);
+  /* Coloured light used behind content */
+  --color-glow: oklch(0.58 0.24 280);
+  /* Deepest tone, used for the hero and closing call to action */
+  --color-stage: oklch(0.12 0.008 275);
+  --color-line: color-mix(in oklab, var(--color-fg) 10%, transparent);
 
-  /* Host Grotesk (2024) for all text; Geist Mono for code and small numbers. */
+  /* Host Grotesk (2024) for all text; Geist Mono for labels, code and small numbers. */
   --font-display: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
@@ -31,17 +32,15 @@
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* One spacing rhythm for every section */
-  --spacing-section: clamp(5.5rem, 10vw, 9.5rem);
+  --spacing-section: clamp(4.5rem, 8vw, 7.5rem);
 
-  --animate-marquee: marquee 70s linear infinite;
-  --animate-marquee-reverse: marquee 85s linear infinite reverse;
+  --animate-marquee: marquee 50s linear infinite;
+  --animate-marquee-reverse: marquee 60s linear infinite reverse;
   --animate-drift: drift 30s ease-in-out infinite alternate;
-  --animate-spin-slow: spin 70s linear infinite;
-  --animate-spin-slower: spin 110s linear infinite reverse;
-  --animate-pulse-line: pulse-line 3.2s linear infinite;
-  --animate-grow: grow 3.6s var(--ease-out-soft) infinite alternate;
   --animate-float: float 7s ease-in-out infinite alternate;
   --animate-border-spin: border-spin 6s linear infinite;
+  --animate-shine: shine 6s ease-in-out infinite;
+  --animate-beam: beam 9s ease-in-out infinite;
 
   @keyframes marquee {
     to {
@@ -56,19 +55,6 @@
       transform: translate3d(6%, 5%, 0) scale(1.15);
     }
   }
-  @keyframes pulse-line {
-    to {
-      stroke-dashoffset: -1000;
-    }
-  }
-  @keyframes grow {
-    from {
-      transform: scaleY(0.35);
-    }
-    to {
-      transform: scaleY(1);
-    }
-  }
   @keyframes float {
     from {
       transform: translateY(-8px);
@@ -80,6 +66,26 @@
   @keyframes border-spin {
     to {
       --angle: 360deg;
+    }
+  }
+  @keyframes shine {
+    0%,
+    60% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -100% 0;
+    }
+  }
+  @keyframes beam {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: translateX(-50%) scaleX(1);
+    }
+    50% {
+      opacity: 1;
+      transform: translateX(-50%) scaleX(1.15);
     }
   }
 }
@@ -97,14 +103,25 @@
     interpolate-size: allow-keywords;
     scroll-padding-top: 6rem;
     background: var(--color-page);
-    color-scheme: light;
+    color-scheme: dark;
   }
   body {
+    position: relative;
     font-family: var(--font-sans);
     color: var(--color-fg);
     background: var(--color-page);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+  /* Fine film grain over the whole page, so the dark areas never look flat */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   h1,
   h2,
@@ -118,7 +135,7 @@
   }
   ::selection {
     background: var(--color-electric);
-    color: white;
+    color: var(--color-stage);
   }
   :focus-visible {
     outline: 2px solid var(--color-electric);
@@ -143,46 +160,73 @@
   letter-spacing: -0.045em;
 }
 
-/* Accent for a word or two inside a headline: same typeface, in the brand blue */
+/* Small technical label: mono, uppercase, spaced out */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Accent for a word or two inside a headline: the signature gradient */
 @utility accent-word {
-  color: var(--accent-word, color-mix(in oklab, var(--color-fg) 38%, transparent));
-}
-
-/* Frosted surface */
-@utility glass {
-  background: color-mix(in oklab, var(--color-page) 78%, transparent);
-  border: 1px solid var(--color-line);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-}
-
-/* Soft grey panel: the basic card of the site */
-@utility card {
-  background: var(--color-surface);
-  border: 1px solid transparent;
-}
-
-/* Dark rounded panel used for the hero, page headers and the closing call to action */
-@utility stage {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: clamp(1.75rem, 3vw, 2.75rem);
-  background: var(--color-stage);
-  color: white;
-}
-
-/* Ink with a faint shift toward the accent at the end */
-@utility text-gradient {
-  background: linear-gradient(100deg, var(--color-fg) 55%, color-mix(in oklab, var(--color-fg) 55%, var(--color-electric)) 100%);
+  background: linear-gradient(100deg, var(--color-violet) 0%, var(--color-electric) 40%, var(--color-cyan) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-@utility text-outline {
+/* Headline ink: bright white fading softly to grey at the bottom */
+@utility text-gradient {
+  background: linear-gradient(180deg, var(--color-fg) 30%, color-mix(in oklab, var(--color-fg) 55%, transparent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1px var(--color-line);
+}
+
+/* A slow light sweeping across text */
+@utility text-shine {
+  background: linear-gradient(110deg, var(--color-muted) 35%, var(--color-fg) 50%, var(--color-muted) 65%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shine);
+}
+
+/* Frosted surface */
+@utility glass {
+  background: color-mix(in oklab, var(--color-surface) 62%, transparent);
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+/* The basic panel of the site: lifted from the page, hairline edge, faint top highlight */
+@utility card {
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--color-fg) 3.5%, transparent), transparent 40%),
+    var(--color-surface);
+  border: 1px solid var(--color-line);
+}
+
+/* Deep panel with its own light, used for the hero and the closing call to action */
+@utility stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-stage);
+  color: var(--color-fg);
+}
+
+/* Faint square grid, faded out toward the edges */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-fg) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-fg) 6%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 80%);
 }
 
 @utility no-scrollbar {
@@ -198,11 +242,58 @@
   &::before {
     content: "";
     position: absolute;
-    inset: -2px;
+    inset: -1px;
     z-index: -1;
     border-radius: inherit;
-    background: conic-gradient(from var(--angle), var(--color-electric), var(--color-violet), #5fd4ff, var(--color-electric));
+    background: conic-gradient(from var(--angle), transparent 0 55%, var(--color-violet), var(--color-cyan), transparent 85%);
     animation: var(--animate-border-spin);
+  }
+}
+
+/*
+ * Card that lights up where the pointer is. The Spotlight component sets --x and --y;
+ * a soft glow follows the pointer inside the card and along its edge.
+ */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  &::before {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      28rem circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in oklab, var(--color-electric) 13%, transparent),
+      transparent 45%
+    );
+  }
+  &::after {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(
+      20rem circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in oklab, var(--color-electric) 70%, transparent),
+      transparent 50%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  &:hover::before,
+  &:hover::after,
+  &:focus-visible::before,
+  &:focus-visible::after {
+    opacity: 1;
   }
 }
 
@@ -230,7 +321,7 @@
     }
   }
   dialog.modal::backdrop {
-    background: rgb(16 18 30 / 0);
+    background: rgb(4 5 10 / 0);
     backdrop-filter: blur(0);
     transition:
       background 0.45s ease-out,
@@ -239,10 +330,10 @@
       display 0.45s allow-discrete;
   }
   dialog.modal[open]::backdrop {
-    background: rgb(16 18 30 / 0.35);
+    background: rgb(4 5 10 / 0.7);
     backdrop-filter: blur(8px);
     @starting-style {
-      background: rgb(16 18 30 / 0);
+      background: rgb(4 5 10 / 0);
       backdrop-filter: blur(0);
     }
   }

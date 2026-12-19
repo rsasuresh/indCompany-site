@@ -1,13 +1,10 @@
-"use client";
-
-import { useScroll } from "motion/react";
-import { useRef } from "react";
+import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Spotlight } from "@/components/ui/Spotlight";
 import { site } from "@/config/site";
-import { HeroVisual } from "./HeroVisual";
 
 const pillars = [
   { title: "Our mission", body: "Turn good ideas into dependable digital products that people enjoy using." },
@@ -17,15 +14,12 @@ const pillars = [
 
 const traits = ["Senior people on every project", "Weekly working demos", "Plain-language updates", "Code you own"];
 
-/** About: who we are, the artwork of what we do, then mission, vision and commitment. */
+/** About: who we are and how we work beside mission, vision and commitment. */
 export function About() {
-  const art = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: art, offset: ["start end", "center center"] });
-
   return (
     <section id="about" className="section-y">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-20">
+      <Container className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+        <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
             eyebrow="About us"
             title={
@@ -33,44 +27,38 @@ export function About() {
                 A young studio with one promise: <span className="accent-word">we build it properly</span>
               </>
             }
-          />
-          <Reveal delay={0.1}>
-            <p className="text-lg leading-relaxed text-muted">
-              {site.name} is a software development startup founded in {site.founded}. We are small on purpose, so the
-              people who plan your product are the people who build it.
-            </p>
-            <ul className="mt-6 flex flex-wrap gap-2">
+          >
+            {site.name} is a software development startup founded in {site.founded}. We are small on purpose, so the
+            people who plan your product are the people who build it.
+          </SectionHeading>
+          <Reveal delay={0.15}>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {traits.map((t) => (
-                <li key={t} className="rounded-full bg-surface px-4 py-2 text-sm font-medium text-fg">
+                <li key={t} className="flex items-center gap-3 text-fg/85">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-electric/15 text-electric">
+                    <Check size={14} aria-hidden="true" />
+                  </span>
                   {t}
                 </li>
               ))}
             </ul>
+            <ButtonLink href="/about" variant="secondary" className="mt-10" arrow>
+              More about us
+            </ButtonLink>
           </Reveal>
         </div>
 
-        <Reveal className="mt-14 lg:mt-20">
-          <div ref={art}>
-            <HeroVisual progress={scrollYProgress} />
-          </div>
-        </Reveal>
-
-        <dl className="mt-6 grid gap-4 md:grid-cols-3">
+        <dl className="grid gap-4">
           {pillars.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.06} className="h-full">
-              <div className="h-full rounded-[2rem] bg-surface p-8 sm:p-10">
-                <dt className="display text-3xl text-fg">{p.title}</dt>
-                <dd className="mt-4 text-lg leading-relaxed text-muted">{p.body}</dd>
-              </div>
+            <Reveal key={p.title} delay={i * 0.06}>
+              <Spotlight className="rounded-[2rem] p-8 sm:p-10">
+                <span className="font-mono text-xs text-electric">{String(i + 1).padStart(2, "0")}</span>
+                <dt className="display mt-8 text-3xl text-fg sm:text-4xl">{p.title}</dt>
+                <dd className="mt-3 text-lg leading-relaxed text-muted">{p.body}</dd>
+              </Spotlight>
             </Reveal>
           ))}
         </dl>
-
-        <Reveal className="mt-12 flex justify-center">
-          <ButtonLink href="/about" variant="secondary" arrow>
-            More about us
-          </ButtonLink>
-        </Reveal>
       </Container>
     </section>
   );
