@@ -116,7 +116,7 @@ export function ChatWidget() {
             <header className="relative overflow-hidden border-b border-line bg-white px-5 pb-5 pt-5 text-fg">
               <div className="relative flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-full bg-electric text-white">
+                  <span className="grid size-10 place-items-center rounded-full bg-electric text-on-accent">
                     <Sparkle size={18} weight="fill" aria-hidden="true" />
                   </span>
                   <div>
@@ -195,7 +195,7 @@ export function ChatWidget() {
                   type="submit"
                   disabled={busy || !input.trim()}
                   aria-label="Send"
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-electric text-white transition-opacity disabled:opacity-30"
+                  className="grid size-9 shrink-0 place-items-center rounded-full bg-electric text-on-accent transition-opacity disabled:opacity-30"
                 >
                   <ArrowUp size={16} weight="bold" aria-hidden="true" />
                 </button>
@@ -236,7 +236,7 @@ function Bubble({ role, children }: { role: Turn["role"]; children: ReactNode })
       <div
         className={
           mine
-            ? "max-w-[85%] whitespace-pre-wrap rounded-[1.25rem] rounded-br-md bg-electric px-4 py-2.5 text-[14px] leading-relaxed text-white"
+            ? "max-w-[85%] whitespace-pre-wrap rounded-[1.25rem] rounded-br-md bg-electric px-4 py-2.5 text-[14px] leading-relaxed text-on-accent"
             : "max-w-[85%] whitespace-pre-wrap rounded-[1.25rem] rounded-bl-md border border-line bg-surface px-4 py-2.5 text-[14px] leading-relaxed text-fg"
         }
       >

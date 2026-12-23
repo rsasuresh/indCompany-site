@@ -1,5 +1,6 @@
 import { CallToAction } from "@/components/sections/CallToAction";
 import { Faq } from "@/components/sections/Faq";
+import { ForYou } from "@/components/sections/ForYou";
 import { Hero } from "@/components/sections/Hero";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { Process } from "@/components/sections/Process";
@@ -13,6 +14,7 @@ export default function HomePage() {
       <Hero />
       <Statement />
       <ServicesGrid />
+      <ForYou />
       <Portfolio />
       <Process />
       <Testimonials />

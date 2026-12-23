@@ -31,6 +31,15 @@
   --color-stage: oklch(0.18 0.01 264);
   --color-line: oklch(0.93 0.004 264);
 
+  /*
+   * "white" is the card colour: pure white in light mode, a raised graphite in dark mode,
+   * so every existing bg-white card follows the theme. Use "snow" for white that must
+   * stay white (text on photos), and "on-accent" for text on the blue accent.
+   */
+  --color-white: #ffffff;
+  --color-snow: #ffffff;
+  --color-on-accent: #ffffff;
+
   /* Geist for all text; Geist Mono for labels and small numbers. */
   --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
@@ -68,6 +77,11 @@
       transform: translate3d(-6%, 6%, 0) scale(0.95);
     }
   }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
   @keyframes float {
     from {
       transform: translateY(-6px);
@@ -76,6 +90,36 @@
       transform: translateY(6px);
     }
   }
+}
+
+/*
+ * Dark theme. The inline script in layout.tsx sets data-theme on <html> before first paint
+ * (stored choice, else the system setting). Only tokens change; components stay the same.
+ */
+:root[data-theme="dark"] {
+  --color-page: oklch(0.145 0.012 272);
+  --color-surface: oklch(0.19 0.014 272);
+  --color-white: oklch(0.195 0.014 272);
+  --color-soft: oklch(0.18 0.013 272);
+  --color-raised: oklch(0.245 0.016 272);
+  --color-fg: oklch(0.965 0.004 272);
+  --color-muted: oklch(0.73 0.015 272);
+  --color-electric: oklch(0.72 0.16 262);
+  --color-violet: oklch(0.74 0.16 298);
+  --color-cyan: oklch(0.8 0.12 215);
+  --color-pink: oklch(0.76 0.17 350);
+  --color-orange: oklch(0.78 0.15 55);
+  --color-on-accent: oklch(0.16 0.02 264);
+  --color-tint-blue: oklch(0.235 0.045 262);
+  --color-tint-violet: oklch(0.235 0.05 300);
+  --color-tint-mint: oklch(0.235 0.035 170);
+  --color-tint-peach: oklch(0.245 0.035 55);
+  --color-tint-pink: oklch(0.235 0.045 350);
+  --color-line: oklch(1 0 0 / 0.085);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(255 255 255 / 0.02);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 16px 40px -10px rgb(0 0 0 / 0.6);
+  --shadow-float: 0 28px 72px -18px rgb(0 0 0 / 0.75), 0 4px 12px -2px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
 }
 
 @layer base {
@@ -90,8 +134,28 @@
     font-family: var(--font-sans);
     color: var(--color-fg);
     background: var(--color-page);
+    isolation: isolate;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  /* Soft, fixed colour field behind the whole site; glass panels blur it */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 40rem at 85% -10%, color-mix(in oklab, var(--color-violet) 9%, transparent), transparent 70%),
+      radial-gradient(50rem 36rem at -10% 30%, color-mix(in oklab, var(--color-electric) 7%, transparent), transparent 70%),
+      radial-gradient(44rem 30rem at 60% 110%, color-mix(in oklab, var(--color-pink) 6%, transparent), transparent 70%);
+  }
+  :root[data-theme="dark"] body::before {
+    background:
+      radial-gradient(60rem 40rem at 85% -10%, color-mix(in oklab, var(--color-violet) 16%, transparent), transparent 70%),
+      radial-gradient(50rem 36rem at -10% 30%, color-mix(in oklab, var(--color-electric) 13%, transparent), transparent 70%),
+      radial-gradient(44rem 30rem at 60% 110%, color-mix(in oklab, var(--color-pink) 9%, transparent), transparent 70%);
   }
   h1,
   h2,
@@ -154,7 +218,7 @@
 
 /* Frosted white, for bars and floating chips */
 @utility glass {
-  background: rgb(255 255 255 / 0.75);
+  background: color-mix(in oklab, var(--color-surface) 72%, transparent);
   border: 1px solid var(--color-line);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
@@ -179,7 +243,7 @@
   &:hover,
   &:focus-within {
     transform: translateY(-3px);
-    border-color: oklch(0.88 0.01 264);
+    border-color: color-mix(in oklab, var(--color-fg) 16%, transparent);
     box-shadow: var(--shadow-lift);
   }
 }
@@ -199,13 +263,111 @@
   place-items: center;
   border-radius: 0.875rem;
   color: var(--color-electric);
-  background: color-mix(in oklab, var(--color-electric) 8%, white);
+  background: color-mix(in oklab, var(--color-electric) 10%, var(--color-surface));
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-electric) 14%, transparent);
 }
 
 /* Fade the left and right edges of a scrolling row */
 @utility mask-x {
   mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+/*
+ * Glass panel: translucent surface, background blur, a hairline edge and a light catch
+ * along the top. Reads as frosted glass in light mode and smoked glass in dark mode.
+ */
+@utility glass-panel {
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--color-surface) 78%, transparent),
+    color-mix(in oklab, var(--color-surface) 52%, transparent)
+  );
+  border: 1px solid var(--color-line);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-snow) 55%, transparent),
+    var(--shadow-lift);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  :root[data-theme="dark"] & {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.07),
+      var(--shadow-lift);
+  }
+}
+
+/* Gradient border drawn with a mask, so it works on rounded and translucent panels */
+@utility ring-gradient {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(130deg, var(--color-electric), var(--color-violet) 50%, var(--color-pink));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.55;
+  }
+}
+
+/*
+ * Pointer spotlight for interactive cards. usePointerGlow() writes --mx/--my (and the
+ * tilt angles) as the pointer moves; a soft light follows it and the edge lights up.
+ */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.6s var(--ease-out-soft),
+    translate 0.5s var(--ease-out-soft);
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out-soft);
+  }
+  &::before {
+    z-index: -1;
+    background: radial-gradient(
+      26rem circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--color-electric) 13%, transparent),
+      transparent 48%
+    );
+  }
+  &::after {
+    z-index: 2;
+    padding: 1px;
+    background: radial-gradient(
+      18rem circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--color-electric) 70%, transparent),
+      color-mix(in oklab, var(--color-violet) 35%, transparent) 40%,
+      transparent 70%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  &:hover::before,
+  &:hover::after,
+  &:focus-visible::before,
+  &:focus-visible::after {
+    opacity: 1;
+  }
+}
+
+/* Loading shimmer for text that is being written */
+@utility shimmer {
+  background: linear-gradient(90deg, var(--color-raised) 0%, var(--color-soft) 50%, var(--color-raised) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
 }
 
 @utility no-scrollbar {
@@ -288,6 +450,22 @@
 ::view-transition-new(root) {
   animation-duration: 0.35s;
   animation-timing-function: var(--ease-out-soft);
+}
+
+/* Theme switch: the new theme spreads out in a circle from the toggle (see ThemeToggle) */
+html[data-theme-switch]::view-transition-old(root) {
+  animation: none;
+}
+html[data-theme-switch]::view-transition-new(root) {
+  animation: theme-reveal 0.7s var(--ease-out-soft);
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--tx, 50%) var(--ty, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--tx, 50%) var(--ty, 0));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

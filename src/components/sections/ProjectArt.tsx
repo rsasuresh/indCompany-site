@@ -35,7 +35,7 @@ export function ProjectArt({ project, className }: { project: Project; className
     </div>
   );
   const windowClass =
-    "w-[80%] overflow-hidden rounded-[1.4em] border border-white/80 bg-white shadow-[0_2.5em_4.5em_-2em_rgb(16_18_30/0.3)]";
+    "w-[80%] overflow-hidden rounded-[1.4em] border border-white/80 bg-snow shadow-[0_2.5em_4.5em_-2em_rgb(16_18_30/0.3)]";
 
   return (
     <div

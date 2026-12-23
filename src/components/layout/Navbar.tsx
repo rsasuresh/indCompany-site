@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { navLinks, site } from "@/config/site";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -66,6 +67,7 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <ButtonLink href="/contact" size="lg" className="hidden sm:inline-flex" arrow>
               Let&apos;s talk
             </ButtonLink>

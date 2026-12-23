@@ -9,8 +9,10 @@ import { Container } from "@/components/ui/Container";
 import { Modal } from "@/components/ui/Modal";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { usePointerGlow } from "@/components/ui/usePointerGlow";
 import { projects } from "@/content/projects";
 import { services, type Service } from "@/content/services";
+import { trackInterest } from "@/lib/signals-store";
 
 /**
  * Bento layout for the eight services on a four-column grid:
@@ -33,6 +35,8 @@ export function ServicesGrid() {
   // `selected` keeps the last service in place while the window fades out.
   const [selected, setSelected] = useState<Service>(services[0]);
   const [open, setOpen] = useState(false);
+  // One set of handlers serves every card: they act on the card under the pointer.
+  const glow = usePointerGlow<HTMLButtonElement>({ tilt: 4 });
 
   return (
     <section id="services" className="section-y">
@@ -65,12 +69,14 @@ export function ServicesGrid() {
                   <button
                     type="button"
                     aria-haspopup="dialog"
+                    {...glow}
                     onClick={() => {
                       setSelected(s);
                       setOpen(true);
+                      trackInterest(s.slug, 3);
                     }}
                     className={clsx(
-                      "group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[2rem] p-7 text-left transition-transform duration-500 ease-out-soft hover:-translate-y-1 sm:p-8",
+                      "spotlight group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[2rem] border border-line p-7 text-left transition-[translate,transform] duration-500 ease-out-soft hover:-translate-y-1 sm:p-8",
                       tints[i],
                     )}
                   >

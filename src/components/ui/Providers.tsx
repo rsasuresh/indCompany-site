@@ -5,6 +5,7 @@ import "lenis/dist/lenis.css";
 import { MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
+import { trackPage } from "@/lib/signals-store";
 
 /** App-wide behaviour: inertial smooth scrolling and reduced-motion handling. */
 export function Providers({ children }: { children: ReactNode }) {
@@ -26,9 +27,10 @@ export function Providers({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Start each page at the top.
+  // Start each page at the top, and note the visit for personalization (kept in the browser).
   useEffect(() => {
     lenis.current?.scrollTo(0, { immediate: true });
+    trackPage(pathname);
   }, [pathname]);
 
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;

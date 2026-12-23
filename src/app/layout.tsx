@@ -24,7 +24,20 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0d14" },
+  ],
+  colorScheme: "light dark",
+};
+
+/**
+ * Runs while the HTML is parsed, before first paint: applies the saved theme, or the
+ * system setting when nothing is saved, so the page never flashes the wrong colours.
+ * Keep the storage key in step with THEME_KEY in components/ui/ThemeToggle.tsx.
+ */
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -48,7 +61,10 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-dvh overflow-x-clip">
         <a
           href="#main"
