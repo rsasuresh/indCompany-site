@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { Industries } from "@/components/sections/Industries";
-import { Stats } from "@/components/sections/Stats";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { Stats } from "@/components/sections/Stats";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -27,13 +27,13 @@ export default function AboutPage() {
 
       <section className="section-b">
         <Container>
-          <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-4">
               <Eyebrow>Our story</Eyebrow>
             </Reveal>
             <div className="lg:col-span-8">
               <Reveal>
-                <p className="display text-[1.85rem] leading-[1.18] text-fg sm:text-4xl sm:leading-[1.15] lg:text-[2.6rem]">
+                <p className="display text-3xl leading-[1.15] text-fg sm:text-4xl sm:leading-[1.12]">
                   We started after years of building products inside other companies and seeing the same pattern:{" "}
                   <span className="text-muted">
                     good ideas slowed down by unclear plans, handovers and software nobody wanted to maintain.
@@ -41,7 +41,7 @@ export default function AboutPage() {
                   So we set up a studio that <span className="accent-word">works differently.</span>
                 </p>
               </Reveal>
-              <div className="mt-12 grid gap-8 text-lg leading-relaxed text-muted sm:grid-cols-2">
+              <div className="mt-14 grid gap-10 text-lg leading-relaxed text-muted sm:grid-cols-2">
                 <Reveal delay={0.05}>
                   <p>
                     Small senior teams. Designers and engineers in the same conversation from day one. Working software
@@ -58,11 +58,13 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <Stats className="mt-20 lg:mt-28" />
+          <Reveal className="mt-24 lg:mt-32">
+            <Stats />
+          </Reveal>
         </Container>
       </section>
 
-      <section className="section-b">
+      <section className="section-y">
         <Container className="grid gap-4 md:grid-cols-2">
           {[
             {
@@ -75,25 +77,28 @@ export default function AboutPage() {
             },
           ].map((card, i) => (
             <Reveal key={card.title} delay={i * 0.1} className="h-full">
-              <article className="card-pop h-full rounded-3xl p-10 sm:p-12">
-                <h2 className="display text-3xl text-fg sm:text-4xl">{card.title}</h2>
-                <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">{card.body}</p>
+              <article className={`h-full rounded-[2.5rem] p-10 sm:p-14 ${i === 0 ? "bg-tint-blue" : "bg-tint-peach"}`}>
+                <h2 className="display text-4xl text-fg">{card.title}</h2>
+                <p className="mt-6 max-w-md text-lg leading-relaxed text-fg/70">{card.body}</p>
               </article>
             </Reveal>
           ))}
         </Container>
       </section>
 
-      <section>
+      <section className="section-y">
         <Container>
-          <SectionHeading eyebrow="Values" title="What we value">Three habits shape how we work with clients and with each other.</SectionHeading>
-          <ul className="mt-14">
+          <SectionHeading eyebrow="Values" title="What we value">
+            Three habits shape how we work with clients and with each other.
+          </SectionHeading>
+          <ul className="mt-16 grid gap-4 md:grid-cols-3 lg:mt-20">
             {values.map((v, i) => (
               <li key={v.title}>
-                <Reveal delay={i * 0.05}>
-                  <div className="grid gap-4 border-t-[1.5px] border-fg py-10 md:grid-cols-2 md:gap-16">
-                    <h3 className="display text-3xl text-fg sm:text-4xl">{v.title}</h3>
-                    <p className="max-w-md text-lg leading-relaxed text-muted">{v.body}</p>
+                <Reveal delay={i * 0.06} className="h-full">
+                  <div className="h-full rounded-[2rem] bg-soft p-8 sm:p-10">
+                    <span className="font-mono text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="mt-10 text-2xl font-semibold tracking-tight text-fg">{v.title}</h3>
+                    <p className="mt-3 leading-relaxed text-muted">{v.body}</p>
                   </div>
                 </Reveal>
               </li>

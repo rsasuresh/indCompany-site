@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { X } from "@phosphor-icons/react/ssr";
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
@@ -41,16 +41,16 @@ export function Modal({
       onClose={onClose}
       // A click on the dimmed area lands on the dialog element itself.
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="modal w-[min(44rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-[2rem] border-[1.5px] border-fg bg-surface p-0 text-fg shadow-[8px_8px_0_0_var(--color-fg)]"
+      className="modal w-[min(44rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-3xl border border-line bg-white p-0 text-fg shadow-float"
     >
       <div className="relative p-7 sm:p-12">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-5 top-5 grid size-11 place-items-center rounded-full border border-line bg-page text-muted transition-colors duration-300 hover:border-fg/30 hover:text-fg"
+          className="absolute right-5 top-5 grid size-11 place-items-center rounded-full border border-line bg-soft text-muted transition-colors duration-300 hover:border-fg/30 hover:text-fg"
         >
-          <X size={20} aria-hidden="true" />
+          <X size={18} weight="bold" aria-hidden="true" />
         </button>
         {children}
       </div>

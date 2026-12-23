@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, ChatsCircle, Clock, Envelope, MapPin, MapTrifold, Phone } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { PageHeader } from "@/components/sections/PageHeader";
@@ -12,9 +12,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+/** The same card look as the contact form: white, rounded, a soft shadow, a header and a grey footer strip. */
+const card = "overflow-hidden rounded-[2rem] border border-line bg-white shadow-float";
+const cardHeader = "flex items-start gap-4 border-b border-line px-7 py-7 sm:px-8";
+const cardFooter = "flex flex-wrap items-center justify-between gap-4 border-t border-line bg-soft px-7 py-5 sm:px-8";
+
 export default function ContactPage() {
   const details = [
-    { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
+    { icon: Envelope, label: "Email", value: site.email, href: `mailto:${site.email}` },
     { icon: Phone, label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
     {
       icon: MapPin,
@@ -32,60 +37,102 @@ export default function ContactPage() {
       </PageHeader>
 
       <section className="section-b">
-        <Container className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
+        <Container className="grid items-start gap-6 lg:grid-cols-[1.5fr_1fr] lg:gap-8">
           <ContactForm />
 
-          <aside aria-label="Contact details" className="lg:pt-4">
-            <dl className="space-y-7">
-              {details.map((d) => (
-                <div key={d.label} className="flex gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl border-[1.5px] border-fg bg-lime text-fg">
-                    <d.icon size={20} strokeWidth={1.6} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <dt className="text-sm text-muted">{d.label}</dt>
-                    <dd className="mt-0.5 text-lg text-fg">
-                      {d.href ? (
-                        <a href={d.href} className="transition-colors hover:text-electric">
-                          {d.value}
-                        </a>
-                      ) : (
-                        d.value
-                      )}
-                    </dd>
-                  </div>
+          <aside aria-label="Contact details" className="space-y-6">
+            {/* Contact details card */}
+            <div className={card}>
+              <div className={cardHeader}>
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-tint-blue text-fg">
+                  <ChatsCircle size={24} weight="duotone" aria-hidden="true" />
+                </span>
+                <div>
+                  <h2 className="text-xl font-semibold tracking-tight text-fg">Contact details</h2>
+                  <p className="mt-1 text-sm text-muted">Prefer to reach us directly? Use any of these.</p>
                 </div>
-              ))}
-            </dl>
+              </div>
 
-            <div className="mt-10 border-t border-line pt-8">
-              <h2 className="label-mono text-muted">Follow us</h2>
-              <ul className="mt-4 flex gap-2">
-                {site.socials.map((s) => (
-                  <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={s.label}
-                      className="grid size-11 place-items-center rounded-full border-[1.5px] border-fg text-fg transition hover:bg-electric hover:border-electric hover:text-page"
-                    >
-                      <SocialIcon name={s.icon} />
-                    </a>
-                  </li>
+              <dl className="divide-y divide-line px-7 sm:px-8">
+                {details.map((d) => (
+                  <div key={d.label} className="flex gap-4 py-5">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-soft text-fg">
+                      <d.icon size={20} weight="duotone" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <dt className="text-sm text-muted">{d.label}</dt>
+                      <dd className="mt-0.5 break-words text-fg">
+                        {d.href ? (
+                          <a href={d.href} className="font-medium transition-colors hover:text-electric">
+                            {d.value}
+                          </a>
+                        ) : (
+                          d.value
+                        )}
+                      </dd>
+                    </div>
+                  </div>
                 ))}
-              </ul>
+              </dl>
+
+              <div className={cardFooter}>
+                <h3 className="text-sm font-medium text-fg">Follow us</h3>
+                <ul className="flex gap-2">
+                  {site.socials.map((s) => (
+                    <li key={s.label}>
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={s.label}
+                        className="grid size-10 place-items-center rounded-full border border-line bg-white text-fg/70 transition hover:border-fg hover:bg-fg hover:text-white"
+                      >
+                        <SocialIcon name={s.icon} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            {/* Map placeholder: replace with an embedded map of your office */}
-            <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-[1.5rem] border-[1.5px] border-fg bg-surface">
-              <div aria-hidden="true" className="bg-dots absolute inset-0 [mask-image:none]" />
-              <div className="absolute inset-0 grid place-items-center">
-                <span className="relative grid size-12 place-items-center rounded-full border-[1.5px] border-fg bg-electric text-page shadow-[3px_3px_0_0_var(--color-fg)]">
-                  <MapPin size={20} aria-hidden="true" />
+            {/* Map card. The map itself is a placeholder: replace it with an embedded map of your office. */}
+            <div className={card}>
+              <div className={cardHeader}>
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-tint-mint text-fg">
+                  <MapTrifold size={24} weight="duotone" aria-hidden="true" />
                 </span>
+                <div>
+                  <h2 className="text-xl font-semibold tracking-tight text-fg">Visit our office</h2>
+                  <p className="mt-1 text-sm text-muted">
+                    {site.address.locality}, {site.address.region}
+                  </p>
+                </div>
               </div>
-              <p className="absolute inset-x-0 bottom-4 text-center text-sm text-muted">{site.address.line2}</p>
+
+              <div className="p-3">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[1.25rem] bg-tint-blue">
+                  <div aria-hidden="true" className="bg-grid absolute inset-0 [background-size:32px_32px] [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]" />
+                  <div aria-hidden="true" className="absolute left-1/2 top-1/2 size-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric/15 blur-[60px]" />
+                  <div className="absolute inset-0 grid place-items-center">
+                    <span className="relative grid size-12 place-items-center rounded-full bg-fg text-white shadow-[0_0_0_10px_rgb(255_255_255/0.7)]">
+                      <MapPin size={22} weight="fill" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className={cardFooter}>
+                <p className="text-sm text-muted">{site.address.line2}</p>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.address.line1}, ${site.address.line2}, ${site.address.country}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-fg transition-colors hover:text-electric"
+                >
+                  Get directions
+                  <ArrowUpRight size={14} weight="bold" aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </div>
             </div>
           </aside>
         </Container>

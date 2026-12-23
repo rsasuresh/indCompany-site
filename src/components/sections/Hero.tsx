@@ -1,146 +1,143 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { ArrowDown, Star } from "@phosphor-icons/react/ssr";
+import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
-import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { ease } from "@/components/ui/Reveal";
 import { site } from "@/config/site";
+import { clients } from "@/content/home";
 import { projects } from "@/content/projects";
-import { services } from "@/content/services";
+
+/** What we build, cycled in the line under the headline. */
+const kinds = ["web apps", "mobile apps", "AI features", "SaaS products"];
 
 /**
- * Hero: an oversized headline across the page, the introduction and actions on the left,
- * and a fanned stack of real project screens on the right that spreads as the page scrolls.
+ * Hero: an oversized headline with a strip of project thumbnails set inline,
+ * a line that cycles through what we build, and an endless row of project screens.
  */
 export function Hero() {
+  const [kind, setKind] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setKind((k) => (k + 1) % kinds.length), 2200);
+    return () => clearInterval(t);
+  }, []);
+
   const enter = (delay: number) => ({
-    initial: { opacity: 0, y: 24 },
+    initial: { opacity: 0, y: 28 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 1, delay, ease },
   });
 
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const spread = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const xBack = useTransform(spread, (v) => `${-8 - v * 10}%`);
-  const xFront = useTransform(spread, (v) => `${8 + v * 10}%`);
-
-  // The last two words of the tagline are set in the serif accent.
-  const words = site.tagline.split(" ");
-  const lead = words.slice(0, -2).join(" ");
-  const tail = words.slice(-2).join(" ");
-
-  const shots = projects.filter((p) => p.image).slice(0, 3);
+  const shots = projects.filter((p) => p.image);
+  const thumbs = shots.slice(0, 3);
 
   return (
-    <section ref={ref} className="relative isolate overflow-hidden pb-6 pt-32 sm:pt-40">
-      <div aria-hidden="true" className="bg-dots absolute inset-x-0 top-0 -z-10 h-[46rem]" />
+    <section className="relative isolate overflow-hidden pt-36 sm:pt-44">
+      {/* Soft pastel light behind the headline */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[52rem]">
+        <div className="animate-blob absolute left-[8%] top-10 h-[26rem] w-[26rem] rounded-full bg-tint-violet blur-[80px]" />
+        <div className="animate-blob absolute right-[6%] top-24 h-[24rem] w-[24rem] rounded-full bg-tint-blue blur-[80px] [animation-delay:-6s]" />
+        <div className="animate-blob absolute left-[38%] top-64 h-[20rem] w-[20rem] rounded-full bg-tint-peach blur-[80px] [animation-delay:-11s]" />
+      </div>
 
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <motion.p {...enter(0)} className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
-          <span className="inline-flex items-center gap-2 rounded-full bg-lime px-3 py-1 text-fg">
-            <span className="size-1.5 rounded-full bg-fg" />
-            Software studio
+      <div className="mx-auto w-full max-w-7xl px-6 text-center sm:px-10">
+        <motion.p
+          {...enter(0)}
+          className="mx-auto inline-flex items-center gap-2.5 rounded-full border border-line bg-white/80 py-1.5 pl-1.5 pr-4 text-sm text-fg/80 shadow-soft backdrop-blur"
+        >
+          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-fg px-2.5 py-0.5 text-xs font-medium text-white">
+            <Star size={11} weight="fill" aria-hidden="true" />
+            Since {site.founded}
           </span>
-          <span>{site.address.locality}, {site.address.country}</span>
-          <span aria-hidden="true">/</span>
-          <span>Since {site.founded}</span>
+          <span className="whitespace-nowrap">
+            Software studio in {site.address.locality}
+            <span className="max-sm:hidden">, {site.address.country}</span>
+          </span>
         </motion.p>
 
-        <motion.h1 {...enter(0.08)} className="display mt-8 max-w-[14ch] text-[15vw] text-fg sm:text-[5.5rem] lg:max-w-none lg:text-[7.5rem] xl:text-[8.75rem]">
-          {lead} <span className="accent-word pr-2">{tail}</span>
+        <motion.h1 {...enter(0.08)} className="display mx-auto mt-10 max-w-6xl text-[10.5vw] text-fg sm:text-[4.25rem] lg:text-[5.5rem]">
+          Turning ideas
+          {/* Inline strip of project thumbnails */}
+          <span aria-hidden="true" className="mx-[0.12em] inline-flex h-[0.78em] translate-y-[0.06em] items-center -space-x-[0.22em] align-baseline">
+            {thumbs.map((p, i) => (
+              <span
+                key={p.slug}
+                style={{ rotate: `${(i - 1) * 6}deg` }}
+                className="relative inline-block h-full aspect-[4/3] overflow-hidden rounded-[0.16em] border-[0.035em] border-white bg-soft shadow-lift"
+              >
+                <Image src={p.image!} alt="" fill sizes="160px" priority className="object-cover object-top" />
+              </span>
+            ))}
+          </span>
+          into powerful digital <span className="accent-word">solutions.</span>
         </motion.h1>
 
-        <div className="mt-12 grid items-start gap-14 lg:mt-16 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-          <motion.div {...enter(0.2)}>
-            <p className="max-w-md text-xl leading-relaxed text-fg/75">
-              We design, build and run software for companies with something new to make, from the first sketch to
-              live and growing.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/contact" arrow>
-                Start a project
-              </ButtonLink>
-              <ButtonLink href="/portfolio" variant="secondary">
-                See our work
-              </ButtonLink>
-            </div>
+        <motion.p {...enter(0.18)} className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          We design, build and run{" "}
+          <span className="relative inline-grid h-[1.5em] overflow-hidden align-bottom font-medium text-fg">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={kinds[kind]}
+                initial={{ y: "100%", opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: "-100%", opacity: 0 }}
+                transition={{ duration: 0.5, ease }}
+                className="col-start-1 row-start-1 whitespace-nowrap underline decoration-electric/40 decoration-2 underline-offset-4"
+              >
+                {kinds[kind]}
+              </motion.span>
+            </AnimatePresence>
+          </span>{" "}
+          for growing companies, from the first sketch to live and growing.
+        </motion.p>
 
-            <ul className="mt-12 flex flex-wrap gap-2">
-              {services.slice(0, 6).map((s) => (
-                <li key={s.slug}>
-                  <Link
-                    href={`/services#${s.slug}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm text-fg/80 transition-colors hover:border-fg hover:text-fg"
-                  >
-                    <s.icon size={14} aria-hidden="true" className="text-electric" />
-                    {s.title.replace(/ (Development|Solutions)$/, "")}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+        <motion.div {...enter(0.26)} className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <ButtonLink href="/contact" size="xl" arrow>
+            Start a project
+          </ButtonLink>
+          <ButtonLink href="/portfolio" variant="secondary" size="xl">
+            See our work
+          </ButtonLink>
+        </motion.div>
+      </div>
 
-          {/* Fanned stack of project screens */}
-          <motion.div {...enter(0.3)} className="relative mx-auto aspect-[5/4] w-full max-w-xl lg:max-w-none">
-            {shots.map((p, i) => {
-              const style =
-                i === 0
-                  ? { x: xBack, rotate: -7, zIndex: 1 }
-                  : i === 2
-                    ? { x: xFront, rotate: 6, zIndex: 2 }
-                    : { rotate: 0, zIndex: 3 };
-              return (
-                <motion.figure
-                  key={p.slug}
-                  style={style}
-                  className="absolute inset-x-[12%] top-[6%] overflow-hidden rounded-2xl border-[1.5px] border-fg bg-surface shadow-[6px_6px_0_0_var(--color-fg)]"
-                >
-                  <div className="flex items-center gap-1.5 border-b-[1.5px] border-fg bg-page px-3 py-2">
-                    <span className="size-2 rounded-full bg-fg/25" />
-                    <span className="size-2 rounded-full bg-fg/25" />
-                    <span className="size-2 rounded-full bg-fg/25" />
-                    <span className="label-mono ml-2 text-[0.65rem] text-muted">{p.title}</span>
-                  </div>
-                  <div className="relative aspect-[4/3]">
-                    <Image src={p.image!} alt={`${p.title} interface`} fill priority={i === 1} sizes="(min-width: 1024px) 40vw, 80vw" className="object-cover object-top" />
-                  </div>
-                </motion.figure>
-              );
-            })}
+      {/* Endless row of project screens */}
+      <motion.div {...enter(0.4)} className="mask-x relative mt-20 overflow-hidden sm:mt-24">
+        <ul className="animate-marquee-slow flex w-max gap-5 pr-5 hover:[animation-play-state:paused]">
+          {[...shots, ...shots].map((p, i) => (
+            <li key={`${p.slug}-${i}`} aria-hidden={i >= shots.length} className="group w-[19rem] shrink-0 sm:w-[26rem]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-soft shadow-soft">
+                <Image
+                  src={p.image!}
+                  alt={i < shots.length ? `${p.title} interface` : ""}
+                  fill
+                  sizes="(min-width: 640px) 26rem, 19rem"
+                  className="object-cover object-top transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]"
+                />
+                <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-sm font-medium text-fg shadow-soft backdrop-blur">
+                  {p.title} <span className="text-muted">· {p.category}</span>
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </motion.div>
 
-            {/* Sticker */}
-            <span
-              style={{ "--r": "-8deg" } as React.CSSProperties}
-              className="animate-float absolute -left-2 bottom-[8%] z-10 rounded-full border-[1.5px] border-fg bg-lime px-4 py-2 text-sm font-semibold text-fg shadow-[3px_3px_0_0_var(--color-fg)] sm:left-[2%]"
-            >
-              Web · Mobile · AI ✦
-            </span>
-
-            {/* Spinning badge */}
-            <Link
-              href="/contact"
-              aria-label="Start a project"
-              className="group absolute -right-2 -top-6 z-10 grid size-28 place-items-center rounded-full bg-electric text-page shadow-[4px_4px_0_0_var(--color-fg)] transition-transform duration-500 hover:scale-105 sm:right-[2%] sm:size-32"
-            >
-              <svg viewBox="0 0 100 100" aria-hidden="true" className="animate-spin-slow absolute inset-0 size-full">
-                <defs>
-                  <path id="badge-circle" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" />
-                </defs>
-                <text className="fill-current font-mono text-[8.5px] uppercase">
-                  {/* textLength = the circle's circumference (2πr, r = 36), so the words meet exactly */}
-                  <textPath href="#badge-circle" textLength="224" lengthAdjust="spacing">
-                    Start a project · Start a project ·
-                  </textPath>
-                </text>
-              </svg>
-              <ArrowUpRight size={28} aria-hidden="true" className="transition-transform duration-500 group-hover:rotate-45" />
-            </Link>
-          </motion.div>
-        </div>
+      {/* Clients */}
+      <div className="mx-auto mt-20 flex w-full max-w-7xl flex-col items-center gap-6 px-6 sm:mt-24 sm:flex-row sm:justify-between sm:px-10">
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <ArrowDown size={14} weight="bold" aria-hidden="true" />
+          Trusted by teams at
+        </p>
+        <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-3">
+          {clients.map((c) => (
+            <li key={c} className="text-xl font-semibold tracking-tight text-fg/30 transition-colors hover:text-fg">
+              {c}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

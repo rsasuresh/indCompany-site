@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { ChevronDown, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
+import { CaretDown, CheckCircle, CircleNotch, LockSimple, PaperPlaneTilt, WarningCircle } from "@phosphor-icons/react/ssr";
 import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/config/site";
@@ -16,7 +16,7 @@ import {
 type Status = "idle" | "sending" | "sent" | "failed";
 
 const inputClass =
-  "w-full rounded-2xl border-[1.5px] bg-page px-5 py-4 text-lg text-fg placeholder:text-muted/60 transition focus:outline-none focus:border-electric focus:ring-2 focus:ring-electric/30";
+  "w-full rounded-xl border bg-soft px-4 py-3.5 text-base text-fg placeholder:text-muted/60 transition focus:bg-white focus:outline-none focus:border-electric focus:ring-4 focus:ring-electric/10";
 
 export function ContactForm() {
   const id = useId();
@@ -77,9 +77,14 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="card !border-[1.5px] !border-fg shadow-[6px_6px_0_0_var(--color-fg)] flex min-h-96 flex-col items-start justify-center rounded-[2.5rem] p-8 sm:p-14">
-        <CircleCheck size={40} strokeWidth={1.5} className="text-emerald-600" aria-hidden="true" />
-        <h2 className="display mt-6 text-5xl text-fg">Message sent</h2>
+      <div
+        role="status"
+        className="flex min-h-96 flex-col items-center justify-center rounded-[2rem] border border-line bg-white p-8 text-center shadow-float sm:p-14"
+      >
+        <span className="grid size-16 place-items-center rounded-full bg-emerald-50 text-emerald-600">
+          <CheckCircle size={36} weight="fill" aria-hidden="true" />
+        </span>
+        <h2 className="display mt-6 text-4xl text-fg">Message sent</h2>
         <p className="mt-3 max-w-md leading-relaxed text-muted">
           Thanks for telling us about your project. We will reply by email within one working day.
         </p>
@@ -98,7 +103,7 @@ export function ContactForm() {
     onBlur: blur(key),
     "aria-invalid": errors[key] ? true : undefined,
     "aria-describedby": errors[key] ? `${id}-${key}-error` : undefined,
-    className: clsx(inputClass, errors[key] ? "border-rose-500" : "border-fg/20 hover:border-fg/50"),
+    className: clsx(inputClass, errors[key] ? "border-rose-500" : "border-line hover:border-fg/20"),
   });
 
   const Label = ({ k, children, optional }: { k: keyof ContactValues; children: string; optional?: boolean }) => (
@@ -110,14 +115,30 @@ export function ContactForm() {
   const Err = ({ k }: { k: keyof ContactValues }) =>
     errors[k] ? (
       <p id={`${id}-${k}-error`} className="mt-2 flex items-start gap-1.5 text-sm text-rose-600">
-        <CircleAlert size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
+        <WarningCircle size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
         {errors[k]}
       </p>
     ) : null;
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="contact-form card !border-[1.5px] !border-fg shadow-[6px_6px_0_0_var(--color-fg)] rounded-[2.5rem] p-7 sm:p-12">
-      <div className="grid gap-8 sm:grid-cols-2">
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      noValidate
+      className="contact-form relative overflow-hidden rounded-[2rem] border border-line bg-white shadow-float"
+    >
+      {/* Card header */}
+      <div className="flex items-start gap-4 border-b border-line px-7 py-7 sm:px-10 sm:py-8">
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-tint-violet text-fg">
+          <PaperPlaneTilt size={24} weight="duotone" aria-hidden="true" />
+        </span>
+        <div>
+          <h2 className="text-xl font-semibold tracking-tight text-fg">Start your project</h2>
+          <p className="mt-1 text-sm text-muted">Fill in the details below. We reply within one working day.</p>
+        </div>
+      </div>
+
+      <div className="grid gap-6 px-7 py-8 sm:grid-cols-2 sm:px-10 sm:py-10">
         <div>
           <Label k="name">Name</Label>
           <input type="text" autoComplete="name" required {...field("name")} />
@@ -159,7 +180,7 @@ export function ContactForm() {
                 </option>
               ))}
             </select>
-            <ChevronDown size={18} aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted" />
+            <CaretDown size={18} aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted" />
           </div>
           <Err k="service" />
         </div>
@@ -185,8 +206,8 @@ export function ContactForm() {
       </div>
 
       {status === "failed" && (
-        <p role="alert" className="mt-6 flex items-start gap-2.5 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-700">
-          <CircleAlert size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+        <p role="alert" className="mx-7 mb-8 flex sm:mx-10 items-start gap-2.5 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-700">
+          <WarningCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
           <span>
             {failure || "Your message was not sent. Check your connection and try again."} You can also email us at{" "}
             <a href={`mailto:${site.email}`} className="underline">
@@ -197,12 +218,16 @@ export function ContactForm() {
         </p>
       )}
 
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted">We only use these details to reply to you.</p>
+      {/* Card footer */}
+      <div className="flex flex-col gap-4 border-t border-line bg-soft px-7 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <LockSimple size={16} weight="duotone" aria-hidden="true" />
+          We only use these details to reply to you.
+        </p>
         <Button type="submit" disabled={status === "sending"} className="sm:min-w-48">
           {status === "sending" ? (
             <>
-              <LoaderCircle size={18} className="animate-spin" aria-hidden="true" />
+              <CircleNotch size={18} className="animate-spin" aria-hidden="true" />
               Sending
             </>
           ) : (

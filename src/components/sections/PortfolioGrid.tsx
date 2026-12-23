@@ -2,16 +2,17 @@
 
 import clsx from "clsx";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
 import { projectCategories, projects } from "@/content/projects";
 import { ProjectArt } from "./ProjectArt";
 
 const ease = [0.16, 1, 0.3, 1] as const;
+const tints = ["bg-tint-blue", "bg-tint-violet", "bg-tint-mint", "bg-tint-peach"];
 
 /**
- * Case-study cards in two columns: a large rounded cover, then the name,
- * category, description and technologies underneath.
+ * Case-study cards in two columns: the cover framed on light grey, then the name,
+ * description and technologies underneath with plenty of air.
  * `filter` adds the category filter (used on the Portfolio page).
  */
 export function PortfolioGrid({ limit, filter = true }: { limit?: number; filter?: boolean }) {
@@ -25,7 +26,7 @@ export function PortfolioGrid({ limit, filter = true }: { limit?: number; filter
     <div>
       {filter && (
         <>
-          <div role="group" aria-label="Filter projects by category" className="no-scrollbar -mx-5 mb-12 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+          <div role="group" aria-label="Filter projects by category" className="no-scrollbar -mx-6 mb-14 flex gap-2 overflow-x-auto px-6 sm:mx-0 sm:px-0">
             {projectCategories.map((c) => (
               <button
                 key={c}
@@ -34,14 +35,14 @@ export function PortfolioGrid({ limit, filter = true }: { limit?: number; filter
                 onClick={() => setActive(c)}
                 className={clsx(
                   "relative flex h-11 shrink-0 items-center gap-2 rounded-full px-5 transition-colors duration-300",
-                  active === c ? "text-page" : "border-[1.5px] border-fg/20 text-fg/70 hover:border-fg hover:text-fg",
+                  active === c ? "text-white" : "bg-soft text-fg/70 hover:bg-raised hover:text-fg",
                 )}
               >
                 {active === c && (
                   <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-fg" transition={{ duration: 0.45, ease }} />
                 )}
                 <span className="relative font-medium">{c}</span>
-                <span className={clsx("relative text-sm tabular-nums", active === c ? "text-page/60" : "text-fg/40")}>{count(c)}</span>
+                <span className={clsx("relative text-sm tabular-nums", active === c ? "text-white/60" : "text-fg/40")}>{count(c)}</span>
               </button>
             ))}
           </div>
@@ -51,7 +52,7 @@ export function PortfolioGrid({ limit, filter = true }: { limit?: number; filter
         </>
       )}
 
-      <ul className="grid gap-6 md:grid-cols-2 lg:gap-8">
+      <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((p) => (
             <motion.li
@@ -62,32 +63,34 @@ export function PortfolioGrid({ limit, filter = true }: { limit?: number; filter
               exit={{ opacity: 0 }}
               transition={{ duration: 0.7, ease }}
             >
-              <article className="card-pop group h-full overflow-hidden rounded-[1.75rem]">
-                <div className="relative border-b-[1.5px] border-fg">
-                  <ProjectArt project={p} className="aspect-[4/3]" />
-                  <span className="label-mono absolute left-4 top-4 rounded-full border-[1.5px] border-fg bg-lime px-3 py-1 text-fg">
+              <article className="group">
+                <div className={`relative overflow-hidden rounded-[2rem] p-4 transition-transform duration-500 ease-out-soft group-hover:-translate-y-1 sm:p-6 ${tints[projects.indexOf(p) % tints.length]}`}>
+                  <div className="overflow-hidden rounded-2xl border border-white bg-white shadow-lift">
+                    <ProjectArt project={p} className="aspect-[4/3]" />
+                  </div>
+                  <span className="absolute left-7 top-7 rounded-full bg-white px-3 py-1 text-sm font-medium text-fg shadow-soft sm:left-9 sm:top-9">
                     {p.category}
                   </span>
                 </div>
-                <div className="p-6 sm:p-8">
-                  <div className="flex items-start justify-between gap-6">
-                    <h3 className="display text-3xl text-fg sm:text-4xl">{p.title}</h3>
-                    <span
-                      aria-hidden="true"
-                      className="mt-1 grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-fg transition duration-500 ease-out-soft group-hover:rotate-45 group-hover:bg-electric group-hover:text-page group-hover:border-electric"
-                    >
-                      <ArrowUpRight size={18} />
-                    </span>
+                <div className="mt-6 flex items-start justify-between gap-6">
+                  <div>
+                    <h3 className="display text-3xl text-fg">{p.title}</h3>
+                    <p className="mt-2 max-w-lg leading-relaxed text-muted">{p.description}</p>
                   </div>
-                  <p className="mt-3 max-w-lg leading-relaxed text-muted sm:text-lg">{p.description}</p>
-                  <ul aria-label="Technologies used" className="mt-5 flex flex-wrap gap-2">
-                    {p.tech.map((t) => (
-                      <li key={t} className="rounded-full bg-raised px-3 py-1 font-mono text-xs text-fg/75">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
+                  <span
+                    aria-hidden="true"
+                    className="mt-1 grid size-11 shrink-0 place-items-center rounded-full bg-fg text-white transition duration-500 ease-out-soft group-hover:rotate-45"
+                  >
+                    <ArrowUpRight size={16} weight="bold" />
+                  </span>
                 </div>
+                <ul aria-label="Technologies used" className="mt-5 flex flex-wrap gap-2">
+                  {p.tech.map((t) => (
+                    <li key={t} className="rounded-full bg-soft px-3 py-1 text-sm text-fg/70">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
               </article>
             </motion.li>
           ))}

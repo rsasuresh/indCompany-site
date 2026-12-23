@@ -28,10 +28,10 @@ export function ProjectArt({ project, className }: { project: Project; className
 
   const windowBar = (
     <div className="flex items-center gap-[0.5em] border-b border-line px-[1.2em] py-[0.9em]">
-      <span className="size-[0.75em] rounded-full bg-fg/15" />
-      <span className="size-[0.75em] rounded-full bg-fg/15" />
-      <span className="size-[0.75em] rounded-full bg-fg/15" />
-      <span className="ml-[1em] h-[0.7em] w-[22%] rounded-full bg-fg/10" />
+      <span className="size-[0.75em] rounded-full bg-black/15" />
+      <span className="size-[0.75em] rounded-full bg-black/15" />
+      <span className="size-[0.75em] rounded-full bg-black/15" />
+      <span className="ml-[1em] h-[0.7em] w-[22%] rounded-full bg-black/10" />
     </div>
   );
   const windowClass =
@@ -56,15 +56,15 @@ export function ProjectArt({ project, className }: { project: Project; className
               <div className="space-y-[0.7em]">
                 <span className="block h-[1.8em] rounded-[0.6em]" style={{ background: accent }} />
                 {[80, 65, 72, 50].map((w) => (
-                  <span key={w} className="block h-[0.65em] rounded-full bg-fg/12" style={{ width: `${w}%` }} />
+                  <span key={w} className="block h-[0.65em] rounded-full bg-black/12" style={{ width: `${w}%` }} />
                 ))}
               </div>
               <div className="space-y-[1em]">
                 <div className="grid grid-cols-3 gap-[0.8em]">
                   {[0, 1, 2].map((i) => (
                     <div key={i} className="rounded-[0.8em] p-[0.9em]" style={{ background: soft }}>
-                      <span className="block h-[0.5em] w-[55%] rounded-full bg-fg/25" />
-                      <span className="mt-[0.7em] block h-[1.1em] w-[40%] rounded-full bg-fg/75" />
+                      <span className="block h-[0.5em] w-[55%] rounded-full bg-black/25" />
+                      <span className="mt-[0.7em] block h-[1.1em] w-[40%] rounded-full bg-black/75" />
                     </div>
                   ))}
                 </div>
@@ -83,17 +83,17 @@ export function ProjectArt({ project, className }: { project: Project; className
             {[accent, accent2].map((color, n) => (
               <div
                 key={n}
-                className={`aspect-[9/18.5] h-full rounded-[2.4em] border-[0.35em] border-fg bg-white p-[0.9em] shadow-[0_3em_5em_-2em_rgb(20_30_90/0.5)] ${n ? "translate-y-[3em]" : ""}`}
+                className={`aspect-[9/18.5] h-full rounded-[2.4em] border-[0.35em] border-neutral-900 bg-white p-[0.9em] shadow-[0_3em_5em_-2em_rgb(20_30_90/0.5)] ${n ? "translate-y-[3em]" : ""}`}
               >
-                <span className="mx-auto block h-[0.5em] w-[32%] rounded-full bg-fg/80" />
+                <span className="mx-auto block h-[0.5em] w-[32%] rounded-full bg-black/80" />
                 <span className="mt-[1em] block h-[30%] rounded-[1.1em]" style={{ background: `linear-gradient(135deg, ${color}, ${n ? accent : accent2})` }} />
                 {[0, 1, 2].map((i) => (
                   <span key={i} className="mt-[0.8em] flex items-center gap-[0.7em] rounded-[0.9em] border border-line p-[0.7em]">
                     <span className="size-[1.6em] shrink-0 rounded-full" style={{ background: soft }} />
-                    <span className="h-[0.55em] flex-1 rounded-full bg-fg/15" />
+                    <span className="h-[0.55em] flex-1 rounded-full bg-black/15" />
                   </span>
                 ))}
-                <span className="mt-[0.9em] block h-[2em] rounded-full bg-fg" />
+                <span className="mt-[0.9em] block h-[2em] rounded-full bg-neutral-900" />
               </div>
             ))}
           </div>
@@ -113,11 +113,11 @@ export function ProjectArt({ project, className }: { project: Project; className
                 ))}
               </div>
               <div className="flex flex-col gap-[0.8em]">
-                <span className="h-[2.6em] w-[72%] rounded-[1.1em] rounded-bl-[0.3em] bg-fg/8" />
+                <span className="h-[2.6em] w-[72%] rounded-[1.1em] rounded-bl-[0.3em] bg-black/8" />
                 <span className="h-[4.2em] w-[82%] self-end rounded-[1.1em] rounded-br-[0.3em]" style={{ background: `linear-gradient(135deg, ${accent}, ${accent2})` }} />
-                <span className="h-[2.6em] w-[58%] rounded-[1.1em] rounded-bl-[0.3em] bg-fg/8" />
+                <span className="h-[2.6em] w-[58%] rounded-[1.1em] rounded-bl-[0.3em] bg-black/8" />
                 <span className="mt-auto flex h-[2.6em] items-center gap-[0.7em] rounded-full border border-line px-[1em]">
-                  <span className="h-[0.55em] flex-1 rounded-full bg-fg/12" />
+                  <span className="h-[0.55em] flex-1 rounded-full bg-black/12" />
                   <span className="size-[1.4em] rounded-full" style={{ background: accent }} />
                 </span>
               </div>
@@ -130,8 +130,8 @@ export function ProjectArt({ project, className }: { project: Project; className
             {windowBar}
             <div className="p-[1.2em]">
               <div className="flex items-center gap-[0.6em]">
-                <span className="h-[0.9em] w-[26%] rounded-full bg-fg/75" />
-                <span className="ml-auto h-[1.7em] w-[12%] rounded-full bg-fg/8" />
+                <span className="h-[0.9em] w-[26%] rounded-full bg-black/75" />
+                <span className="ml-auto h-[1.7em] w-[12%] rounded-full bg-black/8" />
                 <span className="h-[1.7em] w-[12%] rounded-full" style={{ background: accent }} />
               </div>
               <svg viewBox="0 0 300 110" className="mt-[1em] w-full" preserveAspectRatio="none">
@@ -146,8 +146,8 @@ export function ProjectArt({ project, className }: { project: Project; className
               <div className="mt-[0.8em] grid grid-cols-3 gap-[0.8em]">
                 {[0, 1, 2].map((i) => (
                   <div key={i} className="rounded-[0.8em] p-[0.9em]" style={{ background: soft }}>
-                    <span className="block h-[0.5em] w-[55%] rounded-full bg-fg/25" />
-                    <span className="mt-[0.7em] block h-[1.1em] w-[40%] rounded-full bg-fg/75" />
+                    <span className="block h-[0.5em] w-[55%] rounded-full bg-black/25" />
+                    <span className="mt-[0.7em] block h-[1.1em] w-[40%] rounded-full bg-black/75" />
                   </div>
                 ))}
               </div>

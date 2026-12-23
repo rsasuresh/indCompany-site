@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, MessageCircle, Sparkles, X } from "lucide-react";
+import { ArrowUp, ChatCircleDots, Sparkle, X } from "@phosphor-icons/react/ssr";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
@@ -110,18 +110,18 @@ export function ChatWidget() {
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             style={{ transformOrigin: "bottom right" }}
-            className="flex h-[min(38rem,calc(100dvh-7rem))] w-[min(25rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[1.75rem] border-[1.5px] border-fg bg-surface shadow-[0_40px_100px_-30px_rgb(10_16_36/0.5)]"
+            className="flex h-[min(38rem,calc(100dvh-7rem))] w-[min(25rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-float"
           >
             {/* Header: ink panel */}
-            <header className="relative overflow-hidden bg-stage px-5 pb-5 pt-5 text-page">
+            <header className="relative overflow-hidden border-b border-line bg-white px-5 pb-5 pt-5 text-fg">
               <div className="relative flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-full bg-electric text-page">
-                    <Sparkles size={18} aria-hidden="true" />
+                  <span className="grid size-10 place-items-center rounded-full bg-electric text-white">
+                    <Sparkle size={18} weight="fill" aria-hidden="true" />
                   </span>
                   <div>
                     <p className="font-display text-[15px] font-semibold leading-tight">{site.name} Assistant</p>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-xs text-page/60">
+                    <p className="mt-0.5 flex items-center gap-1.5 text-xs text-fg/60">
                       <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
                       Online · replies instantly
                     </p>
@@ -131,7 +131,7 @@ export function ChatWidget() {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close chat"
-                  className="grid size-9 place-items-center rounded-full bg-page/10 text-page/80 transition-colors hover:bg-page/20 hover:text-page"
+                  className="grid size-9 place-items-center rounded-full bg-soft text-muted transition-colors hover:bg-raised hover:text-fg"
                 >
                   <X size={18} aria-hidden="true" />
                 </button>
@@ -143,7 +143,7 @@ export function ChatWidget() {
               ref={scrollRef}
               data-lenis-prevent
               aria-live="polite"
-              className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-page px-4 py-5"
+              className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-soft px-4 py-5"
             >
               <Bubble role="assistant">{assistantGreeting}</Bubble>
 
@@ -154,7 +154,7 @@ export function ChatWidget() {
                       key={s}
                       type="button"
                       onClick={() => send(s)}
-                      className="rounded-full border border-line bg-page px-3.5 py-2 text-[13px] text-fg transition-colors hover:border-fg/30 hover:bg-raised"
+                      className="rounded-full border border-line bg-white px-3.5 py-2 text-[13px] text-fg shadow-soft transition-colors hover:border-electric/40 hover:text-electric"
                     >
                       {s}
                     </button>
@@ -170,8 +170,8 @@ export function ChatWidget() {
             </div>
 
             {/* Composer */}
-            <form onSubmit={onSubmit} className="border-t border-line bg-page p-3">
-              <div className="flex items-end gap-2 rounded-[1.25rem] border border-line bg-surface px-3 py-2 focus-within:border-fg/30">
+            <form onSubmit={onSubmit} className="border-t border-line bg-white p-3">
+              <div className="flex items-end gap-2 rounded-[1.25rem] border border-line bg-soft px-3 py-2 focus-within:border-electric/50 focus-within:bg-white">
                 <label htmlFor="chat-input" className="sr-only">
                   Your message
                 </label>
@@ -195,9 +195,9 @@ export function ChatWidget() {
                   type="submit"
                   disabled={busy || !input.trim()}
                   aria-label="Send"
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-electric text-page transition-opacity disabled:opacity-30"
+                  className="grid size-9 shrink-0 place-items-center rounded-full bg-electric text-white transition-opacity disabled:opacity-30"
                 >
-                  <ArrowUp size={18} aria-hidden="true" />
+                  <ArrowUp size={16} weight="bold" aria-hidden="true" />
                 </button>
               </div>
               <p className="mt-2 text-center text-[11px] text-muted">
@@ -218,10 +218,10 @@ export function ChatWidget() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={open ? "Close chat" : "Open chat assistant"}
-        className="group relative flex h-14 items-center gap-2.5 rounded-full border-[1.5px] border-fg bg-electric pl-4 pr-5 text-page shadow-[4px_4px_0_0_var(--color-fg)] transition-transform duration-300 hover:-translate-y-0.5"
+        className="group relative flex h-14 items-center gap-2.5 rounded-full bg-fg pl-4 pr-5 text-white shadow-float transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-fg/85"
       >
         <span className="relative">
-          {open ? <X size={20} aria-hidden="true" /> : <MessageCircle size={20} aria-hidden="true" />}
+          {open ? <X size={20} aria-hidden="true" /> : <ChatCircleDots size={20} weight="fill" aria-hidden="true" />}
         </span>
         <span className="relative text-sm font-medium">{open ? "Close" : "Ask AI"}</span>
       </button>
@@ -236,7 +236,7 @@ function Bubble({ role, children }: { role: Turn["role"]; children: ReactNode })
       <div
         className={
           mine
-            ? "max-w-[85%] whitespace-pre-wrap rounded-[1.25rem] rounded-br-md bg-fg px-4 py-2.5 text-[14px] leading-relaxed text-page"
+            ? "max-w-[85%] whitespace-pre-wrap rounded-[1.25rem] rounded-br-md bg-electric px-4 py-2.5 text-[14px] leading-relaxed text-white"
             : "max-w-[85%] whitespace-pre-wrap rounded-[1.25rem] rounded-bl-md border border-line bg-surface px-4 py-2.5 text-[14px] leading-relaxed text-fg"
         }
       >

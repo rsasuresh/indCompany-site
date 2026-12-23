@@ -1,4 +1,4 @@
-import { ArrowUpRight, Briefcase, MapPin } from "lucide-react";
+import { ArrowUpRight, Briefcase, MapPin } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/sections/PageHeader";
@@ -35,38 +35,34 @@ export default function CareersPage() {
         <Container>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading title="Open roles">Choose a role to read the details and apply online.</SectionHeading>
-            <p className="shrink-0 rounded-full border-[1.5px] border-fg bg-lime px-5 py-2.5 font-medium text-fg">
+            <p className="shrink-0 rounded-full border border-line bg-soft px-4 py-2 text-sm font-medium text-fg">
               {openings.length} open {openings.length === 1 ? "position" : "positions"}
             </p>
           </div>
 
-          <ul className="mt-14 grid gap-5 md:grid-cols-2">
+          <ul className="mt-16 grid gap-4 md:grid-cols-2">
             {openings.map((job, i) => (
               <li key={job.slug}>
                 <Reveal delay={(i % 2) * 0.08} className="h-full">
-                  <Link
-                    href={`/careers/${job.slug}`}
-                    className="card-pop group relative flex h-full flex-col overflow-hidden rounded-3xl p-8 sm:p-10"
-                  >
-                    <div className="relative flex items-start justify-between gap-4">
-                      <span className="rounded-full border-[1.5px] border-fg bg-lime px-4 py-1 text-sm font-medium text-fg">{job.team}</span>
-                      <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-muted transition duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-electric group-hover:text-page">
-                        <ArrowUpRight size={20} aria-hidden="true" />
+                  <Link href={`/careers/${job.slug}`} className={`group flex h-full flex-col rounded-[2rem] p-8 transition-transform duration-500 ease-out-soft hover:-translate-y-1 sm:p-10 ${i % 2 ? "bg-tint-violet" : "bg-tint-blue"}`}>
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-fg shadow-soft">{job.team}</span>
+                      <span className="grid size-11 place-items-center rounded-full bg-fg text-white transition-transform duration-500 ease-out-soft group-hover:rotate-45">
+                        <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
                       </span>
                     </div>
-                    <h3 className="display relative mt-8 text-3xl text-fg sm:text-4xl">{job.title}</h3>
-                    <p className="relative mt-4 text-lg leading-relaxed text-muted">{job.summary}</p>
-                    <ul className="relative mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-8 text-fg/80">
+                    <h3 className="display mt-10 text-3xl text-fg">{job.title}</h3>
+                    <p className="mt-4 text-lg leading-relaxed text-fg/65">{job.summary}</p>
+                    <ul className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-8 text-sm text-fg/75">
                       <li className="flex items-center gap-2">
-                        <Briefcase size={16} className="text-electric" aria-hidden="true" />
+                        <Briefcase size={18} weight="duotone" className="text-electric" aria-hidden="true" />
                         {job.type}
                       </li>
                       <li className="flex items-center gap-2">
-                        <MapPin size={16} className="text-electric" aria-hidden="true" />
+                        <MapPin size={18} weight="duotone" className="text-electric" aria-hidden="true" />
                         {job.location}
                       </li>
                     </ul>
-                    <span className="relative mt-8 font-medium text-fg">View role and apply</span>
                   </Link>
                 </Reveal>
               </li>
@@ -74,12 +70,12 @@ export default function CareersPage() {
           </ul>
 
           <Reveal>
-            <div className="relative mt-5 flex flex-col items-start gap-8 overflow-hidden rounded-3xl stage p-10 sm:flex-row sm:items-center sm:justify-between sm:p-14">
-              <div className="relative">
-                <h2 className="display text-3xl sm:text-4xl">No role that fits?</h2>
-                <p className="mt-4 max-w-lg text-lg text-page/70">{generalApplication.summary}</p>
+            <div className="mt-4 flex flex-col items-start gap-8 rounded-[2rem] bg-fg p-10 text-white sm:flex-row sm:items-center sm:justify-between sm:p-12">
+              <div>
+                <h2 className="display text-3xl">No role that fits?</h2>
+                <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/70">{generalApplication.summary}</p>
               </div>
-              <ButtonLink href={`/careers/${generalApplication.slug}`} variant="light" className="relative shrink-0">
+              <ButtonLink href={`/careers/${generalApplication.slug}`} variant="secondary" className="shrink-0 !border-transparent" arrow>
                 Send a general application
               </ButtonLink>
             </div>
@@ -88,16 +84,16 @@ export default function CareersPage() {
       </section>
 
       {/* Why work here */}
-      <section className="section-b">
+      <section className="section-y">
         <Container>
           <SectionHeading title="Why work with us">What you can count on from day one.</SectionHeading>
-          <ul className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {perks.map((p, i) => (
               <li key={p.title}>
-                <Reveal delay={i * 0.06}>
-                  <div className="border-t-[1.5px] border-fg py-8">
-                    <h3 className="text-xl font-medium tracking-tight text-fg">{p.title}</h3>
-                    <p className="mt-2.5 leading-relaxed text-muted">{p.body}</p>
+                <Reveal delay={i * 0.06} className="h-full">
+                  <div className="h-full rounded-[2rem] bg-soft p-8">
+                    <h3 className="text-lg font-semibold tracking-tight text-fg">{p.title}</h3>
+                    <p className="mt-3 leading-relaxed text-muted">{p.body}</p>
                   </div>
                 </Reveal>
               </li>
@@ -107,18 +103,16 @@ export default function CareersPage() {
       </section>
 
       {/* How hiring works */}
-      <section className="section-b">
+      <section className="section-y">
         <Container>
           <SectionHeading title="How hiring works">Four steps, usually done within two to three weeks.</SectionHeading>
-          <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
               <li key={step.title}>
-                <Reveal delay={i * 0.06} className="h-full">
-                  <div className="h-full border-t-[1.5px] border-fg pt-6">
-                    <span className="serif text-5xl leading-none text-electric">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="mt-8 text-xl font-medium tracking-tight text-fg">{step.title}</h3>
-                    <p className="mt-3 leading-relaxed text-muted">{step.body}</p>
-                  </div>
+                <Reveal delay={i * 0.06}>
+                  <span className="display text-5xl text-fg/15">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-6 text-lg font-semibold tracking-tight text-fg">{step.title}</h3>
+                  <p className="mt-2.5 leading-relaxed text-muted">{step.body}</p>
                 </Reveal>
               </li>
             ))}

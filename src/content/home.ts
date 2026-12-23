@@ -1,12 +1,12 @@
 import {
+  ChartLineUp,
   Clock,
-  HeartHandshake,
-  LifeBuoy,
-  Scaling,
-  Sparkles,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+  Handshake,
+  Lifebuoy,
+  Sparkle,
+  UsersThree,
+} from "@phosphor-icons/react/ssr";
+import type { Icon } from "@phosphor-icons/react";
 
 /**
  * Client names shown in the "Our clients" strip.
@@ -14,26 +14,26 @@ import {
  */
 export const clients = ["Freightboard", "Ledgerline", "Pulse Clinic"];
 
-export const reasons: { title: string; body: string; icon: LucideIcon }[] = [
+export const reasons: { title: string; body: string; icon: Icon }[] = [
   {
     title: "Innovative Technology",
     body: "We work with current, well-supported tools and adopt new ones only when they make your product better.",
-    icon: Sparkles,
+    icon: Sparkle,
   },
   {
     title: "Experienced Development Team",
     body: "Engineers and designers who have shipped products before, and who you speak to directly.",
-    icon: Users,
+    icon: UsersThree,
   },
   {
     title: "Scalable Solutions",
     body: "Architecture planned for your tenth customer and your ten-thousandth, so growth never means a rewrite.",
-    icon: Scaling,
+    icon: ChartLineUp,
   },
   {
     title: "Client-Focused Approach",
     body: "Weekly demos, a shared board and plain-language updates. You always know what is being built and why.",
-    icon: HeartHandshake,
+    icon: Handshake,
   },
   {
     title: "On-Time Delivery",
@@ -43,7 +43,7 @@ export const reasons: { title: string; body: string; icon: LucideIcon }[] = [
   {
     title: "Reliable Support",
     body: "After launch we monitor, patch and improve your product, with agreed response times in writing.",
-    icon: LifeBuoy,
+    icon: Lifebuoy,
   },
 ];
 

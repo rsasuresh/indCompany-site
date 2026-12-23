@@ -12,21 +12,16 @@ import { navLinks, site } from "@/config/site";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
- * Paper navigation bar across the top. It gains a hairline and frosted paper once the page
- * scrolls, slides away on scroll down and returns on scroll up.
+ * Floating navigation pill. It tightens into a frosted white capsule with a soft shadow
+ * once the page scrolls; the current page is marked with a black pill.
  */
 export function Navbar() {
   const pathname = usePathname();
   const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const previous = scrollY.getPrevious() ?? 0;
-    setHidden(y > 240 && y > previous);
-    setScrolled(y > 16);
-  });
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 12));
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -43,16 +38,16 @@ export function Navbar() {
 
   return (
     <>
-      <motion.header
-        animate={{ y: hidden && !open ? "-110%" : 0 }}
-        transition={{ duration: 0.6, ease }}
-        className={clsx(
-          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-500",
-          scrolled && !open ? "border-line bg-page/80 backdrop-blur-xl" : "border-transparent bg-transparent",
-        )}
-      >
-        <div className="mx-auto flex h-18 w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
-          <Logo onDark={open} />
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
+        <div
+          className={clsx(
+            "mx-auto flex h-16 w-full items-center justify-between rounded-full border pl-5 pr-2 transition-[max-width,background-color,border-color,box-shadow] duration-700 ease-out-soft sm:pl-6",
+            scrolled || open
+              ? "max-w-5xl border-line bg-white/80 shadow-float backdrop-blur-xl backdrop-saturate-150"
+              : "max-w-7xl border-transparent bg-transparent",
+          )}
+        >
+          <Logo />
 
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => (
@@ -61,83 +56,68 @@ export function Navbar() {
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={clsx(
-                  "group relative px-3.5 py-2 text-[0.95rem] font-medium transition-colors",
-                  isActive(link.href) ? "text-fg" : "text-fg/60 hover:text-fg",
+                  "rounded-full px-4 py-2 text-[0.92rem] font-medium transition-colors duration-200",
+                  isActive(link.href) ? "bg-fg text-white" : "text-fg/65 hover:bg-raised hover:text-fg",
                 )}
               >
                 {link.label}
-                <span
-                  aria-hidden="true"
-                  className={clsx(
-                    "absolute inset-x-3.5 bottom-1 h-[2px] origin-left bg-electric transition-transform duration-500 ease-out-soft",
-                    isActive(link.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
-                  )}
-                />
               </Link>
             ))}
           </nav>
 
           <div className="flex items-center gap-2">
-            <ButtonLink href="/contact" size="md" className={clsx("hidden sm:inline-flex", open && "invisible")}>
-              Let&apos;s Talk
+            <ButtonLink href="/contact" size="lg" className="hidden sm:inline-flex" arrow>
+              Let&apos;s talk
             </ButtonLink>
             <button
               type="button"
-              className={clsx(
-                "grid size-11 place-items-center rounded-full border-[1.5px] lg:hidden",
-                open ? "border-page/40 text-page" : "border-fg text-fg",
-              )}
+              className="grid size-12 place-items-center rounded-full bg-fg text-white lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((v) => !v)}
             >
-              <span className="relative block h-3 w-5">
-                <span className={clsx("absolute left-0 h-0.5 w-5 rounded bg-current transition-all duration-300", open ? "top-1.5 rotate-45" : "top-0")} />
-                <span className={clsx("absolute left-0 h-0.5 w-5 rounded bg-current transition-all duration-300", open ? "top-1.5 -rotate-45" : "top-3")} />
+              <span className="relative block h-2.5 w-4">
+                <span className={clsx("absolute left-0 h-[1.5px] w-4 rounded bg-current transition-all duration-300", open ? "top-[4.5px] rotate-45" : "top-0")} />
+                <span className={clsx("absolute left-0 h-[1.5px] w-4 rounded bg-current transition-all duration-300", open ? "top-[4.5px] -rotate-45" : "top-[9px]")} />
               </span>
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open && (
           <motion.nav
             id="mobile-menu"
             aria-label="Mobile"
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)" }}
-            exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.6, ease }}
-            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-stage px-6 pb-8 pt-28 text-page lg:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.35, ease }}
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-white px-6 pb-8 pt-28 lg:hidden"
           >
             <ul>
               {navLinks.map((link, i) => (
-                <li key={link.href} className="border-b border-page/15">
-                  <motion.div
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.15 + i * 0.04, ease }}
-                  >
+                <li key={link.href} className="border-b border-line">
+                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.05 + i * 0.035, ease }}>
                     <Link
                       href={link.href}
                       aria-current={isActive(link.href) ? "page" : undefined}
-                      className="flex items-baseline justify-between py-4"
+                      className={clsx("display block py-5 text-3xl", isActive(link.href) ? "accent-word" : "text-fg")}
                     >
-                      <span className={clsx("display text-4xl", isActive(link.href) && "accent-word")}>{link.label}</span>
-                      <span className="font-mono text-xs text-page/40">{String(i + 1).padStart(2, "0")}</span>
+                      {link.label}
                     </Link>
                   </motion.div>
                 </li>
               ))}
             </ul>
             <div className="mt-auto pt-10">
-              <a href={`mailto:${site.email}`} className="text-lg text-page/60">
+              <a href={`mailto:${site.email}`} className="text-muted">
                 {site.email}
               </a>
-              <ButtonLink href="/contact" variant="light" className="mt-5 w-full" arrow>
-                Let&apos;s Talk
+              <ButtonLink href="/contact" size="xl" className="mt-5 w-full" arrow>
+                Let&apos;s talk
               </ButtonLink>
             </div>
           </motion.nav>

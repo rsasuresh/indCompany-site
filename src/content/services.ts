@@ -1,14 +1,14 @@
 import {
   AppWindow,
-  BrainCircuit,
+  Brain,
+  Browsers,
   Cloud,
-  CodeXml,
-  Layers,
-  MonitorSmartphone,
-  PenTool,
-  Smartphone,
-  type LucideIcon,
-} from "lucide-react";
+  Code,
+  DeviceMobile,
+  PenNib,
+  Stack,
+} from "@phosphor-icons/react/ssr";
+import type { Icon } from "@phosphor-icons/react";
 
 export type Service = {
   slug: string;
@@ -18,7 +18,7 @@ export type Service = {
   /** Shown in the pop-up: when this service is the right choice. */
   chooseWhen: string;
   deliverables: string[];
-  icon: LucideIcon;
+  icon: Icon;
 };
 
 export const services: Service[] = [
@@ -31,7 +31,7 @@ export const services: Service[] = [
     chooseWhen:
       "Your team is working around the limits of spreadsheets or off-the-shelf tools, or two systems that should talk to each other do not.",
     deliverables: ["Internal tools and portals", "Workflow automation", "Legacy system rebuilds"],
-    icon: CodeXml,
+    icon: Code,
   },
   {
     slug: "web-apps",
@@ -53,7 +53,7 @@ export const services: Service[] = [
     chooseWhen:
       "Your users are on their phones, and you need things a website cannot do well: notifications, camera, location or offline use.",
     deliverables: ["iOS and Android apps", "Cross-platform builds", "App Store and Play Store release"],
-    icon: Smartphone,
+    icon: DeviceMobile,
   },
   {
     slug: "ui-ux",
@@ -64,7 +64,7 @@ export const services: Service[] = [
     chooseWhen:
       "You have a product people find confusing, or an idea that needs to be seen and tested before you pay to build it.",
     deliverables: ["User research and flows", "Clickable prototypes", "Design systems"],
-    icon: PenTool,
+    icon: PenNib,
   },
   {
     slug: "ai-ml",
@@ -75,7 +75,7 @@ export const services: Service[] = [
     chooseWhen:
       "Your team spends hours on reading, sorting, answering or forecasting that follows a pattern a model could learn.",
     deliverables: ["Chat and search assistants", "Forecasting models", "Document and image processing"],
-    icon: BrainCircuit,
+    icon: Brain,
   },
   {
     slug: "cloud",
@@ -97,7 +97,7 @@ export const services: Service[] = [
     chooseWhen:
       "You plan to sell software on subscription and need to get a first version in front of paying customers quickly.",
     deliverables: ["MVP in weeks, not quarters", "Subscriptions and billing", "Multi-tenant architecture"],
-    icon: Layers,
+    icon: Stack,
   },
   {
     slug: "websites",
@@ -108,6 +108,6 @@ export const services: Service[] = [
     chooseWhen:
       "Your current site is slow, hard to update or not bringing in enquiries, or you are launching something new.",
     deliverables: ["Company and product sites", "CMS setup", "SEO and performance tuning"],
-    icon: MonitorSmartphone,
+    icon: Browsers,
   },
 ];

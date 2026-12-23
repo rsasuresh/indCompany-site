@@ -1,4 +1,4 @@
-import { ArrowLeft, Briefcase, Check, MapPin, Users } from "lucide-react";
+import { ArrowLeft, Briefcase, Check, MapPin, UsersThree } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -32,30 +32,28 @@ export default async function RolePage({ params }: Props) {
   if (!role) notFound();
 
   const facts = [
-    { icon: Users, text: role.team },
+    { icon: UsersThree, text: role.team },
     { icon: Briefcase, text: role.type },
     { icon: MapPin, text: role.location },
   ];
 
   return (
     <section className="relative isolate overflow-hidden section-b pt-36 sm:pt-44">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem]">
-        <div className="absolute inset-0 bg-[radial-gradient(50%_60%_at_15%_0%,color-mix(in_oklab,var(--color-electric)_9%,transparent),transparent)]" />
-      </div>
+      <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem]" />
 
       <Container>
         <Link href="/careers" className="inline-flex items-center gap-2 text-muted transition-colors hover:text-fg">
-          <ArrowLeft size={18} aria-hidden="true" />
+          <ArrowLeft size={16} weight="bold" aria-hidden="true" />
           All open roles
         </Link>
 
         <div className="mt-10 grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <div>
-            <RiseText as="h1" immediate text={role.title} className="display pb-2 text-5xl text-fg sm:text-6xl" />
+            <RiseText as="h1" immediate text={role.title} className="display pb-2 text-4xl text-fg sm:text-5xl" />
             <ul className="mt-8 flex flex-wrap gap-2.5">
               {facts.map((f) => (
-                <li key={f.text} className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-fg/85">
-                  <f.icon size={16} className="text-electric" aria-hidden="true" />
+                <li key={f.text} className="flex items-center gap-2 rounded-full border border-line bg-soft px-4 py-2 text-sm text-fg/85">
+                  <f.icon size={18} weight="duotone" className="text-electric" aria-hidden="true" />
                   {f.text}
                 </li>
               ))}
@@ -75,8 +73,8 @@ export default async function RolePage({ params }: Props) {
                   <ul className="mt-6 space-y-4">
                     {block.items.map((item) => (
                       <li key={item} className="flex gap-4 text-lg leading-relaxed text-fg/85">
-                        <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-electric/12 text-electric">
-                          <Check size={14} aria-hidden="true" />
+                        <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-electric/10 text-electric">
+                          <Check size={13} weight="bold" aria-hidden="true" />
                         </span>
                         {item}
                       </li>

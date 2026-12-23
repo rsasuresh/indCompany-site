@@ -1,53 +1,46 @@
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { CheckCircle } from "@phosphor-icons/react/ssr";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 
-const promises = [
-  { title: "Quick response", body: "We reply within one working day." },
-  { title: "Clear next steps", body: "A short call, then a written plan and quote." },
-  { title: "No obligation", body: "Honest first thoughts, whether or not we work together." },
-];
+const promises = ["Reply within one working day", "Written plan and quote", "No obligation"];
 
-/** Closing call to action: a big signal-orange panel with an ink outline. */
+/** Closing call to action: a big rounded panel washed with moving pastel light. */
 export function CallToAction() {
   return (
-    <section className="section-b">
+    <section className="section-y">
       <Container>
-        <div className="relative overflow-hidden rounded-[2rem] border-[1.5px] border-fg bg-electric px-6 py-16 text-page shadow-[8px_8px_0_0_var(--color-fg)] sm:rounded-[2.5rem] sm:px-12 sm:py-20 lg:px-16">
-          <span aria-hidden="true" className="display pointer-events-none absolute -bottom-16 -right-6 text-[16rem] leading-none text-fg/10 sm:text-[22rem]">
-            ✦
-          </span>
-          <Reveal>
-            <p className="label-mono text-page/80">Let&apos;s talk</p>
-            <h2 className="display mt-6 max-w-4xl text-[12vw] sm:text-7xl lg:text-[6rem]">
-              Have an idea? <span className="serif text-fg">Let&apos;s build it.</span>
+        <Reveal>
+          <div className="relative isolate overflow-hidden rounded-[2.5rem] border border-line bg-white px-8 py-20 text-center sm:rounded-[3rem] sm:px-16 sm:py-28">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+              <div className="animate-blob absolute -left-20 -top-24 h-[26rem] w-[26rem] rounded-full bg-tint-violet blur-[70px]" />
+              <div className="animate-blob absolute -right-16 top-10 h-[24rem] w-[24rem] rounded-full bg-tint-blue blur-[70px] [animation-delay:-7s]" />
+              <div className="animate-blob absolute -bottom-32 left-1/3 h-[24rem] w-[24rem] rounded-full bg-tint-peach blur-[70px] [animation-delay:-12s]" />
+            </div>
+            <h2 className="display mx-auto max-w-3xl text-4xl text-fg sm:text-6xl lg:text-[4.75rem]">
+              Have an idea? <span className="accent-word">Let&apos;s build it.</span>
             </h2>
-          </Reveal>
-
-          <div className="relative mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[1.6fr_1fr] lg:items-end">
-            <dl className="grid gap-6 sm:grid-cols-3">
-              {promises.map((p, i) => (
-                <Reveal key={p.title} delay={i * 0.06}>
-                  <div className="border-t-[1.5px] border-page/50 pt-4">
-                    <dt className="font-medium">{p.title}</dt>
-                    <dd className="mt-1.5 text-sm text-page/80">{p.body}</dd>
-                  </div>
-                </Reveal>
-              ))}
-            </dl>
-            <Reveal delay={0.2} className="flex flex-col gap-3 lg:items-end">
-              <ButtonLink href="/contact" size="xl" className="!bg-fg !text-page hover:!bg-page hover:!text-fg" arrow>
+            <p className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-fg/65 sm:text-lg">
+              Tell us what you are working on. We will come back with honest first thoughts and clear next steps.
+            </p>
+            <div className="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
+              <ButtonLink href="/contact" size="xl" arrow>
                 Start your project
               </ButtonLink>
-              <Link href="/portfolio" className="group inline-flex items-center gap-1.5 font-medium underline decoration-page/40 underline-offset-4 hover:decoration-page">
-                or see our work first
-                <ArrowUpRight size={16} aria-hidden="true" className="transition-transform group-hover:rotate-45" />
-              </Link>
-            </Reveal>
+              <ButtonLink href="/portfolio" variant="secondary" size="xl">
+                See our work
+              </ButtonLink>
+            </div>
+            <ul className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3 text-fg/70">
+              {promises.map((p) => (
+                <li key={p} className="flex items-center gap-2">
+                  <CheckCircle size={20} weight="fill" className="text-fg" aria-hidden="true" />
+                  {p}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

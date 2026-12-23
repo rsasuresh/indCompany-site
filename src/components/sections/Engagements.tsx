@@ -1,12 +1,12 @@
+import { Check } from "@phosphor-icons/react/ssr";
 import clsx from "clsx";
-import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { engagements } from "@/content/home";
 
-/** Ways to work with us: three cards, the middle one in signal orange. */
+/** Ways to work with us: three rounded cards, pastel on the sides and ink in the middle. */
 export function Engagements() {
   return (
     <section id="engagements" className="section-y">
@@ -23,7 +23,7 @@ export function Engagements() {
           Start with a full build, add people to your team, or keep a live product moving. You can change as you go.
         </SectionHeading>
 
-        <ul className="mt-14 grid gap-6 lg:mt-20 lg:grid-cols-3">
+        <ul className="mt-16 grid gap-4 lg:mt-20 lg:grid-cols-3">
           {engagements.map((e, i) => {
             const featured = i === 1;
             return (
@@ -31,33 +31,28 @@ export function Engagements() {
                 <Reveal delay={i * 0.08} className="h-full">
                   <div
                     className={clsx(
-                      "card-pop flex h-full flex-col rounded-[1.75rem] p-8 sm:p-10",
-                      featured && "!bg-electric text-page lg:-translate-y-4",
+                      "flex h-full flex-col rounded-[2rem] p-8 transition-transform duration-500 ease-out-soft hover:-translate-y-1 sm:p-10",
+                      featured ? "bg-fg text-white" : i === 0 ? "bg-tint-blue" : "bg-tint-mint",
                     )}
                   >
-                    <span className={clsx("serif text-6xl leading-none", featured ? "text-page" : "text-electric")}>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="display mt-8 text-4xl">{e.title}</h3>
-                    <p className={clsx("mt-4 text-lg leading-relaxed", featured ? "text-page/85" : "text-muted")}>{e.body}</p>
-                    <ul className={clsx("mt-8 space-y-3 border-t-[1.5px] pt-6", featured ? "border-page/40" : "border-fg")}>
+                    <span className={clsx("font-mono text-sm", featured ? "text-white/50" : "text-fg/45")}>{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className={clsx("display mt-8 text-3xl", featured ? "text-white" : "text-fg")}>{e.title}</h3>
+                    <p className={clsx("mt-4 leading-relaxed", featured ? "text-white/70" : "text-fg/65")}>{e.body}</p>
+                    <ul className={clsx("mt-8 space-y-3.5 border-t pt-8", featured ? "border-white/15" : "border-fg/10")}>
                       {e.points.map((pt) => (
-                        <li key={pt} className="flex items-center gap-3">
-                          <span
-                            className={clsx(
-                              "grid size-6 shrink-0 place-items-center rounded-full",
-                              featured ? "bg-page text-electric" : "bg-fg text-page",
-                            )}
-                          >
-                            <Check size={13} strokeWidth={3} aria-hidden="true" />
+                        <li key={pt} className={clsx("flex items-center gap-3", featured ? "text-white/90" : "text-fg/85")}>
+                          <span className={clsx("grid size-6 shrink-0 place-items-center rounded-full", featured ? "bg-white text-fg" : "bg-white text-fg shadow-soft")}>
+                            <Check size={12} weight="bold" aria-hidden="true" />
                           </span>
                           {pt}
                         </li>
                       ))}
                     </ul>
-                    <ButtonLink href="/contact" variant={featured ? "light" : "secondary"} size="md" className="mt-10 self-start" arrow>
-                      Talk to us
-                    </ButtonLink>
+                    <div className="mt-auto pt-10">
+                      <ButtonLink href="/contact" variant="secondary" className={clsx("w-full", featured && "!border-transparent")} arrow>
+                        Talk to us
+                      </ButtonLink>
+                    </div>
                   </div>
                 </Reveal>
               </li>

@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -10,7 +10,7 @@ import { projects } from "@/content/projects";
 export function Industries() {
   return (
     <section id="industries" className="section-y">
-      <Container className="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
+      <Container className="grid gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
         <SectionHeading
           eyebrow="Industries"
           title={
@@ -22,27 +22,29 @@ export function Industries() {
           Different sectors, the same care. Each one below links to a project we built in it.
         </SectionHeading>
 
-        <Reveal>
-          <ul className="flex flex-wrap gap-3 lg:pt-4">
-            {industries.map((ind) => {
-              const project = projects.find((p) => p.slug === ind.project);
-              return (
-                <li key={ind.name}>
-                  <Link
-                    href="/portfolio"
-                    className="group inline-flex items-center gap-3 rounded-full border-[1.5px] border-fg bg-surface py-2.5 pl-5 pr-2.5 transition duration-300 hover:-translate-y-0.5 hover:bg-lime hover:shadow-[3px_3px_0_0_var(--color-fg)]"
-                  >
-                    <span className="text-lg font-medium text-fg sm:text-xl">{ind.name}</span>
-                    {project && <span className="label-mono hidden text-muted sm:inline">{project.title}</span>}
-                    <span className="grid size-8 place-items-center rounded-full bg-fg text-page transition-transform duration-500 ease-out-soft group-hover:rotate-45">
-                      <ArrowUpRight size={15} aria-hidden="true" />
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {industries.map((ind, i) => {
+            const project = projects.find((p) => p.slug === ind.project);
+            return (
+              <li key={ind.name}>
+                <Reveal delay={(i % 2) * 0.05} className="h-full">
+                  <Link href="/portfolio" className="group flex h-full items-center justify-between gap-4 rounded-[1.5rem] bg-soft px-6 py-5 transition-colors duration-300 hover:bg-tint-violet">
+                    <span>
+                      <span className="block text-lg font-semibold text-fg">{ind.name}</span>
+                      {project && <span className="mt-1 block text-sm text-muted">{project.title}</span>}
                     </span>
+                    <ArrowUpRight
+                      size={18}
+                      weight="bold"
+                      aria-hidden="true"
+                      className="shrink-0 text-fg/40 transition duration-300 group-hover:rotate-45 group-hover:text-fg"
+                    />
                   </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </Reveal>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
       </Container>
     </section>
   );

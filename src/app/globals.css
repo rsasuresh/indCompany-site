@@ -6,35 +6,50 @@
  */
 @theme {
   /*
-   * Editorial look: warm paper, black ink, one bold signal orange,
-   * and a lime highlight used sparingly for stickers and marks.
+   * Clean white look: pure white pages, a cool light grey for alternating sections,
+   * near-black ink and one vivid blue accent (with a violet partner for gradients).
    */
-  --color-page: oklch(0.968 0.012 85);
-  --color-surface: oklch(0.993 0.004 85);
-  --color-raised: oklch(0.935 0.016 85);
-  --color-fg: oklch(0.2 0.012 60);
-  --color-muted: oklch(0.47 0.012 60);
-  /* "electric" is the interface accent (links, highlights, focus): signal orange. */
-  --color-electric: oklch(0.64 0.21 37);
-  --color-lime: oklch(0.91 0.18 122);
-  /* Ink sections (services, footer) */
-  --color-stage: oklch(0.2 0.012 60);
-  --color-line: color-mix(in oklab, var(--color-fg) 14%, transparent);
+  --color-page: #ffffff;
+  --color-surface: #ffffff;
+  --color-soft: oklch(0.982 0.003 264);
+  --color-raised: oklch(0.962 0.005 264);
+  --color-fg: oklch(0.16 0.006 264);
+  --color-muted: oklch(0.52 0.012 264);
+  /* "electric" is the interface accent (buttons, icons, links, focus). */
+  --color-electric: oklch(0.55 0.22 264);
+  --color-violet: oklch(0.58 0.22 295);
+  --color-cyan: oklch(0.72 0.13 220);
+  /* Pastel tints for bento cards and soft light */
+  --color-tint-blue: oklch(0.955 0.03 255);
+  --color-tint-violet: oklch(0.955 0.035 300);
+  --color-tint-mint: oklch(0.965 0.04 165);
+  --color-tint-peach: oklch(0.965 0.035 55);
+  --color-tint-pink: oklch(0.96 0.03 350);
+  --color-orange: oklch(0.72 0.18 50);
+  --color-pink: oklch(0.7 0.2 350);
+  /* Kept for older markup: the darkest ink */
+  --color-stage: oklch(0.18 0.01 264);
+  --color-line: oklch(0.93 0.004 264);
 
-  /* Host Grotesk for text, Instrument Serif italic for accent words, Geist Mono for labels. */
-  --font-display: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  /* Geist for all text; Geist Mono for labels and small numbers. */
+  --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* One spacing rhythm for every section */
-  --spacing-section: clamp(3.5rem, 6vw, 6rem);
+  /* One generous spacing rhythm for every section */
+  --spacing-section: clamp(4rem, 7.5vw, 6.5rem);
+
+  --shadow-soft: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.04);
+  --shadow-lift: 0 2px 4px rgb(16 24 40 / 0.03), 0 12px 32px -8px rgb(16 24 40 / 0.12);
+  --shadow-float: 0 24px 64px -16px rgb(16 24 40 / 0.18), 0 4px 12px -2px rgb(16 24 40 / 0.06);
 
   --animate-marquee: marquee 40s linear infinite;
-  --animate-marquee-reverse: marquee 48s linear infinite reverse;
-  --animate-spin-slow: spin 18s linear infinite;
+  --animate-marquee-slow: marquee 60s linear infinite;
+  --animate-marquee-reverse: marquee 50s linear infinite reverse;
+  --animate-blob: blob 18s ease-in-out infinite alternate;
+  --animate-spin-slow: spin 14s linear infinite;
   --animate-float: float 6s ease-in-out infinite alternate;
 
   @keyframes marquee {
@@ -42,12 +57,23 @@
       transform: translateX(-50%);
     }
   }
+  @keyframes blob {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(6%, -8%, 0) scale(1.12);
+    }
+    100% {
+      transform: translate3d(-6%, 6%, 0) scale(0.95);
+    }
+  }
   @keyframes float {
     from {
-      transform: translateY(-6px) rotate(var(--r, 0deg));
+      transform: translateY(-6px);
     }
     to {
-      transform: translateY(6px) rotate(var(--r, 0deg));
+      transform: translateY(6px);
     }
   }
 }
@@ -71,15 +97,14 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-lime);
-    color: var(--color-fg);
+    background: color-mix(in oklab, var(--color-electric) 18%, transparent);
   }
   :focus-visible {
     outline: 2px solid var(--color-electric);
@@ -96,12 +121,12 @@
   padding-bottom: var(--spacing-section);
 }
 
-/* Large headline setting used for page and section titles */
+/* Headline setting used for page and section titles */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 0.98;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.055em;
 }
 
 /* Small technical label: mono, uppercase, spaced out */
@@ -109,25 +134,17 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-/* Accent for a word or two inside a headline: serif italic in signal orange */
+/* Accent for a word or two inside a headline: blue, violet and pink */
 @utility accent-word {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: var(--accent-word, var(--color-electric));
-}
-
-/* Serif italic without the colour, for quotes and soft emphasis */
-@utility serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  background: linear-gradient(100deg, var(--color-electric) 0%, var(--color-violet) 55%, var(--color-pink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.06em;
 }
 
 /* Kept for older markup: plain ink */
@@ -135,52 +152,60 @@
   color: var(--color-fg);
 }
 
-/* Frosted paper */
+/* Frosted white, for bars and floating chips */
 @utility glass {
-  background: color-mix(in oklab, var(--color-surface) 80%, transparent);
+  background: rgb(255 255 255 / 0.75);
   border: 1px solid var(--color-line);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
-/* The basic panel: white paper with a hairline edge */
+/* The basic panel: white with a hairline edge and the faintest shadow */
 @utility card {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-soft);
 }
 
-/*
- * Panel with an ink outline that lifts on hover and casts a hard offset shadow,
- * like a sheet of paper picked up off the desk.
- */
+/* Interactive panel: lifts gently and gains a soft shadow on hover */
 @utility card-pop {
   background: var(--color-surface);
-  border: 1.5px solid var(--color-fg);
-  box-shadow: 0 0 0 0 var(--color-fg);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-soft);
   transition:
-    transform 0.35s var(--ease-out-soft),
-    box-shadow 0.35s var(--ease-out-soft);
+    transform 0.5s var(--ease-out-soft),
+    box-shadow 0.5s var(--ease-out-soft),
+    border-color 0.5s var(--ease-out-soft);
   &:hover,
   &:focus-within {
-    transform: translate(-4px, -4px);
-    box-shadow: 6px 6px 0 0 var(--color-fg);
+    transform: translateY(-3px);
+    border-color: oklch(0.88 0.01 264);
+    box-shadow: var(--shadow-lift);
   }
 }
 
-/* Ink section with paper-coloured text */
-@utility stage {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--color-stage);
-  color: var(--color-page);
+/* Faint square grid, fading out from the top centre */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 65% 55% at 50% 0%, black 20%, transparent 75%);
 }
 
-/* Fine dot pattern, like graph paper, fading toward the bottom */
-@utility bg-dots {
-  background-image: radial-gradient(color-mix(in oklab, var(--color-fg) 22%, transparent) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  mask-image: linear-gradient(to bottom, black 40%, transparent);
+/* Icon tile: a rounded square tinted with the accent */
+@utility icon-tile {
+  display: grid;
+  place-items: center;
+  border-radius: 0.875rem;
+  color: var(--color-electric);
+  background: color-mix(in oklab, var(--color-electric) 8%, white);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-electric) 14%, transparent);
+}
+
+/* Fade the left and right edges of a scrolling row */
+@utility mask-x {
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
 }
 
 @utility no-scrollbar {
@@ -214,7 +239,7 @@
     }
   }
   dialog.modal::backdrop {
-    background: rgb(30 26 20 / 0);
+    background: rgb(16 24 40 / 0);
     backdrop-filter: blur(0);
     transition:
       background 0.45s ease-out,
@@ -223,10 +248,10 @@
       display 0.45s allow-discrete;
   }
   dialog.modal[open]::backdrop {
-    background: rgb(30 26 20 / 0.4);
+    background: rgb(16 24 40 / 0.35);
     backdrop-filter: blur(6px);
     @starting-style {
-      background: rgb(30 26 20 / 0);
+      background: rgb(16 24 40 / 0);
       backdrop-filter: blur(0);
     }
   }
